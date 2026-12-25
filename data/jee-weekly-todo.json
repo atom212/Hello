@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798225284333,
+  "updatedAt": 1798225292130,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -9,6 +9,9 @@
     "Physics": [
       "SQB",
       "Practice Assignment"
+    ],
+    "Inorganic Chemistry": [
+      "CRPT"
     ]
   },
   "deletedIds": {},
