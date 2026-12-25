@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "lastModified": "2026-12-25T17:13:35.618Z",
+  "categories": {
+    "Maths": {
+      "color": "#8EB2EB",
+      "materials": {
+        "Module": [
+          "Ex-1",
+          "Ex-2",
+          "Ex-3",
+          "Ex-4 JM",
+          "Ex-4 JA"
+        ],
+        "Class work": [],
+        "Revision test": [],
+        "Class test": [],
+        "Assignment": [
+          "A",
+          "B",
+          "C"
+        ]
+      }
+    },
+    "Physics": {
+      "color": "#66CCBE",
+      "materials": {
+        "Module": [
+          "Ex-1",
+          "Ex-2",
+          "Ex-3",
+          "Ex-4 JM",
+          "Ex-4 JA"
+        ],
+        "SQB": [],
+        "Quiz": [],
+        "Practice assignment": []
+      }
+    },
+    "Inorganic Chemistry": {
+      "color": "#EED263",
+      "materials": {
+        "CRPT": [],
+        "Class test": [],
+        "Races": [],
+        "NCERT reading": [],
+        "Module": [
+          "Ex-1",
+          "Ex-2",
+          "Ex-3",
+          "Ex-4 JM",
+          "Ex-4 JA"
+        ]
+      }
+    },
+    "Organic Chemistry": {
+      "color": "#DCB6F7",
+      "materials": {
+        "Module": [
+          "Ex-1",
+          "Ex-2",
+          "Ex-3",
+          "Ex-4 JM",
+          "Ex-4 JA"
+        ],
+        "Home assignment": []
+      }
+    },
+    "Physical Chemistry": {
+      "color": "#E58787",
+      "materials": {
+        "Module": [
+          "Ex-1",
+          "Ex-2",
+          "Ex-3",
+          "Ex-4 JM",
+          "Ex-4 JA"
+        ],
+        "Home test": [],
+        "QB": [],
+        "Class test": []
+      }
+    },
+    "Physics Olympiad": {
+      "color": "#98E1D7",
+      "materials": {
+        "Paper analysis": [],
+        "Practice problem": [],
+        "Material reading": []
+      }
+    },
+    "CBT": {
+      "color": "#78A1E2",
+      "materials": {
+        "Analysis": []
+      }
+    }
+  },
+  "weeks": {
+    "2026-W52": {
+      "tasks": [
+        {
+          "id": "t_my35ux5k_xnexm",
+          "subject": "Physics",
+          "material": "Practice assignment",
+          "subtag": "",
+          "day": "Fri",
+          "status": "pending",
+          "notes": "",
+          "updatedAt": "2026-12-25T17:13:33.632Z"
+        },
+        {
+          "id": "t_my35uz2t_ihoff",
+          "subject": "Physics",
+          "material": "Practice assignment",
+          "subtag": "",
+          "day": "Sat",
+          "status": "done",
+          "notes": "",
+          "updatedAt": "2026-12-25T17:13:27.846Z"
+        },
+        {
+          "id": "t_my35v0oo_7tj5d",
+          "subject": "Physics",
+          "material": "Practice assignment",
+          "subtag": "",
+          "day": "Sun",
+          "status": "pending",
+          "notes": "",
+          "updatedAt": "2026-12-25T15:44:13.368Z"
+        },
+        {
+          "id": "t_my35vwyx_kbrcu",
+          "subject": "Maths",
+          "material": "Class work",
+          "subtag": "",
+          "day": "Fri",
+          "status": "done",
+          "notes": "Function CW3",
+          "updatedAt": "2026-12-25T17:13:25.598Z"
+        },
+        {
+          "id": "t_my35vxqz_2hzl1",
+          "subject": "Maths",
+          "material": "Class work",
+          "subtag": "",
+          "day": "Sat",
+          "status": "done",
+          "notes": "",
+          "updatedAt": "2026-12-25T17:13:28.777Z"
+        }
+      ],
+      "notes": "",
+      "archived": false,
+      "summary": {
+        "total": 5,
+        "done": 3
+      }
+    },
+    "2026-W53": {
+      "tasks": [
+        {
+          "id": "t_my391y80_80zj8",
+          "subject": "Physics",
+          "material": "Practice assignment",
+          "subtag": "",
+          "day": "Backlog",
+          "status": "pending",
+          "notes": "",
+          "updatedAt": "2026-12-25T17:13:35.617Z",
+          "rolledFromId": "t_my35ux5k_xnexm"
+        },
+        {
+          "id": "t_my391y82_vzc64",
+          "subject": "Physics",
+          "material": "Practice assignment",
+          "subtag": "",
+          "day": "Backlog",
+          "status": "pending",
+          "notes": "",
+          "updatedAt": "2026-12-25T17:13:35.618Z",
+          "rolledFromId": "t_my35v0oo_7tj5d"
+        }
+      ],
+      "notes": "",
+      "archived": false,
+      "summary": {
+        "total": 2,
+        "done": 0
+      }
+    },
+    "2027-W01": {
+      "tasks": [],
+      "notes": "",
+      "archived": false,
+      "summary": {
+        "total": 0,
+        "done": 0
+      }
+    }
+  }
+}
