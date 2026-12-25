@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "lastModified": "2026-12-25T17:50:48.382Z",
+  "lastModified": "2026-12-25T17:52:38.079Z",
   "weeks": {
     "2026-W52": {
       "tasks": [
@@ -10,9 +10,9 @@
           "chapter": "Rotational Motion",
           "module": "Ex-1",
           "day": "Fri",
-          "status": "pending",
+          "status": "done",
           "notes": "",
-          "updatedAt": "2026-12-25T17:50:48.024Z"
+          "updatedAt": "2026-12-25T17:52:37.703Z"
         },
         {
           "id": "t_my3adswb_y3zz",
@@ -20,9 +20,9 @@
           "chapter": "Rotational Motion",
           "module": "Ex-1",
           "day": "Fri",
-          "status": "pending",
+          "status": "done",
           "notes": "",
-          "updatedAt": "2026-12-25T17:50:48.203Z"
+          "updatedAt": "2026-12-25T17:52:36.838Z"
         },
         {
           "id": "t_my3adt1a_9sv1",
@@ -30,9 +30,9 @@
           "chapter": "Rotational Motion",
           "module": "Ex-1",
           "day": "Fri",
-          "status": "pending",
+          "status": "done",
           "notes": "",
-          "updatedAt": "2026-12-25T17:50:48.382Z"
+          "updatedAt": "2026-12-25T17:52:38.079Z"
         }
       ],
       "notes": "",
