@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798225292130,
+  "updatedAt": 1798225295708,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -11,7 +11,8 @@
       "Practice Assignment"
     ],
     "Inorganic Chemistry": [
-      "CRPT"
+      "CRPT",
+      "RACE"
     ]
   },
   "deletedIds": {},
