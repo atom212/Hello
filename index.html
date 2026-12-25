@@ -1,0 +1,2271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>JEE &amp; Olympiad Weekly Planner</title>
+<style>
+  :root {
+    --bg: #000000;
+    --surface: #0e0e13;
+    --surface-2: #101016;
+    --recessed: #0a0a0f;
+    --border: #23232e;
+    --border-strong: #2e2e3d;
+    --divider: #1d1d26;
+    --text: #f3f4f6;
+    --muted: #8e8ea0;
+    --dim: #5e5e70;
+    --periwinkle: #93b4ff;
+    --periwinkle-ink: #0b0e14;
+    --done: #34d399;
+    --warn: #fbbf24;
+    --danger: #fb7185;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Phone Layout Default (< 768px) */
+  body {
+    padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .app-shell {
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 12px 14px 24px;
+  }
+
+  /* Top Action Bar */
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 42px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: #121218;
+    color: #9ca3af;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #6b7280;
+    flex-shrink: 0;
+  }
+
+  .status-pill.synced { border-color: rgba(52, 211, 153, 0.45); color: #86efac; }
+  .status-pill.synced .status-dot { background: #34d399; box-shadow: 0 0 8px #34d399; }
+
+  .status-pill.syncing { border-color: rgba(251, 191, 36, 0.45); color: #fde68a; }
+  .status-pill.syncing .status-dot { background: #fbbf24; box-shadow: 0 0 8px #fbbf24; }
+
+  .status-pill.error { border-color: rgba(251, 113, 133, 0.5); color: #fda4af; }
+  .status-pill.error .status-dot { background: #fb7185; box-shadow: 0 0 8px #fb7185; }
+
+  .add-task-top-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 42px;
+    padding: 0 20px;
+    border-radius: 999px;
+    border: none;
+    background: var(--periwinkle);
+    color: var(--periwinkle-ink);
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.12s ease, opacity 0.12s ease;
+  }
+
+  .add-task-top-btn:active { transform: scale(0.96); }
+
+  /* Views */
+  .view { display: none; }
+  .view.active { display: block; animation: fadeIn 0.15s ease-out; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(3px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Week Hero Card */
+  .hero-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 18px 18px 16px;
+    margin-bottom: 14px;
+  }
+
+  .hero-top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .hero-week-title {
+    font-family: var(--sans);
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    margin: 0 0 4px 0;
+    color: #ffffff;
+  }
+
+  .hero-week-range {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .hero-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .circle-nav-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: #15151d;
+    color: #e5e7eb;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .circle-nav-btn:active { transform: scale(0.94); }
+
+  .this-week-btn {
+    height: 42px;
+    padding: 0 22px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: #15151d;
+    color: #ffffff;
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .this-week-btn:active { transform: scale(0.96); }
+
+  .hero-progress-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--divider);
+  }
+
+  .progress-track {
+    flex: 1;
+    height: 9px;
+    background: #1e1e28;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #60a5fa, #93b4ff);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+
+  .progress-label {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* Day Filter Chips */
+  .chip-scroll {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 2px 0 10px;
+    margin-bottom: 6px;
+    scrollbar-width: none;
+  }
+
+  .chip-scroll::-webkit-scrollbar { display: none; }
+
+  .day-chip {
+    height: 38px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid #262632;
+    background: #0f0f15;
+    color: #a1a1b5;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .day-chip.active {
+    background: #ffffff;
+    color: #000000;
+    border-color: #ffffff;
+    font-weight: 700;
+  }
+
+  /* Day Cards Container (stacked on phone, grid on tablet) */
+  .days-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .day-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .day-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 15px;
+    border-bottom: 1px solid var(--divider);
+  }
+
+  .day-title-group {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+  }
+
+  .day-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .day-name {
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: #f3f4f6;
+  }
+
+  .day-date {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .day-add-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: #14141c;
+    color: #e5e7eb;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .day-add-btn:active { transform: scale(0.92); }
+
+  .day-card-body {
+    background: var(--recessed);
+    padding: 10px;
+    min-height: 78px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+
+  .day-empty {
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: #6b6b80;
+    padding: 18px 8px;
+  }
+
+  /* Color-Coded Task Item */
+  .task-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    background: color-mix(in srgb, var(--subj-color, #60a5fa) 6%, #111118);
+    border: 1px solid color-mix(in srgb, var(--subj-color, #60a5fa) 22%, #22222e);
+    border-left: 4px solid var(--subj-color, #60a5fa);
+    border-radius: 15px;
+    padding: 11px;
+    transition: background 0.15s ease;
+  }
+
+  .task-check {
+    width: 26px;
+    height: 26px;
+    margin-top: 1px;
+    border-radius: 8px;
+    border: 2px solid color-mix(in srgb, var(--subj-color, #60a5fa) 65%, #444457);
+    background: #0b0b10;
+    color: #06080d;
+    font-size: 15px;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .task-item.done .task-check {
+    background: var(--subj-color, var(--done));
+    border-color: var(--subj-color, var(--done));
+  }
+
+  .task-content {
+    flex: 1;
+    min-width: 0;
+    cursor: pointer;
+  }
+
+  .task-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #f3f4f6;
+    line-height: 1.35;
+    word-break: break-word;
+  }
+
+  .task-item.done .task-title {
+    text-decoration: line-through;
+    color: var(--dim);
+  }
+
+  .task-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 6px;
+  }
+
+  .badge {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid #2a2a38;
+    background: #171722;
+    color: #cbd5e1;
+  }
+
+  /* Panels */
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+
+  .panel-title {
+    font-size: 16px;
+    font-weight: 800;
+    margin: 0 0 6px 0;
+  }
+
+  .panel-sub {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0 0 12px 0;
+    line-height: 1.45;
+  }
+
+  .field { margin-bottom: 12px; }
+
+  .field label {
+    display: block;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  input[type="text"],
+  input[type="password"],
+  input[type="search"],
+  select {
+    width: 100%;
+    height: 42px;
+    background: var(--recessed);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 0 12px;
+    font-family: var(--mono);
+    font-size: 13px;
+    outline: none;
+  }
+
+  input:focus, select:focus { border-color: var(--periwinkle); }
+
+  .pill-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 38px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: #15151d;
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .pill-btn.primary {
+    background: var(--periwinkle);
+    color: var(--periwinkle-ink);
+    border-color: var(--periwinkle);
+    font-family: var(--sans);
+    font-weight: 700;
+  }
+
+  .pill-btn.danger {
+    background: rgba(251, 113, 133, 0.14);
+    color: #fda4af;
+    border-color: rgba(251, 113, 133, 0.35);
+  }
+
+  /* Chapters & History Layouts */
+  .chapters-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .chapter-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--subj-color, #60a5fa);
+    border-radius: 18px;
+    padding: 12px 14px;
+  }
+
+  .subj-mini-bar {
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: #1b1b24;
+    overflow: hidden;
+    margin-top: 6px;
+  }
+
+  .subj-mini-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--subj-color, #60a5fa);
+  }
+
+  .history-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .history-subj-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .history-subj-row {
+    background: var(--recessed);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 12px;
+  }
+
+  .history-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    background: var(--recessed);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 8px;
+    cursor: pointer;
+  }
+
+  .log-box {
+    background: #060609;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 12px;
+    margin-top: 10px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: #a3e635;
+    max-height: 200px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  /* Floating Bottom Pill Dock (Phone Layout) */
+  .dock {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    z-index: 60;
+    width: calc(100% - 28px);
+    max-width: 520px;
+    background: rgba(20, 20, 26, 0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid #2a2a36;
+    border-radius: 999px;
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
+  }
+
+  .dock-btn {
+    flex: 1;
+    height: 44px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #b4b4c6;
+    font-family: var(--sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 8px;
+    white-space: nowrap;
+  }
+
+  .dock-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .dock-btn.active[data-tab="week"] {
+    background: rgba(96, 165, 250, 0.18);
+    border-color: #60a5fa;
+    color: #dbeafe;
+  }
+
+  .dock-btn.active[data-tab="chapters"] {
+    background: rgba(52, 211, 153, 0.16);
+    border-color: #34d399;
+    color: #d1fae5;
+  }
+
+  .dock-btn.active[data-tab="history"] {
+    background: rgba(192, 132, 252, 0.16);
+    border-color: #c084fc;
+    color: #f3e8ff;
+  }
+
+  .dock-btn.active[data-tab="sync"] {
+    background: rgba(251, 191, 36, 0.16);
+    border-color: #fbbf24;
+    color: #fef3c7;
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: rgba(0, 0, 0, 0.82);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 12px;
+  }
+
+  .modal-backdrop.open { display: flex; }
+
+  .modal {
+    width: 100%;
+    max-width: 560px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 24px;
+    padding: 18px;
+  }
+
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .modal-title {
+    font-size: 18px;
+    font-weight: 800;
+    margin: 0;
+  }
+
+  .modal-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .m-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid #2a2a38;
+    background: #14141c;
+    color: #cbd5e1;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .m-chip.active {
+    background: var(--periwinkle);
+    color: var(--periwinkle-ink);
+    border-color: var(--periwinkle);
+    font-weight: 700;
+  }
+
+  .m-chip-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .m-chip-add {
+    border-style: dashed;
+    background: rgba(147, 180, 255, 0.08);
+  }
+
+  .m-chip-wrap {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    border: 1px solid #2a2a38;
+    background: #14141c;
+    color: #cbd5e1;
+    overflow: hidden;
+  }
+
+  .m-chip-wrap.active {
+    font-weight: 700;
+  }
+
+  .m-chip-wrap .m-chip-lbl {
+    border: none;
+    background: transparent;
+    color: inherit;
+    padding: 7px 6px 7px 12px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .m-chip-wrap .m-chip-del {
+    border: none;
+    background: transparent;
+    color: #fb7185;
+    padding: 7px 10px 7px 4px;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  .inline-custom-row {
+    display: none;
+    gap: 8px;
+    margin-top: 8px;
+    align-items: center;
+  }
+
+  .inline-custom-row.open { display: flex; }
+
+  .chapter-pick-list {
+    max-height: 150px;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--recessed);
+    margin-top: 6px;
+  }
+
+  .chapter-pick-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 12px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    border-bottom: 1px solid var(--divider);
+    cursor: pointer;
+  }
+
+  .chapter-pick-item:last-child { border-bottom: none; }
+  .chapter-pick-item.selected { background: rgba(147, 180, 255, 0.2); color: #dbeafe; font-weight: 700; }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    top: 16px;
+    transform: translateX(-50%) translateY(-16px);
+    z-index: 120;
+    background: #171722;
+    color: #f3f4f6;
+    border: 1px solid #2e2e40;
+    border-radius: 999px;
+    padding: 9px 16px;
+    font-family: var(--mono);
+    font-size: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ===== TABLET LAYOUT (>= 768px) ===== */
+  @media (min-width: 768px) {
+    body {
+      padding-bottom: 24px;
+    }
+
+    .app-shell {
+      padding: 18px 22px 28px 116px;
+    }
+
+    /* Convert floating bottom dock to fixed vertical left rail */
+    .dock {
+      left: 16px;
+      top: 50%;
+      bottom: auto;
+      transform: translateY(-50%);
+      flex-direction: column;
+      width: 84px;
+      max-width: 84px;
+      padding: 12px 6px;
+      gap: 10px;
+      border-radius: 26px;
+    }
+
+    .dock-btn {
+      width: 100%;
+      height: 58px;
+      flex-direction: column;
+      gap: 5px;
+      border-radius: 18px;
+      font-size: 11px;
+      padding: 6px 4px;
+    }
+
+    /* Responsive multi-column day grid */
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+      align-items: start;
+    }
+
+    /* 2-column grid for Chapters & History */
+    .chapters-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .history-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      align-items: start;
+    }
+
+    .modal-backdrop {
+      align-items: center;
+    }
+
+    .modal {
+      max-width: 560px;
+      border-radius: 24px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- Top Action Bar -->
+  <header class="top-bar">
+    <button id="topStatusBtn" class="status-pill" type="button" aria-label="Sync status">
+      <span class="status-dot"></span>
+      <span id="topStatusText">Offline</span>
+    </button>
+    <button id="topAddTaskBtn" class="add-task-top-btn" type="button">+ Add Task</button>
+  </header>
+
+  <!-- VIEW: WEEK -->
+  <section id="view-week" class="view active">
+    <div class="hero-card">
+      <div class="hero-top">
+        <div>
+          <h1 class="hero-week-title" id="heroWeekTitle">2026-W52</h1>
+          <p class="hero-week-range" id="heroWeekRange">Dec 21 - Dec 27, 2026</p>
+        </div>
+        <div class="hero-controls">
+          <button id="prevWeekBtn" class="circle-nav-btn" type="button" aria-label="Previous week">←</button>
+          <button id="thisWeekBtn" class="this-week-btn" type="button">This Week</button>
+          <button id="nextWeekBtn" class="circle-nav-btn" type="button" aria-label="Next week">→</button>
+        </div>
+      </div>
+      <div class="hero-progress-row">
+        <div class="progress-track">
+          <div class="progress-fill" id="weekProgressFill"></div>
+        </div>
+        <span class="progress-label" id="weekProgressText">0 / 0 done (0%)</span>
+      </div>
+    </div>
+
+    <div class="chip-scroll" id="dayFilterChips"></div>
+    <div id="dayCardsContainer" class="days-grid"></div>
+  </section>
+
+  <!-- VIEW: CHAPTERS -->
+  <section id="view-chapters" class="view">
+    <div class="panel">
+      <h2 class="panel-title">JEE Class 11 &amp; 12 Syllabus</h2>
+      <p class="panel-sub">Filter by subject and search chapters. Tap <strong>+ Add to Week</strong> to schedule any chapter directly into your current week.</p>
+      <div class="chip-scroll" id="chapterSubjectChips"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <select id="chapterClassFilter" style="flex:1;min-width:130px;">
+          <option value="ALL">All Classes</option>
+          <option value="11">Class 11</option>
+          <option value="12">Class 12</option>
+        </select>
+        <input id="chapterSearchInput" type="search" placeholder="Search chapter…" style="flex:2;min-width:180px;">
+      </div>
+    </div>
+    <div id="chapterListContainer" class="chapters-list"></div>
+  </section>
+
+  <!-- VIEW: HISTORY -->
+  <section id="view-history" class="view">
+    <div class="history-grid">
+      <div class="panel">
+        <h2 class="panel-title">Weekly Completion Trend</h2>
+        <p class="panel-sub">Offline inline SVG chart across ISO weeks.</p>
+        <div id="historyChartWrap" style="width:100%;overflow-x:auto;"></div>
+        <div id="historySubjectBreakdown" class="history-subj-grid"></div>
+      </div>
+      <div class="panel">
+        <h2 class="panel-title">ISO Week History &amp; Backup</h2>
+        <div id="historyListContainer"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--divider);">
+          <button id="snapshotHtmlBtn" class="pill-btn" type="button">Download HTML Snapshot</button>
+          <button id="exportJsonBtn" class="pill-btn" type="button">Export JSON</button>
+          <label class="pill-btn" style="cursor:pointer;">
+            Import JSON
+            <input id="importJsonInput" type="file" accept="application/json,.json" style="display:none;">
+          </label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW: SYNC -->
+  <section id="view-sync" class="view">
+    <div class="panel">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+        <h2 class="panel-title" style="margin:0;">GitHub Auto-Sync</h2>
+        <span id="syncTabPill" class="status-pill" style="height:34px;padding:0 12px;font-size:12px;">
+          <span class="status-dot"></span>
+          <span id="syncTabStatusText">Offline</span>
+        </span>
+      </div>
+      <p class="panel-sub">Uses <code>localStorage</code> as instant primary storage. Every change auto-pushes (800ms debounce) and silently pulls &amp; merges on startup, focus, reconnect, and every 25s.</p>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <div class="field" style="flex:1;min-width:140px;">
+          <label for="ghOwner">Owner</label>
+          <input id="ghOwner" type="text" placeholder="username" autocomplete="off" autocapitalize="none" spellcheck="false">
+        </div>
+        <div class="field" style="flex:1;min-width:160px;">
+          <label for="ghRepo">Repo</label>
+          <input id="ghRepo" type="text" placeholder="my-jee-planner" autocomplete="off" autocapitalize="none" spellcheck="false">
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <div class="field" style="flex:1;min-width:110px;">
+          <label for="ghBranch">Branch</label>
+          <input id="ghBranch" type="text" value="main" autocomplete="off" autocapitalize="none">
+        </div>
+        <div class="field" style="flex:2;min-width:180px;">
+          <label for="ghPath">File Path</label>
+          <input id="ghPath" type="text" value="data/jee-weekly-todo.json" autocomplete="off" autocapitalize="none">
+        </div>
+      </div>
+      <div class="field">
+        <label for="ghToken">GitHub Token (PAT)</label>
+        <input id="ghToken" type="password" placeholder="github_pat_..." autocomplete="off" autocapitalize="none" spellcheck="false">
+      </div>
+
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+        <button id="saveSyncBtn" class="pill-btn primary" type="button">Save Settings</button>
+        <label class="pill-btn" style="cursor:pointer;">
+          <input id="autoSyncToggle" type="checkbox" checked style="accent-color:#34d399;margin-right:4px;">
+          Auto-Sync
+        </label>
+        <button id="clearLocalBtn" class="pill-btn danger" type="button" style="margin-left:auto;">Clear Local Data</button>
+      </div>
+
+      <details style="margin-top:14px;">
+        <summary style="cursor:pointer;font-family:var(--mono);font-size:12px;color:var(--muted);">Sync Log &amp; Error Diagnostics</summary>
+        <div id="syncLogBox" class="log-box">Ready.</div>
+      </details>
+    </div>
+  </section>
+
+</div>
+
+<!-- Dock: Floating Bottom Pill on Phone, Vertical Left Rail on Tablet -->
+<nav class="dock" aria-label="Main navigation">
+  <button class="dock-btn active" data-tab="week" type="button">
+    <span class="dock-dot" style="background:#60a5fa;"></span>
+    <span>Week</span>
+  </button>
+  <button class="dock-btn" data-tab="chapters" type="button">
+    <span class="dock-dot" style="background:#34d399;"></span>
+    <span>Chapters</span>
+  </button>
+  <button class="dock-btn" data-tab="history" type="button">
+    <span class="dock-dot" style="background:#c084fc;"></span>
+    <span>History</span>
+  </button>
+  <button class="dock-btn" data-tab="sync" type="button">
+    <span class="dock-dot" style="background:#fbbf24;"></span>
+    <span>Sync</span>
+  </button>
+</nav>
+
+<!-- Add / Edit Task Modal -->
+<div id="taskModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 class="modal-title" id="taskModalTitle">Add Task</h3>
+      <button id="closeTaskModalBtn" class="circle-nav-btn" type="button" style="width:36px;height:36px;">×</button>
+    </div>
+
+    <input id="editTaskId" type="hidden" value="">
+
+    <div class="field">
+      <label>Day</label>
+      <div class="modal-chips" id="modalDayChips"></div>
+    </div>
+
+    <div class="field">
+      <label>Subject</label>
+      <div class="modal-chips" id="modalSubjectChips"></div>
+    </div>
+
+    <div class="field">
+      <label>Task Type (Built-in + Custom Recurring)</label>
+      <div class="modal-chips" id="modalTaskTypeChips"></div>
+      <div id="inlineCustomRow" class="inline-custom-row">
+        <input id="inlineCustomInput" type="text" placeholder="e.g., Short Notes, Ex-2">
+        <button id="inlineCustomAddBtn" class="pill-btn primary" type="button">Add</button>
+        <button id="inlineCustomCancelBtn" class="pill-btn" type="button">×</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="modalChapterSearch">Chapter (Optional)</label>
+      <input id="modalChapterSearch" type="search" placeholder="Search chapter…">
+      <div class="chapter-pick-list" id="modalChapterPickList"></div>
+      <div id="selectedChapterHint" style="margin-top:6px;font-family:var(--mono);font-size:11px;color:#c084fc;"></div>
+    </div>
+
+    <div class="field">
+      <label for="modalTaskTitle">Custom Note / Title</label>
+      <input id="modalTaskTitle" type="text" placeholder="e.g., 25 PYQs / Q1–Q15">
+    </div>
+
+    <div style="display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:14px;">
+      <button id="deleteTaskBtn" class="pill-btn danger" type="button" style="display:none;">Delete</button>
+      <div style="display:flex;gap:8px;margin-left:auto;">
+        <button id="cancelTaskBtn" class="pill-btn" type="button">Cancel</button>
+        <button id="saveTaskBtn" class="pill-btn primary" type="button">Save Task</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script id="embedded-data" type="application/json">{"schemaVersion":2,"updatedAt":0,"customTaskTypes":{},"deletedIds":{},"weeks":{}}</script>
+
+<script>
+(() => {
+  'use strict';
+
+  const LS_STATE = 'jee_weekly_planner_v2';
+  const LS_SYNC = 'jee_weekly_planner_sync_v1';
+  const LS_SHA = 'jee_weekly_planner_sha_v1';
+  const AUTO_PUSH_DEBOUNCE_MS = 800;
+  const POLL_INTERVAL_MS = 25000;
+
+  const DAYS = [
+    { key: 'Mon', full: 'MONDAY', color: '#60a5fa' },
+    { key: 'Tue', full: 'TUESDAY', color: '#34d399' },
+    { key: 'Wed', full: 'WEDNESDAY', color: '#fbbf24' },
+    { key: 'Thu', full: 'THURSDAY', color: '#c084fc' },
+    { key: 'Fri', full: 'FRIDAY', color: '#fb7185' },
+    { key: 'Sat', full: 'SATURDAY', color: '#38bdf8' },
+    { key: 'Sun', full: 'SUNDAY', color: '#a3e635' }
+  ];
+
+  const SUBJECTS = [
+    { name: 'Physics', color: '#60a5fa' },
+    { name: 'Maths', color: '#c084fc' },
+    { name: 'Inorganic Chemistry', color: '#34d399' },
+    { name: 'Physical Chemistry', color: '#fbbf24' },
+    { name: 'Organic Chemistry', color: '#fb7185' },
+    { name: 'CBT', color: '#38bdf8' },
+    { name: 'Physics Olympiad', color: '#a3e635' }
+  ];
+
+  const BUILT_IN_TASK_TYPES = {
+    'Physics': ['Lecture / Notes', 'HCV / Module', 'DPP / Sheet', 'PYQs', 'Revision', 'Test Analysis'],
+    'Maths': ['Lecture / Notes', 'Module / Black Book', 'DPP / Sheet', 'PYQs', 'Revision', 'Test Analysis'],
+    'Inorganic Chemistry': ['NCERT Reading', 'Lecture / Notes', 'Sheet / PYQs', 'Revision', 'Short Notes'],
+    'Physical Chemistry': ['Lecture / Notes', 'N. Awasthi / Module', 'DPP / Sheet', 'PYQs', 'Revision', 'Formula Sheet'],
+    'Organic Chemistry': ['Lecture / Notes', 'MS Chouhan / Module', 'Mechanism Practice', 'Named Reactions', 'PYQs', 'Revision'],
+    'CBT': ['Full Syllabus Mock', 'Part Test', 'Paper Analysis', 'Error Log', 'Re-attempt Wrong'],
+    'Physics Olympiad': ['I.E. Irodov', 'S.S. Krotov', 'Pathfinder', 'David Morin', 'Kevin Zhou Handouts']
+  };
+
+  const CHAPTERS_DB = {
+    'Physics': [
+      { c: '11', n: 'Units & Dimensions' },
+      { c: '11', n: 'Kinematics' },
+      { c: '11', n: 'Laws of Motion' },
+      { c: '11', n: 'Work, Energy & Power' },
+      { c: '11', n: 'Centre of Mass & Collisions' },
+      { c: '11', n: 'Rotational Motion' },
+      { c: '11', n: 'Gravitation' },
+      { c: '11', n: 'Properties of Matter & Fluids' },
+      { c: '11', n: 'Thermal Physics & Thermodynamics' },
+      { c: '11', n: 'SHM & Waves' },
+      { c: '12', n: 'Electrostatics' },
+      { c: '12', n: 'Capacitance' },
+      { c: '12', n: 'Current Electricity' },
+      { c: '12', n: 'Moving Charges & Magnetism' },
+      { c: '12', n: 'Electromagnetic Induction' },
+      { c: '12', n: 'Alternating Current' },
+      { c: '12', n: 'Ray Optics' },
+      { c: '12', n: 'Wave Optics' },
+      { c: '12', n: 'Modern Physics' },
+      { c: '12', n: 'Semiconductors & EM Waves' }
+    ],
+    'Maths': [
+      { c: '11', n: 'Quadratic Equations' },
+      { c: '11', n: 'Sequences & Series' },
+      { c: '11', n: 'Trigonometry' },
+      { c: '11', n: 'Straight Lines' },
+      { c: '11', n: 'Circles' },
+      { c: '11', n: 'Conic Sections' },
+      { c: '11', n: 'Permutations & Combinations' },
+      { c: '11', n: 'Binomial Theorem' },
+      { c: '11', n: 'Complex Numbers' },
+      { c: '12', n: 'Sets, Relations & Functions' },
+      { c: '12', n: 'Limits, Continuity & Differentiability' },
+      { c: '12', n: 'Application of Derivatives' },
+      { c: '12', n: 'Indefinite & Definite Integration' },
+      { c: '12', n: 'Area Under Curves' },
+      { c: '12', n: 'Differential Equations' },
+      { c: '12', n: 'Vectors & 3D Geometry' },
+      { c: '12', n: 'Matrices & Determinants' },
+      { c: '12', n: 'Probability' }
+    ],
+    'Inorganic Chemistry': [
+      { c: '11', n: 'Periodic Table & Periodicity' },
+      { c: '11', n: 'Chemical Bonding' },
+      { c: '11', n: 'Hydrogen & s-Block' },
+      { c: '11', n: 'p-Block (Group 13 & 14)' },
+      { c: '12', n: 'p-Block (Group 15–18)' },
+      { c: '12', n: 'd & f-Block Elements' },
+      { c: '12', n: 'Coordination Compounds' },
+      { c: '12', n: 'Metallurgy' },
+      { c: '12', n: 'Qualitative Analysis (Salt Analysis)' }
+    ],
+    'Physical Chemistry': [
+      { c: '11', n: 'Mole Concept' },
+      { c: '11', n: 'Atomic Structure' },
+      { c: '11', n: 'Gaseous State' },
+      { c: '11', n: 'Thermodynamics & Thermochemistry' },
+      { c: '11', n: 'Chemical Equilibrium' },
+      { c: '11', n: 'Ionic Equilibrium' },
+      { c: '11', n: 'Redox Reactions' },
+      { c: '12', n: 'Solutions & Colligative Properties' },
+      { c: '12', n: 'Electrochemistry' },
+      { c: '12', n: 'Chemical Kinetics' },
+      { c: '12', n: 'Surface Chemistry & Solid State' }
+    ],
+    'Organic Chemistry': [
+      { c: '11', n: 'IUPAC Nomenclature & Isomerism' },
+      { c: '11', n: 'General Organic Chemistry (GOC)' },
+      { c: '11', n: 'Hydrocarbons' },
+      { c: '12', n: 'Haloalkanes & Haloarenes' },
+      { c: '12', n: 'Alcohols, Phenols & Ethers' },
+      { c: '12', n: 'Aldehydes, Ketones & Carboxylic Acids' },
+      { c: '12', n: 'Amines' },
+      { c: '12', n: 'Biomolecules & Polymers' },
+      { c: '12', n: 'Practical Organic Chemistry' }
+    ]
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  function getSubjectColor(name) {
+    const found = SUBJECTS.find((s) => s.name === name);
+    return found ? found.color : '#60a5fa';
+  }
+
+  function appendLog(msg) {
+    const box = $('syncLogBox');
+    if (!box) return;
+    const stamp = new Date().toLocaleTimeString();
+    box.textContent = (box.textContent === 'Ready.' ? '' : box.textContent + '\n') + '[' + stamp + '] ' + msg;
+    box.scrollTop = box.scrollHeight;
+  }
+
+  let toastTimer = null;
+  function toast(msg) {
+    const el = $('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  /* UTF-8 Safe Base64 */
+  function utf8ToB64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+
+  function b64ToUtf8(b64) {
+    const bin = atob(String(b64 || '').replace(/\s+/g, ''));
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  /* ISO Week Helpers */
+  function getIsoWeekId(dateObj) {
+    const d = new Date(Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate()));
+    const dayNum = d.getUTCDay() || 7;
+    d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+    const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+    const weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+    return d.getUTCFullYear() + '-W' + String(weekNo).padStart(2, '0');
+  }
+
+  function isoWeekToMonday(weekId) {
+    const parts = String(weekId).split('-W');
+    const year = parseInt(parts[0], 10);
+    const week = parseInt(parts[1], 10);
+    const jan4 = new Date(Date.UTC(year, 0, 4));
+    const day = jan4.getUTCDay() || 7;
+    const monday = new Date(jan4);
+    monday.setUTCDate(jan4.getUTCDate() - day + 1 + (week - 1) * 7);
+    return monday;
+  }
+
+  function shiftIsoWeek(weekId, deltaWeeks) {
+    const mon = isoWeekToMonday(weekId);
+    mon.setUTCDate(mon.getUTCDate() + deltaWeeks * 7);
+    return getIsoWeekId(mon);
+  }
+
+  function formatShortDate(dateObj) {
+    return dateObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+  }
+
+  function formatWeekRange(weekId) {
+    const mon = isoWeekToMonday(weekId);
+    const sun = new Date(mon);
+    sun.setUTCDate(mon.getUTCDate() + 6);
+    return formatShortDate(mon) + ' - ' + formatShortDate(sun) + ', ' + sun.getUTCFullYear();
+  }
+
+  function todayDayKey() {
+    const idx = (new Date().getDay() + 6) % 7;
+    return DAYS[idx].key;
+  }
+
+  /* State & Merging */
+  function normalizeState(obj) {
+    const src = obj && typeof obj === 'object' ? obj : {};
+    return {
+      schemaVersion: 2,
+      updatedAt: Number(src.updatedAt) || 0,
+      customTaskTypes: src.customTaskTypes && typeof src.customTaskTypes === 'object' ? src.customTaskTypes : {},
+      deletedIds: src.deletedIds && typeof src.deletedIds === 'object' ? src.deletedIds : {},
+      weeks: src.weeks && typeof src.weeks === 'object' ? src.weeks : {}
+    };
+  }
+
+  function loadInitialState() {
+    try {
+      const raw = localStorage.getItem(LS_STATE);
+      if (raw) return normalizeState(JSON.parse(raw));
+    } catch (e) {
+      appendLog('localStorage read error: ' + e.message);
+    }
+    try {
+      const emb = $('embedded-data');
+      if (emb && emb.textContent.trim()) return normalizeState(JSON.parse(emb.textContent));
+    } catch {}
+    return normalizeState({});
+  }
+
+  function getTaskTypesForSubject(subject) {
+    const builtIn = BUILT_IN_TASK_TYPES[subject] || [];
+    const custom = Array.isArray(state.customTaskTypes[subject]) ? state.customTaskTypes[subject] : [];
+    const out = builtIn.slice();
+    custom.forEach((c) => { if (c && out.indexOf(c) === -1) out.push(c); });
+    return out;
+  }
+
+  function ensureWeek(weekId) {
+    if (!state.weeks[weekId]) state.weeks[weekId] = { tasks: [] };
+    if (!Array.isArray(state.weeks[weekId].tasks)) state.weeks[weekId].tasks = [];
+    return state.weeks[weekId];
+  }
+
+  function mergeStates(local, remote) {
+    const deletedIds = Object.assign({}, remote.deletedIds || {}, local.deletedIds || {});
+    const mergedTypes = {};
+    const subjSet = new Set(Object.keys(local.customTaskTypes || {}).concat(Object.keys(remote.customTaskTypes || {})));
+    subjSet.forEach((s) => {
+      const l = Array.isArray(local.customTaskTypes[s]) ? local.customTaskTypes[s] : [];
+      const r = Array.isArray(remote.customTaskTypes[s]) ? remote.customTaskTypes[s] : [];
+      mergedTypes[s] = Array.from(new Set(l.concat(r)));
+    });
+
+    const mergedWeeks = {};
+    const wkSet = new Set(Object.keys(local.weeks || {}).concat(Object.keys(remote.weeks || {})));
+    let localWon = false;
+
+    wkSet.forEach((wkId) => {
+      const map = new Map();
+      const rTasks = (remote.weeks[wkId] && Array.isArray(remote.weeks[wkId].tasks)) ? remote.weeks[wkId].tasks : [];
+      const lTasks = (local.weeks[wkId] && Array.isArray(local.weeks[wkId].tasks)) ? local.weeks[wkId].tasks : [];
+
+      rTasks.forEach((t) => {
+        if (!t || !t.id) return;
+        const delTs = Number(deletedIds[t.id]) || 0;
+        if (delTs && delTs >= (Number(t.updatedAt) || 0)) return;
+        map.set(t.id, t);
+      });
+
+      lTasks.forEach((t) => {
+        if (!t || !t.id) return;
+        const delTs = Number(deletedIds[t.id]) || 0;
+        if (delTs && delTs >= (Number(t.updatedAt) || 0)) return;
+        const ex = map.get(t.id);
+        const lTs = Number(t.updatedAt) || 0;
+        const rTs = ex ? (Number(ex.updatedAt) || 0) : 0;
+        if (!ex || lTs > rTs) {
+          map.set(t.id, t);
+          if (lTs > rTs) localWon = true;
+        }
+      });
+
+      mergedWeeks[wkId] = { tasks: Array.from(map.values()) };
+    });
+
+    return {
+      localWon,
+      state: {
+        schemaVersion: 2,
+        updatedAt: Math.max(Number(local.updatedAt) || 0, Number(remote.updatedAt) || 0),
+        customTaskTypes: mergedTypes,
+        deletedIds,
+        weeks: mergedWeeks
+      }
+    };
+  }
+
+  /* Runtime State */
+  let state = loadInitialState();
+  let activeWeek = getIsoWeekId(new Date());
+  let dayFilter = 'ALL';
+  let chapterSubjectFilter = 'Physics';
+  let modalDay = todayDayKey();
+  let modalSubject = 'Physics';
+  let modalTaskType = 'Lecture / Notes';
+  let modalChapter = '';
+  let hasUnsyncedChanges = false;
+  let autoPushTimer = null;
+  let syncInFlight = false;
+  let pendingPushAfterSync = false;
+
+  /* GitHub Auto-Sync */
+  function getSyncCfg() {
+    try {
+      const c = JSON.parse(localStorage.getItem(LS_SYNC) || '{}');
+      return {
+        owner: String(c.owner || '').trim(),
+        repo: String(c.repo || '').trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\/+$/, ''),
+        branch: String(c.branch || 'main').trim() || 'main',
+        path: String(c.path || 'data/jee-weekly-todo.json').trim().replace(/^\/+/, '') || 'data/jee-weekly-todo.json',
+        token: String(c.token || '').trim(),
+        autoSync: c.autoSync !== false
+      };
+    } catch {
+      return { owner: '', repo: '', branch: 'main', path: 'data/jee-weekly-todo.json', token: '', autoSync: true };
+    }
+  }
+
+  function isSyncReady(cfg) {
+    const c = cfg || getSyncCfg();
+    return Boolean(c.owner && c.repo && c.token && c.autoSync);
+  }
+
+  function setStatus(kind, label) {
+    const cls = 'status-pill' + (kind === 'synced' ? ' synced' : kind === 'syncing' ? ' syncing' : kind === 'error' ? ' error' : '');
+    if ($('topStatusBtn')) $('topStatusBtn').className = cls;
+    if ($('topStatusText')) $('topStatusText').textContent = label;
+    if ($('syncTabPill')) $('syncTabPill').className = cls;
+    if ($('syncTabStatusText')) $('syncTabStatusText').textContent = label;
+  }
+
+  function ghUrl(cfg) {
+    const repoPath = cfg.repo.includes('/') ? cfg.repo : (cfg.owner + '/' + cfg.repo);
+    return 'https://api.github.com/repos/' + repoPath + '/contents/' + cfg.path.split('/').map(encodeURIComponent).join('/');
+  }
+
+  async function fetchRemoteFile(cfg) {
+    const res = await fetch(ghUrl(cfg) + '?ref=' + encodeURIComponent(cfg.branch) + '&t=' + Date.now(), {
+      method: 'GET',
+      headers: {
+        'Authorization': 'Bearer ' + cfg.token.trim(),
+        'Accept': 'application/vnd.github+json'
+      },
+      cache: 'no-store'
+    });
+    if (res.status === 404) return { exists: false, sha: null, data: null };
+    if (!res.ok) throw new Error('GET HTTP ' + res.status + ': ' + (await res.text()).slice(0, 140));
+    const json = await res.json();
+    return { exists: true, sha: json.sha, data: normalizeState(JSON.parse(b64ToUtf8(json.content || ''))) };
+  }
+
+  function scheduleAutoPush() {
+    const cfg = getSyncCfg();
+    if (!isSyncReady(cfg)) return;
+    if (!navigator.onLine) { setStatus('local', 'Offline'); return; }
+    clearTimeout(autoPushTimer);
+    setStatus('syncing', 'Syncing…');
+    autoPushTimer = setTimeout(() => { pushToGitHub(false); }, AUTO_PUSH_DEBOUNCE_MS);
+  }
+
+  function saveState(markDirty) {
+    if (markDirty) {
+      state.updatedAt = Date.now();
+      hasUnsyncedChanges = true;
+    }
+    try { localStorage.setItem(LS_STATE, JSON.stringify(state)); } catch (e) { appendLog('Save error: ' + e.message); }
+    const cfg = getSyncCfg();
+    if (isSyncReady(cfg)) {
+      if (markDirty) scheduleAutoPush();
+      else if (!hasUnsyncedChanges) setStatus('synced', 'Auto-Synced');
+    } else {
+      setStatus('local', 'Offline');
+    }
+  }
+
+  async function pushToGitHub(isRetry) {
+    const cfg = getSyncCfg();
+    if (!isSyncReady(cfg) || !navigator.onLine) return;
+    if (syncInFlight) { pendingPushAfterSync = true; return; }
+    syncInFlight = true;
+    setStatus('syncing', 'Syncing…');
+    try {
+      const remote = await fetchRemoteFile(cfg);
+      if (remote.exists && remote.data) {
+        state = mergeStates(state, remote.data).state;
+        try { localStorage.setItem(LS_STATE, JSON.stringify(state)); } catch {}
+      }
+      const body = {
+        message: 'Auto-sync (' + new Date().toISOString() + ')',
+        content: utf8ToB64(JSON.stringify(state, null, 2)),
+        branch: cfg.branch
+      };
+      if (remote.sha) body.sha = remote.sha;
+      const res = await fetch(ghUrl(cfg), {
+        method: 'PUT',
+        headers: {
+          'Authorization': 'Bearer ' + cfg.token.trim(),
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(body)
+      });
+      if (res.status === 409 && !isRetry) {
+        syncInFlight = false;
+        appendLog('PUT 409 Conflict — retrying with fresh SHA…');
+        return await pushToGitHub(true);
+      }
+      if (!res.ok) throw new Error('PUT HTTP ' + res.status + ': ' + (await res.text()).slice(0, 140));
+      const out = await res.json();
+      if (out && out.content && out.content.sha) {
+        try { localStorage.setItem(LS_SHA, out.content.sha); } catch {}
+      }
+      hasUnsyncedChanges = false;
+      setStatus('synced', 'Auto-Synced');
+      appendLog('PUT OK (200/201).');
+    } catch (err) {
+      setStatus('error', 'Sync Error');
+      appendLog('PUSH FAILED -> ' + err.message);
+    } finally {
+      syncInFlight = false;
+      if (pendingPushAfterSync) {
+        pendingPushAfterSync = false;
+        scheduleAutoPush();
+      }
+    }
+  }
+
+  async function pullAndMerge(silent) {
+    const cfg = getSyncCfg();
+    if (!isSyncReady(cfg)) return;
+    if (!navigator.onLine) { setStatus('local', 'Offline'); return; }
+    if (syncInFlight) return;
+    syncInFlight = true;
+    if (!silent) setStatus('syncing', 'Syncing…');
+    try {
+      const remote = await fetchRemoteFile(cfg);
+      if (!remote.exists) {
+        syncInFlight = false;
+        if (Object.keys(state.weeks).length || Object.keys(state.customTaskTypes).length) scheduleAutoPush();
+        else setStatus('synced', 'Auto-Synced');
+        return;
+      }
+      const prevJson = JSON.stringify(state);
+      const localNewer = (Number(state.updatedAt) || 0) > (Number(remote.data.updatedAt) || 0);
+      const merged = mergeStates(state, remote.data);
+      state = merged.state;
+      const nextJson = JSON.stringify(state);
+      if (prevJson !== nextJson) {
+        try { localStorage.setItem(LS_STATE, nextJson); } catch {}
+        renderWeek();
+        if ($('view-chapters').classList.contains('active')) renderChapters();
+        if ($('view-history').classList.contains('active')) renderHistory();
+      }
+      if (localNewer || merged.localWon || hasUnsyncedChanges) {
+        syncInFlight = false;
+        scheduleAutoPush();
+        return;
+      }
+      hasUnsyncedChanges = false;
+      setStatus('synced', 'Auto-Synced');
+    } catch (err) {
+      setStatus('error', 'Sync Error');
+      appendLog('PULL FAILED -> ' + err.message);
+    } finally {
+      syncInFlight = false;
+    }
+  }
+
+  /* Render Week View */
+  function renderWeek() {
+    $('heroWeekTitle').textContent = activeWeek;
+    $('heroWeekRange').textContent = formatWeekRange(activeWeek);
+
+    const wk = ensureWeek(activeWeek);
+    const total = wk.tasks.length;
+    const done = wk.tasks.filter((t) => t.done).length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    $('weekProgressFill').style.width = pct + '%';
+    $('weekProgressText').textContent = done + ' / ' + total + ' done (' + pct + '%)';
+
+    const chipWrap = $('dayFilterChips');
+    chipWrap.innerHTML = '';
+    const allChip = document.createElement('button');
+    allChip.type = 'button';
+    allChip.className = 'day-chip' + (dayFilter === 'ALL' ? ' active' : '');
+    allChip.textContent = 'All Days';
+    allChip.addEventListener('click', () => { dayFilter = 'ALL'; renderWeek(); });
+    chipWrap.appendChild(allChip);
+
+    DAYS.forEach((d) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'day-chip' + (dayFilter === d.key ? ' active' : '');
+      btn.textContent = d.key;
+      btn.addEventListener('click', () => { dayFilter = d.key; renderWeek(); });
+      chipWrap.appendChild(btn);
+    });
+
+    const container = $('dayCardsContainer');
+    container.innerHTML = '';
+    const mon = isoWeekToMonday(activeWeek);
+
+    DAYS.forEach((d, idx) => {
+      if (dayFilter !== 'ALL' && dayFilter !== d.key) return;
+      const dateObj = new Date(mon);
+      dateObj.setUTCDate(mon.getUTCDate() + idx);
+      const dayTasks = wk.tasks.filter((t) => (t.day || 'Mon') === d.key);
+
+      const card = document.createElement('div');
+      card.className = 'day-card';
+
+      const head = document.createElement('div');
+      head.className = 'day-card-head';
+
+      const titleGroup = document.createElement('div');
+      titleGroup.className = 'day-title-group';
+      titleGroup.innerHTML = '<span class="day-dot" style="background:' + d.color + ';"></span><span class="day-name">' + d.full + '</span><span class="day-date">' + formatShortDate(dateObj) + '</span>';
+
+      const addBtn = document.createElement('button');
+      addBtn.type = 'button';
+      addBtn.className = 'day-add-btn';
+      addBtn.setAttribute('aria-label', 'Add task to ' + d.full);
+      addBtn.textContent = '+';
+      addBtn.addEventListener('click', () => openTaskModal(null, { day: d.key }));
+
+      head.appendChild(titleGroup);
+      head.appendChild(addBtn);
+      card.appendChild(head);
+
+      const body = document.createElement('div');
+      body.className = 'day-card-body';
+
+      if (!dayTasks.length) {
+        const empty = document.createElement('div');
+        empty.className = 'day-empty';
+        empty.textContent = 'No tasks yet';
+        body.appendChild(empty);
+      } else {
+        dayTasks.forEach((t) => {
+          const sColor = getSubjectColor(t.subject);
+          const item = document.createElement('div');
+          item.className = 'task-item' + (t.done ? ' done' : '');
+          item.style.setProperty('--subj-color', sColor);
+
+          const chk = document.createElement('button');
+          chk.type = 'button';
+          chk.className = 'task-check';
+          chk.textContent = t.done ? '✓' : '';
+          chk.addEventListener('click', () => {
+            t.done = !t.done;
+            t.updatedAt = Date.now();
+            saveState(true);
+            renderWeek();
+          });
+
+          const content = document.createElement('div');
+          content.className = 'task-content';
+          content.addEventListener('click', () => openTaskModal(t));
+
+          const ttl = document.createElement('div');
+          ttl.className = 'task-title';
+          ttl.textContent = t.title || t.chapter || t.taskType || t.subject;
+          content.appendChild(ttl);
+
+          const badges = document.createElement('div');
+          badges.className = 'task-badges';
+          const sBadge = document.createElement('span');
+          sBadge.className = 'badge';
+          sBadge.style.borderColor = sColor + '66';
+          sBadge.style.background = sColor + '1a';
+          sBadge.style.color = sColor;
+          sBadge.textContent = t.subject;
+          badges.appendChild(sBadge);
+
+          if (t.taskType) {
+            const tb = document.createElement('span');
+            tb.className = 'badge';
+            tb.textContent = t.taskType;
+            badges.appendChild(tb);
+          }
+          if (t.chapter) {
+            const cb = document.createElement('span');
+            cb.className = 'badge';
+            cb.style.color = '#d8b4fe';
+            cb.textContent = t.chapter;
+            badges.appendChild(cb);
+          }
+          content.appendChild(badges);
+
+          item.appendChild(chk);
+          item.appendChild(content);
+          body.appendChild(item);
+        });
+      }
+
+      card.appendChild(body);
+      container.appendChild(card);
+    });
+  }
+
+  /* Render Chapters View */
+  function renderChapters() {
+    const chChips = $('chapterSubjectChips');
+    chChips.innerHTML = '';
+    Object.keys(CHAPTERS_DB).forEach((subj) => {
+      const sColor = getSubjectColor(subj);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'day-chip' + (chapterSubjectFilter === subj ? ' active' : '');
+      if (chapterSubjectFilter === subj) {
+        btn.style.background = sColor + '26';
+        btn.style.borderColor = sColor;
+        btn.style.color = sColor;
+      } else {
+        btn.style.borderColor = sColor + '44';
+        btn.style.color = '#cbd5e1';
+      }
+      btn.innerHTML = '<span class="m-chip-dot" style="display:inline-block;margin-right:6px;background:' + sColor + ';"></span>' + subj;
+      btn.addEventListener('click', () => { chapterSubjectFilter = subj; renderChapters(); });
+      chChips.appendChild(btn);
+    });
+
+    const activeColor = getSubjectColor(chapterSubjectFilter);
+    const cls = $('chapterClassFilter').value;
+    const q = $('chapterSearchInput').value.trim().toLowerCase();
+    const list = (CHAPTERS_DB[chapterSubjectFilter] || []).filter((ch) => {
+      if (cls !== 'ALL' && ch.c !== cls) return false;
+      if (q && ch.n.toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+
+    const doneMap = {}, totMap = {};
+    Object.keys(state.weeks).forEach((wkId) => {
+      const ts = (state.weeks[wkId] && state.weeks[wkId].tasks) || [];
+      ts.forEach((t) => {
+        if (t.subject === chapterSubjectFilter && t.chapter) {
+          totMap[t.chapter] = (totMap[t.chapter] || 0) + 1;
+          if (t.done) doneMap[t.chapter] = (doneMap[t.chapter] || 0) + 1;
+        }
+      });
+    });
+
+    const wrap = $('chapterListContainer');
+    wrap.innerHTML = '';
+    if (!list.length) {
+      wrap.innerHTML = '<div class="day-empty">No matching chapters.</div>';
+      return;
+    }
+
+    list.forEach((ch) => {
+      const row = document.createElement('div');
+      row.className = 'chapter-row';
+      row.style.setProperty('--subj-color', activeColor);
+      const d = doneMap[ch.n] || 0;
+      const tot = totMap[ch.n] || 0;
+      const pct = tot ? Math.round((d / tot) * 100) : 0;
+
+      const info = document.createElement('div');
+      info.style.flex = '1';
+      info.style.minWidth = '0';
+      info.innerHTML = '<div style="font-size:13.5px;font-weight:600;color:' + activeColor + ';">' + ch.n + '</div>'
+        + '<div style="font-family:var(--mono);font-size:11px;color:#8e8ea0;margin-top:3px;">Class ' + ch.c + (tot ? ' · ' + d + '/' + tot + ' done (' + pct + '%)' : '') + '</div>'
+        + '<div class="subj-mini-bar"><div class="subj-mini-fill" style="width:' + pct + '%;background:' + activeColor + ';"></div></div>';
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pill-btn primary';
+      btn.style.height = '34px';
+      btn.style.padding = '0 12px';
+      btn.style.fontSize = '11.5px';
+      btn.style.background = activeColor;
+      btn.style.borderColor = activeColor;
+      btn.style.color = '#07090f';
+      btn.textContent = '+ Add to Week';
+      btn.addEventListener('click', () => openTaskModal(null, { subject: chapterSubjectFilter, chapter: ch.n, day: dayFilter !== 'ALL' ? dayFilter : todayDayKey() }));
+
+      row.appendChild(info);
+      row.appendChild(btn);
+      wrap.appendChild(row);
+    });
+  }
+
+  /* Render History View */
+  function renderHistory() {
+    const wkIds = Array.from(new Set(Object.keys(state.weeks).concat([activeWeek]))).sort();
+    const stats = wkIds.map((id) => {
+      const tasks = (state.weeks[id] && state.weeks[id].tasks) || [];
+      const done = tasks.filter((t) => t.done).length;
+      const total = tasks.length;
+      return { id, done, total, pct: total ? Math.round((done / total) * 100) : 0 };
+    });
+
+    const recent = stats.slice(-8);
+    const W = Math.max(320, recent.length * 64);
+    const H = 170;
+    const padL = 28, padR = 18, padT = 22, padB = 34;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const pts = recent.map((s, i) => ({
+      x: recent.length === 1 ? padL + plotW / 2 : padL + (i / (recent.length - 1)) * plotW,
+      y: padT + plotH - (s.pct / 100) * plotH,
+      s
+    }));
+
+    let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="' + H + '">';
+    svg += '<line x1="' + padL + '" y1="' + (padT + plotH) + '" x2="' + (W - padR) + '" y2="' + (padT + plotH) + '" stroke="#23232e" stroke-width="1"/>';
+    svg += '<text x="2" y="' + (padT + 4) + '" fill="#6b6b80" font-size="10" font-family="monospace">100%</text>';
+    svg += '<text x="8" y="' + (padT + plotH + 3) + '" fill="#6b6b80" font-size="10" font-family="monospace">0%</text>';
+    if (pts.length > 1) {
+      svg += '<path d="' + pts.map((p, i) => (i === 0 ? 'M' : 'L') + p.x.toFixed(1) + ' ' + p.y.toFixed(1)).join(' ') + '" fill="none" stroke="#93b4ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+    }
+    pts.forEach((p) => {
+      const lbl = p.s.id.split('-')[1] || p.s.id;
+      svg += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="5" fill="#34d399" stroke="#000" stroke-width="2"/>';
+      svg += '<text x="' + p.x.toFixed(1) + '" y="' + (p.y - 10).toFixed(1) + '" text-anchor="middle" fill="#e5e7eb" font-size="10" font-family="monospace">' + p.s.pct + '%</text>';
+      svg += '<text x="' + p.x.toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" fill="#8e8ea0" font-size="10" font-family="monospace">' + lbl + '</text>';
+    });
+    svg += '</svg>';
+    $('historyChartWrap').innerHTML = svg;
+
+    const subjWrap = $('historySubjectBreakdown');
+    subjWrap.innerHTML = '';
+    SUBJECTS.forEach((s) => {
+      let sDone = 0, sTot = 0;
+      Object.keys(state.weeks).forEach((wkId) => {
+        const ts = (state.weeks[wkId] && state.weeks[wkId].tasks) || [];
+        ts.forEach((t) => {
+          if (t.subject === s.name) {
+            sTot += 1;
+            if (t.done) sDone += 1;
+          }
+        });
+      });
+      const sPct = sTot ? Math.round((sDone / sTot) * 100) : 0;
+      const row = document.createElement('div');
+      row.className = 'history-subj-row';
+      row.innerHTML =
+        '<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-family:var(--mono);">'
+        + '<span style="display:inline-flex;align-items:center;gap:7px;font-weight:700;color:' + s.color + ';"><span class="m-chip-dot" style="background:' + s.color + ';"></span>' + s.name + '</span>'
+        + '<span style="color:#a1a1b5;">' + sDone + ' / ' + sTot + ' (' + sPct + '%)</span>'
+        + '</div>'
+        + '<div class="subj-mini-bar"><div class="subj-mini-fill" style="width:' + sPct + '%;background:' + s.color + ';"></div></div>';
+      subjWrap.appendChild(row);
+    });
+
+    const listWrap = $('historyListContainer');
+    listWrap.innerHTML = '';
+    stats.slice().reverse().forEach((s) => {
+      const row = document.createElement('div');
+      row.className = 'history-row';
+      row.innerHTML = '<div><div style="font-size:14px;font-weight:700;">' + s.id + '</div><div style="font-family:var(--mono);font-size:11px;color:#8e8ea0;">' + formatWeekRange(s.id) + '</div></div><div style="text-align:right;font-family:var(--mono);"><div style="font-size:14px;font-weight:700;color:#93b4ff;">' + s.pct + '%</div><div style="font-size:11px;color:#8e8ea0;">' + s.done + '/' + s.total + '</div></div>';
+      row.addEventListener('click', () => { activeWeek = s.id; switchTab('week'); });
+      listWrap.appendChild(row);
+    });
+  }
+
+  /* Render Sync Settings Form */
+  function renderSyncForm() {
+    const c = getSyncCfg();
+    $('ghOwner').value = c.owner;
+    $('ghRepo').value = c.repo;
+    $('ghBranch').value = c.branch;
+    $('ghPath').value = c.path;
+    $('ghToken').value = c.token;
+    $('autoSyncToggle').checked = c.autoSync;
+  }
+
+  /* Modal Renders */
+  function renderModalDayChips() {
+    const wrap = $('modalDayChips');
+    wrap.innerHTML = '';
+    DAYS.forEach((d) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'm-chip' + (modalDay === d.key ? ' active' : '');
+      btn.textContent = d.key;
+      btn.addEventListener('click', () => { modalDay = d.key; renderModalDayChips(); });
+      wrap.appendChild(btn);
+    });
+  }
+
+  function renderModalSubjectChips() {
+    const wrap = $('modalSubjectChips');
+    wrap.innerHTML = '';
+    SUBJECTS.forEach((s) => {
+      const active = modalSubject === s.name;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'm-chip' + (active ? ' active' : '');
+      if (active) {
+        btn.style.background = s.color + '26';
+        btn.style.borderColor = s.color;
+        btn.style.color = s.color;
+      } else {
+        btn.style.borderColor = s.color + '44';
+      }
+      btn.innerHTML = '<span class="m-chip-dot" style="background:' + s.color + ';"></span>' + s.name;
+      btn.addEventListener('click', () => {
+        modalSubject = s.name;
+        modalTaskType = getTaskTypesForSubject(modalSubject)[0] || '';
+        modalChapter = '';
+        $('modalChapterSearch').value = '';
+        $('inlineCustomRow').classList.remove('open');
+        renderModalSubjectChips();
+        renderModalTaskTypeChips();
+        renderModalChapters();
+      });
+      wrap.appendChild(btn);
+    });
+  }
+
+  function renderModalTaskTypeChips() {
+    const wrap = $('modalTaskTypeChips');
+    wrap.innerHTML = '';
+    const sColor = getSubjectColor(modalSubject);
+    const builtIns = BUILT_IN_TASK_TYPES[modalSubject] || [];
+    const customList = Array.isArray(state.customTaskTypes[modalSubject]) ? state.customTaskTypes[modalSubject] : [];
+
+    builtIns.forEach((tt) => {
+      const active = modalTaskType === tt;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'm-chip' + (active ? ' active' : '');
+      if (active) {
+        btn.style.background = sColor + '26';
+        btn.style.borderColor = sColor;
+        btn.style.color = sColor;
+      } else {
+        btn.style.borderColor = sColor + '33';
+      }
+      btn.textContent = tt;
+      btn.addEventListener('click', () => { modalTaskType = tt; renderModalTaskTypeChips(); });
+      wrap.appendChild(btn);
+    });
+
+    customList.forEach((tt) => {
+      const active = modalTaskType === tt;
+      const chipWrap = document.createElement('span');
+      chipWrap.className = 'm-chip-wrap' + (active ? ' active' : '');
+      if (active) {
+        chipWrap.style.background = sColor + '26';
+        chipWrap.style.borderColor = sColor;
+        chipWrap.style.color = sColor;
+      } else {
+        chipWrap.style.borderColor = sColor + '33';
+      }
+
+      const lbl = document.createElement('button');
+      lbl.type = 'button';
+      lbl.className = 'm-chip-lbl';
+      lbl.textContent = tt;
+      lbl.addEventListener('click', () => { modalTaskType = tt; renderModalTaskTypeChips(); });
+
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'm-chip-del';
+      del.textContent = '×';
+      del.addEventListener('click', (e) => {
+        e.stopPropagation();
+        state.customTaskTypes[modalSubject] = (state.customTaskTypes[modalSubject] || []).filter((x) => x !== tt);
+        if (modalTaskType === tt) modalTaskType = (BUILT_IN_TASK_TYPES[modalSubject] || [])[0] || '';
+        saveState(true);
+        renderModalTaskTypeChips();
+        toast('Removed "' + tt + '"');
+      });
+
+      chipWrap.appendChild(lbl);
+      chipWrap.appendChild(del);
+      wrap.appendChild(chipWrap);
+    });
+
+    const addBtn = document.createElement('button');
+    addBtn.type = 'button';
+    addBtn.className = 'm-chip m-chip-add';
+    addBtn.style.borderColor = sColor;
+    addBtn.style.color = sColor;
+    addBtn.style.background = sColor + '14';
+    addBtn.textContent = '+ Custom';
+    addBtn.addEventListener('click', () => {
+      $('inlineCustomRow').classList.add('open');
+      $('inlineCustomInput').value = '';
+      $('inlineCustomInput').focus();
+    });
+    wrap.appendChild(addBtn);
+  }
+
+  function renderModalChapters() {
+    const listEl = $('modalChapterPickList');
+    const hintEl = $('selectedChapterHint');
+    const q = $('modalChapterSearch').value.trim().toLowerCase();
+    const list = CHAPTERS_DB[modalSubject] || [];
+    hintEl.textContent = modalChapter ? 'Selected: ' + modalChapter : 'Optional';
+    listEl.innerHTML = '';
+
+    if (!list.length) {
+      listEl.innerHTML = '<div class="chapter-pick-item" style="color:#6b6b80;">No separate chapters for ' + modalSubject + '.</div>';
+      return;
+    }
+
+    list.filter((ch) => !q || ch.n.toLowerCase().indexOf(q) !== -1).forEach((ch) => {
+      const item = document.createElement('div');
+      item.className = 'chapter-pick-item' + (modalChapter === ch.n ? ' selected' : '');
+      item.innerHTML = '<span>' + ch.n + '</span><span style="color:#6b6b80;">' + ch.c + '</span>';
+      item.addEventListener('click', () => {
+        modalChapter = modalChapter === ch.n ? '' : ch.n;
+        renderModalChapters();
+      });
+      listEl.appendChild(item);
+    });
+  }
+
+  function openTaskModal(existing, prefill) {
+    if (existing) {
+      $('taskModalTitle').textContent = 'Edit Task';
+      $('editTaskId').value = existing.id;
+      $('deleteTaskBtn').style.display = 'inline-flex';
+      modalDay = existing.day || 'Mon';
+      modalSubject = existing.subject || 'Physics';
+      modalTaskType = existing.taskType || getTaskTypesForSubject(modalSubject)[0] || '';
+      modalChapter = existing.chapter || '';
+      $('modalTaskTitle').value = existing.title || '';
+    } else {
+      $('taskModalTitle').textContent = 'Add Task';
+      $('editTaskId').value = '';
+      $('deleteTaskBtn').style.display = 'none';
+      modalDay = (prefill && prefill.day) || (dayFilter !== 'ALL' ? dayFilter : todayDayKey());
+      modalSubject = (prefill && prefill.subject) || 'Physics';
+      modalTaskType = getTaskTypesForSubject(modalSubject)[0] || '';
+      modalChapter = (prefill && prefill.chapter) || '';
+      $('modalTaskTitle').value = '';
+    }
+    $('modalChapterSearch').value = '';
+    $('inlineCustomRow').classList.remove('open');
+    renderModalDayChips();
+    renderModalSubjectChips();
+    renderModalTaskTypeChips();
+    renderModalChapters();
+    $('taskModalBackdrop').classList.add('open');
+  }
+
+  function closeTaskModal() {
+    $('taskModalBackdrop').classList.remove('open');
+  }
+
+  function switchTab(tab) {
+    document.querySelectorAll('.view').forEach((v) => v.classList.remove('active'));
+    document.querySelectorAll('.dock-btn').forEach((b) => b.classList.remove('active'));
+    const view = $('view-' + tab);
+    if (view) view.classList.add('active');
+    const btn = document.querySelector('.dock-btn[data-tab="' + tab + '"]');
+    if (btn) btn.classList.add('active');
+
+    if (tab === 'week') renderWeek();
+    if (tab === 'chapters') renderChapters();
+    if (tab === 'history') renderHistory();
+    if (tab === 'sync') renderSyncForm();
+  }
+
+  function downloadFile(filename, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 250);
+  }
+
+  function init() {
+    document.querySelectorAll('.dock-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    $('topStatusBtn').addEventListener('click', () => switchTab('sync'));
+    $('topAddTaskBtn').addEventListener('click', () => openTaskModal(null, { day: dayFilter !== 'ALL' ? dayFilter : todayDayKey() }));
+
+    $('prevWeekBtn').addEventListener('click', () => { activeWeek = shiftIsoWeek(activeWeek, -1); renderWeek(); });
+    $('thisWeekBtn').addEventListener('click', () => { activeWeek = getIsoWeekId(new Date()); renderWeek(); });
+    $('nextWeekBtn').addEventListener('click', () => { activeWeek = shiftIsoWeek(activeWeek, 1); renderWeek(); });
+
+    $('chapterClassFilter').addEventListener('change', renderChapters);
+    $('chapterSearchInput').addEventListener('input', renderChapters);
+
+    $('closeTaskModalBtn').addEventListener('click', closeTaskModal);
+    $('cancelTaskBtn').addEventListener('click', closeTaskModal);
+    $('modalChapterSearch').addEventListener('input', renderModalChapters);
+    $('taskModalBackdrop').addEventListener('click', (e) => { if (e.target === $('taskModalBackdrop')) closeTaskModal(); });
+
+    // Inline custom recurring task-type add
+    $('inlineCustomAddBtn').addEventListener('click', () => {
+      const clean = $('inlineCustomInput').value.trim();
+      if (!clean) return;
+      if (!Array.isArray(state.customTaskTypes[modalSubject])) state.customTaskTypes[modalSubject] = [];
+      if (getTaskTypesForSubject(modalSubject).indexOf(clean) === -1) {
+        state.customTaskTypes[modalSubject].push(clean);
+        saveState(true);
+      }
+      modalTaskType = clean;
+      $('inlineCustomRow').classList.remove('open');
+      renderModalTaskTypeChips();
+      toast('Added "' + clean + '"');
+    });
+    $('inlineCustomCancelBtn').addEventListener('click', () => $('inlineCustomRow').classList.remove('open'));
+    $('inlineCustomInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); $('inlineCustomAddBtn').click(); }
+    });
+
+    $('saveTaskBtn').addEventListener('click', () => {
+      const id = $('editTaskId').value;
+      const title = $('modalTaskTitle').value.trim() || modalChapter || modalTaskType || modalSubject;
+      const wk = ensureWeek(activeWeek);
+      const now = Date.now();
+      if (id) {
+        const ex = wk.tasks.find((t) => t.id === id);
+        if (ex) {
+          ex.day = modalDay;
+          ex.subject = modalSubject;
+          ex.taskType = modalTaskType;
+          ex.chapter = modalChapter;
+          ex.title = title;
+          ex.updatedAt = now;
+        }
+      } else {
+        wk.tasks.push({
+          id: 't_' + now + '_' + Math.random().toString(36).slice(2, 7),
+          day: modalDay,
+          subject: modalSubject,
+          taskType: modalTaskType,
+          chapter: modalChapter,
+          title: title,
+          done: false,
+          updatedAt: now
+        });
+      }
+      saveState(true);
+      closeTaskModal();
+      switchTab('week');
+      toast(id ? 'Task updated' : 'Task added');
+    });
+
+    $('deleteTaskBtn').addEventListener('click', () => {
+      const id = $('editTaskId').value;
+      if (!id) return;
+      const wk = ensureWeek(activeWeek);
+      wk.tasks = wk.tasks.filter((t) => t.id !== id);
+      state.deletedIds[id] = Date.now();
+      saveState(true);
+      closeTaskModal();
+      renderWeek();
+      toast('Task deleted');
+    });
+
+    $('saveSyncBtn').addEventListener('click', () => {
+      const cfg = {
+        owner: $('ghOwner').value.trim(),
+        repo: $('ghRepo').value.trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\/+$/, ''),
+        branch: $('ghBranch').value.trim() || 'main',
+        path: $('ghPath').value.trim().replace(/^\/+/, '') || 'data/jee-weekly-todo.json',
+        token: $('ghToken').value.trim(),
+        autoSync: $('autoSyncToggle').checked
+      };
+      try { localStorage.setItem(LS_SYNC, JSON.stringify(cfg)); } catch {}
+      renderSyncForm();
+      appendLog('Saved sync config for ' + cfg.owner + '/' + cfg.repo + '/' + cfg.path);
+      toast('Sync settings saved');
+      if (isSyncReady(cfg)) pullAndMerge(false);
+      else setStatus('local', 'Offline');
+    });
+
+    $('autoSyncToggle').addEventListener('change', () => {
+      const cfg = getSyncCfg();
+      cfg.autoSync = $('autoSyncToggle').checked;
+      try { localStorage.setItem(LS_SYNC, JSON.stringify(cfg)); } catch {}
+      if (isSyncReady(cfg)) pullAndMerge(false);
+      else setStatus('local', 'Offline');
+    });
+
+    $('snapshotHtmlBtn').addEventListener('click', () => {
+      const safeJson = JSON.stringify(state).replace(/<\/script>/gi, '<\\/script>');
+      const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML.replace(
+        /<script id="embedded-data" type="application\/json">[\s\S]*?<\/script>/,
+        '<script id="embedded-data" type="application/json">' + safeJson + '<\/script>'
+      );
+      downloadFile('jee-planner-' + activeWeek + '.html', html, 'text/html;charset=utf-8');
+      toast('Snapshot downloaded');
+    });
+
+    $('exportJsonBtn').addEventListener('click', () => {
+      downloadFile('jee-weekly-todo.json', JSON.stringify(state, null, 2), 'application/json');
+      toast('JSON exported');
+    });
+
+    $('importJsonInput').addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          state = mergeStates(state, normalizeState(JSON.parse(String(r.result || '{}')))).state;
+          saveState(true);
+          renderWeek();
+          toast('JSON imported');
+        } catch (err) {
+          appendLog('Import error: ' + err.message);
+          toast('Invalid JSON');
+        }
+      };
+      r.readAsText(f);
+      e.target.value = '';
+    });
+
+    $('clearLocalBtn').addEventListener('click', () => {
+      try {
+        localStorage.removeItem(LS_STATE);
+        localStorage.removeItem(LS_SYNC);
+        localStorage.removeItem(LS_SHA);
+      } catch {}
+      state = normalizeState({});
+      hasUnsyncedChanges = false;
+      renderSyncForm();
+      renderWeek();
+      setStatus('local', 'Offline');
+      toast('Local data cleared');
+    });
+
+    try { renderWeek(); } catch (e) { appendLog('renderWeek error: ' + e.message); }
+    try { renderSyncForm(); } catch (e) { appendLog('renderSyncForm error: ' + e.message); }
+    try {
+      if (isSyncReady()) pullAndMerge(false);
+      else setStatus('local', 'Offline');
+    } catch (e) {
+      appendLog('Startup sync error: ' + e.message);
+      setStatus('local', 'Offline');
+    }
+
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') pullAndMerge(true); });
+    window.addEventListener('focus', () => pullAndMerge(true));
+    window.addEventListener('online', () => { if (hasUnsyncedChanges) scheduleAutoPush(); else pullAndMerge(true); });
+    window.addEventListener('offline', () => { setStatus('local', 'Offline'); });
+    setInterval(() => { if (document.visibilityState === 'visible' && isSyncReady()) pullAndMerge(true); }, POLL_INTERVAL_MS);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
