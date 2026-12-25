@@ -1,0 +1,2112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="JEE Planner">
+<meta name="description" content="Adaptive AMOLED dark weekly planner for JEE Advanced and Physics Olympiad preparation.">
+<link id="app-icon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%23000000'/%3E%3Crect x='22' y='22' width='148' height='148' rx='32' fill='%230D0E12' stroke='%23252832' stroke-width='6'/%3E%3Crect x='46' y='54' width='22' height='84' rx='11' fill='%238EB2EB'/%3E%3Crect x='76' y='54' width='22' height='84' rx='11' fill='%2366CCBE'/%3E%3Crect x='106' y='54' width='22' height='84' rx='11' fill='%23EED263'/%3E%3Crect x='136' y='54' width='10' height='84' rx='5' fill='%23CC9DF1'/%3E%3C/svg%3E">
+<link id="apple-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%23000000'/%3E%3Crect x='22' y='22' width='148' height='148' rx='32' fill='%230D0E12' stroke='%23252832' stroke-width='6'/%3E%3Crect x='46' y='54' width='22' height='84' rx='11' fill='%238EB2EB'/%3E%3Crect x='76' y='54' width='22' height='84' rx='11' fill='%2366CCBE'/%3E%3Crect x='106' y='54' width='22' height='84' rx='11' fill='%23EED263'/%3E%3Crect x='136' y='54' width='10' height='84' rx='5' fill='%23CC9DF1'/%3E%3C/svg%3E">
+<title>WEEKLY PLANNER — JEE Adv & Olympiad</title>
+<style>
+  :root {
+    --bg: #000000;
+    --surface: #0D0E12;
+    --surface-2: #15171D;
+    --border: #252832;
+    --border-strong: #393E4D;
+    --text: #F4F5F8;
+    --text-muted: #9BA1B2;
+    --text-dim: #666C7D;
+
+    /* Muted Pastel Palette */
+    --blue-100: #8EB2EB;
+    --blue-80: #78A1E2;
+    --green-100: #BEEFE8;
+    --green-80: #98E1D7;
+    --green-60: #66CCBE;
+    --yellow-100: #F4E687;
+    --yellow-80: #EED263;
+    --purple-100: #DCB6F7;
+    --purple-80: #CC9DF1;
+    --red-100: #F0A3A3;
+    --red-80: #E58787;
+
+    --sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --radius: 18px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.42;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  button, input, select, textarea {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+  }
+
+  .app {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 16px 18px calc(116px + env(safe-area-inset-bottom));
+  }
+
+  /* ===== Top Utility Header ===== */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .brand-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .brand-bars {
+    display: inline-flex;
+    gap: 3px;
+    align-items: center;
+  }
+  .brand-bars span {
+    width: 4px;
+    height: 16px;
+    border-radius: 999px;
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 14px;
+    min-height: 40px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    touch-action: manipulation;
+    transition: border-color 0.14s, background 0.14s, transform 0.1s;
+    white-space: nowrap;
+  }
+  .btn:hover { border-color: var(--border-strong); background: var(--surface-2); }
+  .btn:active { transform: scale(0.97); }
+
+  .btn-primary {
+    background: var(--blue-100);
+    color: #06090F;
+    border-color: var(--blue-100);
+    font-weight: 700;
+  }
+  .btn-primary:hover { background: var(--blue-80); border-color: var(--blue-80); }
+
+  .btn-quick-more {
+    background: rgba(102, 204, 190, 0.16);
+    border-color: var(--green-60);
+    color: var(--green-100);
+    font-weight: 700;
+  }
+  .btn-quick-more:hover { background: rgba(102, 204, 190, 0.28); border-color: var(--green-80); }
+
+  .btn-install {
+    background: rgba(204, 157, 241, 0.16);
+    border-color: var(--purple-80);
+    color: var(--purple-100);
+    font-weight: 700;
+  }
+
+  .btn-danger {
+    color: var(--red-100);
+    border-color: rgba(229, 135, 135, 0.35);
+    background: rgba(229, 135, 135, 0.12);
+  }
+
+  .btn-icon {
+    padding: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+  }
+
+  .sync-badge {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    padding: 8px 13px;
+    min-height: 40px;
+    border-radius: 999px;
+    border: 1px solid rgba(102, 204, 190, 0.3);
+    background: rgba(102, 204, 190, 0.08);
+    color: var(--green-100);
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+  }
+  .sync-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--text-dim);
+  }
+  .sync-badge.ok .sync-dot { background: var(--green-60); }
+  .sync-badge.syncing { border-color: rgba(238, 210, 99, 0.45); background: rgba(238, 210, 99, 0.1); color: var(--yellow-100); }
+  .sync-badge.syncing .sync-dot { background: var(--yellow-80); }
+  .sync-badge.conflict,
+  .sync-badge.error { border-color: rgba(229, 135, 135, 0.45); background: rgba(229, 135, 135, 0.12); color: var(--red-100); }
+  .sync-badge.conflict .sync-dot,
+  .sync-badge.error .sync-dot { background: var(--red-80); }
+
+  /* ===== Planner Sheet Header ===== */
+  .planner-header {
+    margin-top: 14px;
+    padding: 16px 18px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+  .planner-title-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .planner-title {
+    margin: 0;
+    font-size: clamp(26px, 4.4vw, 42px);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 0.96;
+    text-transform: uppercase;
+  }
+
+  .planner-motto {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: clamp(20px, 2.8vw, 28px);
+    color: var(--green-80);
+    line-height: 1;
+    border-bottom: 2px solid var(--green-80);
+    padding-bottom: 2px;
+    transform: rotate(-3deg);
+    user-select: none;
+  }
+
+  .planner-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+
+  .meta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+  .meta-pill.month-pill { border-color: rgba(142, 178, 235, 0.45); }
+  .meta-pill.week-pill { border-color: rgba(204, 157, 241, 0.45); }
+  .meta-pill .label { color: var(--text-muted); font-weight: 700; }
+
+  .week-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+  }
+
+  /* ===== Stats & Filters ===== */
+  .stats-strip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    padding: 9px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .stats-strip::-webkit-scrollbar { display: none; }
+
+  .stat-total {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding-right: 12px;
+    border-right: 1px solid var(--border);
+    white-space: nowrap;
+    color: var(--green-100);
+  }
+
+  .stat-chip {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    padding: 6px 12px;
+    min-height: 34px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text-muted);
+    white-space: nowrap;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .stat-chip.active {
+    border-color: var(--text);
+    color: var(--text);
+    background: var(--surface-2);
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+
+  .filter-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  select.compact {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 8px 14px;
+    min-height: 38px;
+    font-size: 12.5px;
+    color: var(--text);
+    outline: none;
+  }
+
+  .conflict-banner, .readonly-banner {
+    margin-top: 12px;
+    padding: 12px 16px;
+    border-radius: 16px;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .conflict-banner { border: 1px solid rgba(229, 135, 135, 0.45); background: rgba(229, 135, 135, 0.12); }
+  .readonly-banner { border: 1px solid rgba(238, 210, 99, 0.4); background: rgba(238, 210, 99, 0.1); font-size: 13px; color: var(--yellow-100); }
+  .conflict-banner.show, .readonly-banner.show { display: flex; }
+
+  /* ===== Responsive 3x3 Tablet Grid -> Stacked Phone Layout ===== */
+  .planner-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 14px;
+  }
+
+  .day-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    min-height: 260px;
+    overflow: hidden;
+  }
+
+  .day-card.note-card { grid-column: span 2; }
+  .day-card.today { border-color: var(--blue-80); box-shadow: inset 0 0 0 1px rgba(120, 161, 226, 0.25); }
+
+  .day-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface-2);
+  }
+
+  .day-accent {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 7px;
+  }
+
+  .day-name {
+    font-weight: 800;
+    font-size: 13.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .day-date {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-left: 6px;
+  }
+
+  .day-add-btn {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  .day-body {
+    padding: 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+
+  .empty-day {
+    color: var(--text-dim);
+    font-size: 12.5px;
+    font-family: var(--mono);
+    padding: 22px 8px;
+    text-align: center;
+  }
+
+  /* ===== Task Card with 40x40 Big Tick ===== */
+  .task-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    touch-action: manipulation;
+  }
+  .task-item.done { opacity: 0.65; }
+  .task-item.done .task-title { text-decoration: line-through; color: var(--text-muted); }
+
+  .big-tick {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    border-radius: 12px;
+    border: 2.5px solid var(--border-strong);
+    background: var(--surface);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: background 0.14s, border-color 0.14s, transform 0.1s;
+  }
+  .big-tick:active { transform: scale(0.93); }
+  .big-tick.in-progress {
+    border-color: var(--yellow-80);
+    background: rgba(238, 210, 99, 0.18);
+    color: var(--yellow-100);
+  }
+  .big-tick.done {
+    border-color: var(--green-60);
+    background: var(--green-60);
+    color: #050908;
+  }
+
+  .task-content { flex: 1; min-width: 0; cursor: pointer; padding-top: 1px; }
+  .task-title { font-size: 14.5px; font-weight: 600; color: var(--text); word-break: break-word; }
+  .task-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; align-items: center; }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+  }
+  .tag-subject { font-weight: 700; color: #05070B; border-color: transparent; }
+
+  .task-notes-preview {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-top: 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* ===== Note + Backlog Card ===== */
+  .note-pill-header {
+    padding: 12px 14px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .note-pill {
+    background: rgba(204, 157, 241, 0.14);
+    border: 1px solid rgba(204, 157, 241, 0.45);
+    color: var(--purple-100);
+    border-radius: 999px;
+    padding: 5px 16px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+  .note-textarea {
+    width: 100%;
+    flex: 1;
+    min-height: 110px;
+    background: transparent;
+    border: none;
+    outline: none;
+    resize: vertical;
+    padding: 12px 16px;
+    color: var(--text);
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .backlog-section { border-top: 1px dashed var(--border); padding: 10px 12px 12px; }
+  .backlog-title { font-family: var(--mono); font-size: 11.5px; color: var(--text-muted); margin-bottom: 8px; }
+
+  /* ===== Floating Multi-Color Bottom Tab Bar ===== */
+  .bottom-tabbar-wrap {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    display: flex;
+    justify-content: center;
+    padding: 0 10px;
+    z-index: 80;
+    pointer-events: none;
+  }
+
+  .bottom-tabbar {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px;
+    border-radius: 999px;
+    background: rgba(13, 14, 18, 0.95);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border-strong);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.82);
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .bottom-tabbar::-webkit-scrollbar { display: none; }
+
+  .tab-pill {
+    appearance: none;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 8px 13px;
+    min-height: 42px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+  }
+  .tab-pill[data-tab="planner"].active {
+    background: rgba(142, 178, 235, 0.18);
+    border-color: var(--blue-100);
+    color: var(--blue-100);
+  }
+  .tab-pill[data-tab="history"].active {
+    background: rgba(102, 204, 190, 0.18);
+    border-color: var(--green-80);
+    color: var(--green-100);
+  }
+  .tab-pill[data-tab="categories"].active {
+    background: rgba(204, 157, 241, 0.18);
+    border-color: var(--purple-100);
+    color: var(--purple-100);
+  }
+  .tab-pill[data-tab="add"] {
+    background: var(--yellow-80);
+    color: #090804;
+    border-color: var(--yellow-80);
+  }
+  .tab-pill[data-tab="sync"] {
+    background: rgba(229, 135, 135, 0.16);
+    border-color: rgba(240, 163, 163, 0.5);
+    color: var(--red-100);
+  }
+
+  .tab-sep { width: 1px; height: 22px; background: var(--border); margin: 0 2px; flex-shrink: 0; }
+
+  .tab-nav-btn {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-weight: 700;
+  }
+
+  /* ===== Views, History, Categories ===== */
+  .view { display: none; }
+  .view.active { display: block; }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-top: 14px;
+  }
+  .panel-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .sparkline-wrap { width: 100%; overflow-x: auto; }
+  .history-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+  .history-card { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 14px; cursor: pointer; }
+  .history-card:hover { border-color: var(--border-strong); }
+  .progress-bar { height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin: 8px 0; }
+  .progress-fill { height: 100%; background: var(--green-60); border-radius: 999px; }
+
+  .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+  .cat-card { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+  .mat-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+  .mat-row {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 13px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  /* ===== Modals & Fast Chip Grids ===== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.82);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    z-index: 120;
+  }
+  .modal-backdrop.open { display: flex; }
+
+  .modal {
+    width: 100%;
+    max-width: 600px;
+    max-height: 92vh;
+    overflow-y: auto;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px;
+    padding: 18px;
+  }
+
+  .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .modal-header h3 { margin: 0; font-size: 16px; font-weight: 700; }
+
+  .field { margin-bottom: 12px; }
+  .field label {
+    display: block;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .input, .select, .textarea {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    padding: 10px 12px;
+    color: var(--text);
+    outline: none;
+  }
+  .input:focus, .select:focus, .textarea:focus { border-color: var(--blue-80); }
+
+  .chip-row { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip-btn {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 8px 13px;
+    min-height: 38px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-family: var(--mono);
+    font-weight: 500;
+    cursor: pointer;
+    touch-action: manipulation;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.12s, border-color 0.12s, color 0.12s, transform 0.08s;
+  }
+  .chip-btn:active { transform: scale(0.95); }
+  .chip-btn.selected {
+    background: var(--blue-100);
+    color: #05070B;
+    border-color: var(--blue-100);
+    font-weight: 700;
+  }
+  .chip-btn.selected-accent {
+    color: #05070B;
+    border-color: transparent;
+    font-weight: 700;
+  }
+
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  .toast {
+    position: fixed;
+    bottom: calc(82px + env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 12px;
+    z-index: 200;
+    display: none;
+    white-space: nowrap;
+    max-width: calc(100vw - 24px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .toast.show { display: block; }
+
+  /* ===== Adaptive Breakpoints: Tablet & Phone ===== */
+  @media (max-width: 960px) {
+    .planner-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .day-card.note-card { grid-column: span 2; }
+  }
+
+  @media (max-width: 640px) {
+    .app { padding: 12px 12px calc(108px + env(safe-area-inset-bottom)); }
+    .planner-grid { grid-template-columns: 1fr; gap: 12px; }
+    .day-card { min-height: auto; }
+    .day-card.note-card { grid-column: span 1; }
+    .planner-header { padding: 14px; }
+    .week-nav { margin-left: 0; width: 100%; justify-content: space-between; }
+    .filter-bar { flex-direction: column; align-items: stretch; }
+    .filter-group { width: 100%; }
+    select.compact { flex: 1; min-width: 0; }
+    #rolloverBtn { width: 100%; }
+    .row-2 { grid-template-columns: 1fr; }
+    .tab-nav-btn { display: none; }
+    .tab-pill { padding: 8px 11px; font-size: 12px; gap: 5px; }
+    .tab-pill .dot { width: 6px; height: 6px; }
+    .modal-backdrop { align-items: flex-end; padding: 0; }
+    .modal { border-radius: 22px 22px 0 0; max-height: 90vh; padding-bottom: calc(18px + env(safe-area-inset-bottom)); }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Top Utility Header -->
+  <header class="topbar">
+    <div class="brand-mark">
+      <span class="brand-bars">
+        <span style="background:var(--blue-100)"></span>
+        <span style="background:var(--green-60)"></span>
+        <span style="background:var(--yellow-80)"></span>
+        <span style="background:var(--purple-100)"></span>
+      </span>
+      <span>JEE ADV · OLYMPIAD</span>
+    </div>
+
+    <div class="top-actions">
+      <button id="installAppBtn" class="btn btn-install" type="button" style="display:none;">Install App</button>
+      <button id="syncBadge" class="sync-badge" type="button" title="GitHub Sync Settings">
+        <span class="sync-dot"></span>
+        <span id="syncBadgeText">Local only</span>
+      </button>
+      <button id="downloadHtmlBtn" class="btn" type="button">Save HTML</button>
+    </div>
+  </header>
+
+  <!-- Conflict Resolution Banner -->
+  <div id="conflictBanner" class="conflict-banner">
+    <div style="font-size:13px;"><strong>Sync Conflict:</strong> Remote GitHub file changed on another device.</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button id="resolveMergeBtn" class="btn btn-primary" type="button">Merge Weeks</button>
+      <button id="resolveRemoteBtn" class="btn" type="button">Use Remote</button>
+      <button id="resolveLocalBtn" class="btn btn-danger" type="button">Force Push Local</button>
+    </div>
+  </div>
+
+  <!-- Planner View -->
+  <main id="view-planner" class="view active">
+    <section class="planner-header">
+      <div class="planner-title-row">
+        <h1 class="planner-title">Weekly Planner</h1>
+        <div class="planner-motto">Fighting!</div>
+      </div>
+
+      <div class="planner-meta-row">
+        <div class="meta-pill month-pill"><span class="label">MONTH:</span><span id="monthLabel">December 2026</span></div>
+        <div class="meta-pill week-pill"><span class="label">WEEK OF:</span><span id="weekOfLabel">2026-W52 · Dec 21–27</span></div>
+        <div class="week-nav">
+          <button id="prevWeekBtn" class="btn btn-icon" type="button" title="Previous week">&larr;</button>
+          <button id="todayWeekBtn" class="btn" type="button">This Week</button>
+          <button id="nextWeekBtn" class="btn btn-icon" type="button" title="Next week">&rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="readonlyBanner" class="readonly-banner">
+      <span>Viewing past week (<strong id="readonlyWeekId"></strong>) in read-only mode.</span>
+      <button id="unlockWeekBtn" class="btn" type="button">Unlock Editing</button>
+    </div>
+
+    <div id="statsStrip" class="stats-strip"></div>
+
+    <div class="filter-bar">
+      <div class="filter-group">
+        <select id="filterSubject" class="compact" aria-label="Filter by subject"></select>
+        <select id="filterMaterial" class="compact" aria-label="Filter by material"></select>
+        <select id="filterStatus" class="compact" aria-label="Filter by status">
+          <option value="ALL">All Status</option>
+          <option value="pending">Pending</option>
+          <option value="in_progress">In Progress</option>
+          <option value="done">Done</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <button id="rolloverBtn" class="btn" type="button">Rollover Unfinished &rarr;</button>
+      </div>
+    </div>
+
+    <section id="plannerGrid" class="planner-grid"></section>
+  </main>
+
+  <!-- History View -->
+  <section id="view-history" class="view">
+    <div class="panel">
+      <div class="panel-title">
+        <span>Completion Trend</span>
+        <span id="historySummaryMeta" style="font-family:var(--mono);font-size:12px;color:var(--text-muted);"></span>
+      </div>
+      <div id="sparklineWrap" class="sparkline-wrap"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-title"><span>All Recorded Weeks</span></div>
+      <div id="historyList" class="history-list"></div>
+    </div>
+  </section>
+
+  <!-- Categories View -->
+  <section id="view-categories" class="view">
+    <div class="panel">
+      <div class="panel-title"><span>Add Subject</span></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <input id="newSubjectName" class="input" style="max-width:300px;" placeholder="e.g., Astronomy Olympiad">
+        <select id="newSubjectColor" class="select" style="max-width:160px;">
+          <option value="#8EB2EB">Blue</option>
+          <option value="#66CCBE">Green</option>
+          <option value="#EED263">Yellow</option>
+          <option value="#CC9DF1">Purple</option>
+          <option value="#E58787">Red</option>
+        </select>
+        <button id="addSubjectBtn" class="btn btn-primary" type="button">Add Subject</button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-title"><span>Manage Subjects, Material Types &amp; Sub-tags</span></div>
+      <div id="categoryGrid" class="cat-grid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- Floating Multi-Color Bottom Tab Bar -->
+<nav class="bottom-tabbar-wrap" aria-label="Bottom Navigation">
+  <div class="bottom-tabbar">
+    <button id="dockPrevWeek" class="tab-nav-btn" type="button" title="Previous week">&larr;</button>
+    <button class="tab-pill active" data-tab="planner" type="button">
+      <span class="dot" style="background:var(--blue-100)"></span>
+      <span>Planner</span>
+    </button>
+    <button class="tab-pill" data-tab="history" type="button">
+      <span class="dot" style="background:var(--green-60)"></span>
+      <span>History</span>
+    </button>
+    <button class="tab-pill" data-tab="categories" type="button">
+      <span class="dot" style="background:var(--purple-100)"></span>
+      <span>Categories</span>
+    </button>
+    <div class="tab-sep"></div>
+    <button class="tab-pill" data-tab="add" type="button">+ Task</button>
+    <button class="tab-pill" data-tab="sync" type="button">Sync</button>
+    <button id="dockNextWeek" class="tab-nav-btn" type="button" title="Next week">&rarr;</button>
+  </div>
+</nav>
+
+<!-- Fast Chip-Based Task Modal (No Title Input) -->
+<div id="taskModal" class="modal-backdrop">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle">
+    <div class="modal-header">
+      <h3 id="taskModalTitle">Quick Add Task</h3>
+      <button id="closeTaskModalBtn" class="btn btn-icon" type="button">&times;</button>
+    </div>
+    <form id="taskForm">
+      <input type="hidden" id="taskId">
+
+      <div class="field">
+        <label>Subject</label>
+        <div id="subjectChips" class="chip-row"></div>
+      </div>
+
+      <div class="field">
+        <label>Material Type</label>
+        <div id="materialChips" class="chip-row"></div>
+      </div>
+
+      <div id="subtagField" class="field" style="display:none;">
+        <label>Sub-tag (Optional)</label>
+        <div id="subtagChips" class="chip-row"></div>
+      </div>
+
+      <div class="field">
+        <label>Day</label>
+        <div id="dayChips" class="chip-row"></div>
+      </div>
+
+      <div class="field">
+        <label>Status</label>
+        <div id="statusChips" class="chip-row"></div>
+      </div>
+
+      <div class="field">
+        <label for="taskNotes">Notes / Chapter / Q-range (Optional)</label>
+        <textarea id="taskNotes" class="textarea" rows="2" placeholder="e.g., Rotational Motion, Q1–Q25"></textarea>
+      </div>
+
+      <div class="modal-footer" style="flex-wrap:wrap;">
+        <button id="deleteTaskBtn" class="btn btn-danger" type="button" style="display:none;">Delete</button>
+        <div style="display:flex;gap:8px;margin-left:auto;flex-wrap:wrap;">
+          <button id="cancelTaskBtn" class="btn" type="button">Cancel</button>
+          <button id="saveAndAddBtn" class="btn btn-quick-more" type="button">Save &amp; +Another</button>
+          <button class="btn btn-primary" type="submit">Save Task</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- GitHub Sync Modal -->
+<div id="syncModal" class="modal-backdrop">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
+    <div class="modal-header">
+      <h3 id="syncModalTitle">GitHub Backend Sync</h3>
+      <button id="closeSyncModalBtn" class="btn btn-icon" type="button">&times;</button>
+    </div>
+    <div style="font-size:13px;color:var(--text-muted);margin-bottom:12px;">
+      Token stays strictly in <code>localStorage</code> and is never written to synced JSON or exported HTML.
+    </div>
+    <div class="field">
+      <label for="ghToken">GitHub Personal Access Token</label>
+      <input id="ghToken" class="input" type="password" placeholder="ghp_... or github_pat_...">
+    </div>
+    <div class="field">
+      <label for="ghRepo">Repository (owner/repo)</label>
+      <input id="ghRepo" class="input" placeholder="username/jee-planner-data">
+    </div>
+    <div class="row-2">
+      <div class="field">
+        <label for="ghBranch">Branch</label>
+        <input id="ghBranch" class="input" value="main">
+      </div>
+      <div class="field">
+        <label for="ghPath">JSON File Path</label>
+        <input id="ghPath" class="input" value="data/jee-weekly-todo.json">
+      </div>
+    </div>
+    <div class="field" style="display:flex;align-items:center;gap:8px;">
+      <input id="ghAutoSync" type="checkbox" style="width:18px;height:18px;">
+      <label for="ghAutoSync" style="margin:0;text-transform:none;font-family:var(--sans);font-size:13.5px;color:var(--text);">Auto-push changes to GitHub (debounced)</label>
+    </div>
+    <div id="syncStatusDetail" style="font-family:var(--mono);font-size:12px;color:var(--text-muted);background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:9px 12px;margin-bottom:12px;">
+      Status: Local only
+    </div>
+    <div class="modal-footer" style="flex-wrap:wrap;">
+      <button id="saveSyncConfigBtn" class="btn btn-primary" type="button">Save Settings</button>
+      <div style="display:flex;gap:8px;margin-left:auto;">
+        <button id="pullBtn" class="btn" type="button">Pull Remote</button>
+        <button id="pushBtn" class="btn" type="button">Push Local</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<!-- Embedded Self-Contained App Data -->
+<script id="app-data" type="application/json">
+{
+  "schemaVersion": 1,
+  "lastModified": "2026-12-25T17:16:00.000Z",
+  "categories": {
+    "Maths": {
+      "color": "#8EB2EB",
+      "materials": {
+        "Module": ["Ex-1", "Ex-2", "Ex-3", "Ex-4 JM", "Ex-4 JA"],
+        "Class work": [],
+        "Revision test": [],
+        "Class test": [],
+        "Assignment": ["A", "B", "C"]
+      }
+    },
+    "Physics": {
+      "color": "#66CCBE",
+      "materials": {
+        "Module": ["Ex-1", "Ex-2", "Ex-3", "Ex-4 JM", "Ex-4 JA"],
+        "SQB": [],
+        "Quiz": [],
+        "Practice assignment": []
+      }
+    },
+    "Inorganic Chemistry": {
+      "color": "#EED263",
+      "materials": {
+        "CRPT": [],
+        "Class test": [],
+        "Races": [],
+        "NCERT reading": [],
+        "Module": ["Ex-1", "Ex-2", "Ex-3", "Ex-4 JM", "Ex-4 JA"]
+      }
+    },
+    "Organic Chemistry": {
+      "color": "#CC9DF1",
+      "materials": {
+        "Module": ["Ex-1", "Ex-2", "Ex-3", "Ex-4 JM", "Ex-4 JA"],
+        "Home assignment": []
+      }
+    },
+    "Physical Chemistry": {
+      "color": "#E58787",
+      "materials": {
+        "Module": ["Ex-1", "Ex-2", "Ex-3", "Ex-4 JM", "Ex-4 JA"],
+        "Home test": [],
+        "QB": [],
+        "Class test": []
+      }
+    },
+    "Physics Olympiad": {
+      "color": "#98E1D7",
+      "materials": {
+        "Paper analysis": [],
+        "Practice problem": [],
+        "Material reading": []
+      }
+    },
+    "CBT": {
+      "color": "#78A1E2",
+      "materials": {
+        "Analysis": []
+      }
+    }
+  },
+  "weeks": {}
+}
+</script>
+
+<script>
+(() => {
+  'use strict';
+
+  // Dynamic Web App Manifest Blob for Phone Home Screen Installation (HTTP/HTTPS)
+  try {
+    const iconSvg = document.getElementById('app-icon')?.getAttribute('href') || '';
+    const manifest = {
+      name: 'JEE Weekly Planner',
+      short_name: 'JEE Planner',
+      description: 'Adaptive AMOLED dark weekly planner for JEE Advanced and Physics Olympiad preparation.',
+      start_url: location.href.startsWith('http') ? location.href.split('#')[0] : './',
+      display: 'standalone',
+      background_color: '#000000',
+      theme_color: '#000000',
+      icons: [
+        { src: iconSvg, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+        { src: iconSvg, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+      ]
+    };
+    const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+    const manifestUrl = URL.createObjectURL(manifestBlob);
+    const link = document.createElement('link');
+    link.rel = 'manifest';
+    link.href = manifestUrl;
+    document.head.appendChild(link);
+  } catch (e) {}
+
+  let deferredInstallPrompt = null;
+  const installBtn = document.getElementById('installAppBtn');
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    if (installBtn) installBtn.style.display = 'inline-flex';
+  });
+  if (installBtn) {
+    installBtn.addEventListener('click', async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      installBtn.style.display = 'none';
+    });
+  }
+
+  const LS_DATA_KEY = 'jee_planner_state_v1';
+  const LS_GH_KEY = 'jee_planner_gh_config_v1';
+  const DAYS = [
+    { key: 'Mon', label: 'MONDAY', offset: 0, color: '#8EB2EB' },
+    { key: 'Tue', label: 'TUESDAY', offset: 1, color: '#66CCBE' },
+    { key: 'Wed', label: 'WEDNESDAY', offset: 2, color: '#EED263' },
+    { key: 'Thu', label: 'THURSDAY', offset: 3, color: '#CC9DF1' },
+    { key: 'Fri', label: 'FRIDAY', offset: 4, color: '#E58787' },
+    { key: 'Sat', label: 'SATURDAY', offset: 5, color: '#98E1D7' },
+    { key: 'Sun', label: 'SUNDAY', offset: 6, color: '#78A1E2' }
+  ];
+
+  // ISO Week Helpers
+  function getISOWeekId(date = new Date()) {
+    const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+    const dayNum = d.getUTCDay() || 7;
+    d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+    const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+    const weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+    return `${d.getUTCFullYear()}-W${String(weekNo).padStart(2, '0')}`;
+  }
+
+  function getMondayOfISOWeek(weekId) {
+    const [y, w] = weekId.split('-W').map(Number);
+    const jan4 = new Date(Date.UTC(y, 0, 4));
+    const dayNum = jan4.getUTCDay() || 7;
+    const monday = new Date(jan4);
+    monday.setUTCDate(jan4.getUTCDate() - dayNum + 1 + (w - 1) * 7);
+    return monday;
+  }
+
+  function shiftISOWeek(weekId, deltaWeeks) {
+    const mon = getMondayOfISOWeek(weekId);
+    mon.setUTCDate(mon.getUTCDate() + deltaWeeks * 7);
+    return getISOWeekId(new Date(mon.getUTCFullYear(), mon.getUTCMonth(), mon.getUTCDate()));
+  }
+
+  function formatWeekHeader(weekId) {
+    const mon = getMondayOfISOWeek(weekId);
+    const sun = new Date(mon);
+    sun.setUTCDate(mon.getUTCDate() + 6);
+    const monthLong = mon.toLocaleString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+    const m1 = mon.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' });
+    const m2 = sun.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' });
+    const range = m1 === m2 ? `${m1} ${mon.getUTCDate()}–${sun.getUTCDate()}` : `${m1} ${mon.getUTCDate()} – ${m2} ${sun.getUTCDate()}`;
+    return { monthLong, range };
+  }
+
+  function formatDayDate(weekId, offset) {
+    const mon = getMondayOfISOWeek(weekId);
+    const d = new Date(mon);
+    d.setUTCDate(mon.getUTCDate() + offset);
+    return d.toLocaleString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+  }
+
+  function getTodayKey() {
+    return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date().getDay()];
+  }
+
+  function uid() {
+    return 't_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  // App State
+  const currentISOWeek = getISOWeekId(new Date());
+  let activeWeekId = currentISOWeek;
+  const unlockedPastWeeks = new Set();
+  let filterSubject = 'ALL';
+  let filterMaterial = 'ALL';
+  let filterStatus = 'ALL';
+
+  let modalSubject = '';
+  let modalMaterial = '';
+  let modalSubtag = '';
+  let modalDay = '';
+  let modalStatus = 'pending';
+  let lastUsedSubject = '';
+  let lastUsedDay = '';
+
+  let remoteSha = null;
+  let pendingRemoteData = null;
+  let autoPushTimer = null;
+
+  function loadEmbeddedData() {
+    try {
+      return JSON.parse(document.getElementById('app-data').textContent.trim());
+    } catch {
+      return { schemaVersion: 1, lastModified: new Date().toISOString(), categories: {}, weeks: {} };
+    }
+  }
+
+  function loadInitialState() {
+    const embedded = loadEmbeddedData();
+    try {
+      const raw = localStorage.getItem(LS_DATA_KEY);
+      if (raw) {
+        const local = JSON.parse(raw);
+        if (new Date(local.lastModified || 0) >= new Date(embedded.lastModified || 0)) return local;
+      }
+    } catch {}
+    return embedded;
+  }
+
+  let state = loadInitialState();
+  if (!state.weeks) state.weeks = {};
+  if (!state.categories) state.categories = loadEmbeddedData().categories;
+
+  function ensureWeek(weekId) {
+    if (!state.weeks[weekId]) {
+      state.weeks[weekId] = { tasks: [], notes: '', archived: weekId < currentISOWeek, summary: { total: 0, done: 0 } };
+    }
+    return state.weeks[weekId];
+  }
+
+  function recomputeSummary(weekId) {
+    const wk = ensureWeek(weekId);
+    wk.summary = { total: wk.tasks.length, done: wk.tasks.filter(t => t.status === 'done').length };
+  }
+
+  function persistState({ schedulePush = true } = {}) {
+    state.lastModified = new Date().toISOString();
+    recomputeSummary(activeWeekId);
+    try {
+      localStorage.setItem(LS_DATA_KEY, JSON.stringify(state));
+    } catch {}
+    if (schedulePush) scheduleAutoPush();
+  }
+
+  function isWeekReadOnly(weekId) {
+    return weekId < currentISOWeek && !unlockedPastWeeks.has(weekId);
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  // GitHub REST Contents API
+  function getGhConfig() {
+    try {
+      return Object.assign(
+        { token: '', repo: '', branch: 'main', path: 'data/jee-weekly-todo.json', autoSync: true },
+        JSON.parse(localStorage.getItem(LS_GH_KEY) || '{}')
+      );
+    } catch {
+      return { token: '', repo: '', branch: 'main', path: 'data/jee-weekly-todo.json', autoSync: true };
+    }
+  }
+
+  function saveGhConfig(cfg) {
+    localStorage.setItem(LS_GH_KEY, JSON.stringify(cfg));
+  }
+
+  function setSyncBadge(stateKey, text) {
+    const badge = document.getElementById('syncBadge');
+    badge.className = 'sync-badge ' + (stateKey === 'local' ? '' : stateKey);
+    document.getElementById('syncBadgeText').textContent = text;
+    const detail = document.getElementById('syncStatusDetail');
+    if (detail) detail.textContent = `Status: ${text}`;
+  }
+
+  function utf8ToBase64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    bytes.forEach(b => { bin += String.fromCharCode(b); });
+    return btoa(bin);
+  }
+
+  function base64ToUtf8(b64) {
+    const bin = atob(b64.replace(/\s+/g, ''));
+    const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+    return new TextDecoder().decode(bytes);
+  }
+
+  function ghConfigured() {
+    const c = getGhConfig();
+    return Boolean(c.token && c.repo && c.path);
+  }
+
+  function ghEndpoint(cfg) {
+    return `https://api.github.com/repos/${cfg.repo}/contents/${cfg.path.replace(/^\/+/, '')}`;
+  }
+
+  async function pullFromGitHub(silent = false) {
+    const cfg = getGhConfig();
+    if (!ghConfigured()) { setSyncBadge('local', 'Local only'); return; }
+    setSyncBadge('syncing', 'Syncing...');
+    try {
+      const res = await fetch(`${ghEndpoint(cfg)}?ref=${encodeURIComponent(cfg.branch || 'main')}&_=${Date.now()}`, {
+        headers: { Authorization: `token ${cfg.token}`, Accept: 'application/vnd.github.v3+json' }
+      });
+      if (res.status === 404) { remoteSha = null; setSyncBadge('ok', 'New remote file'); return; }
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const meta = await res.json();
+      remoteSha = meta.sha;
+      const remoteData = JSON.parse(base64ToUtf8(meta.content));
+      if (new Date(remoteData.lastModified || 0) > new Date(state.lastModified || 0) || !silent) {
+        state = remoteData;
+        localStorage.setItem(LS_DATA_KEY, JSON.stringify(state));
+        renderAll();
+      }
+      setSyncBadge('ok', 'Synced');
+      if (!silent) showToast('Pulled from GitHub');
+    } catch (err) {
+      setSyncBadge('error', navigator.onLine ? 'Sync error' : 'Offline');
+      if (!silent) showToast('Pull failed: ' + err.message);
+    }
+  }
+
+  async function pushToGitHub({ force = false } = {}) {
+    const cfg = getGhConfig();
+    if (!ghConfigured()) { showToast('Configure GitHub sync first'); return; }
+    setSyncBadge('syncing', 'Pushing...');
+    try {
+      const body = {
+        message: `Planner sync (${activeWeekId})`,
+        content: utf8ToBase64(JSON.stringify(state, null, 2)),
+        branch: cfg.branch || 'main'
+      };
+      if (remoteSha) body.sha = remoteSha;
+      const res = await fetch(ghEndpoint(cfg), {
+        method: 'PUT',
+        headers: {
+          Authorization: `token ${cfg.token}`,
+          Accept: 'application/vnd.github.v3+json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(body)
+      });
+      if ((res.status === 409 || res.status === 422) && !force) {
+        const check = await fetch(`${ghEndpoint(cfg)}?ref=${encodeURIComponent(cfg.branch || 'main')}&_=${Date.now()}`, {
+          headers: { Authorization: `token ${cfg.token}`, Accept: 'application/vnd.github.v3+json' }
+        });
+        if (check.ok) {
+          const meta = await check.json();
+          remoteSha = meta.sha;
+          pendingRemoteData = JSON.parse(base64ToUtf8(meta.content));
+          document.getElementById('conflictBanner').classList.add('show');
+          setSyncBadge('conflict', 'Conflict');
+          return;
+        }
+      }
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      remoteSha = data.content?.sha || remoteSha;
+      pendingRemoteData = null;
+      document.getElementById('conflictBanner').classList.remove('show');
+      setSyncBadge('ok', 'Synced now');
+      showToast('Pushed to GitHub');
+    } catch (err) {
+      setSyncBadge('error', navigator.onLine ? 'Push error' : 'Offline');
+      showToast('Push failed: ' + err.message);
+    }
+  }
+
+  function scheduleAutoPush() {
+    const cfg = getGhConfig();
+    if (!ghConfigured() || !cfg.autoSync) return;
+    clearTimeout(autoPushTimer);
+    autoPushTimer = setTimeout(() => pushToGitHub({ force: false }), 1500);
+  }
+
+  function mergeStates(local, remote) {
+    const mergedCategories = { ...remote.categories, ...local.categories };
+    const allWeeks = new Set([...Object.keys(local.weeks || {}), ...Object.keys(remote.weeks || {})]);
+    const mergedWeeks = {};
+    allWeeks.forEach(wid => {
+      const lw = local.weeks?.[wid] || { tasks: [], notes: '', archived: wid < currentISOWeek };
+      const rw = remote.weeks?.[wid] || { tasks: [], notes: '', archived: wid < currentISOWeek };
+      const map = new Map();
+      (rw.tasks || []).forEach(t => map.set(t.id, t));
+      (lw.tasks || []).forEach(t => {
+        const ex = map.get(t.id);
+        if (!ex || new Date(t.updatedAt || 0) >= new Date(ex.updatedAt || 0)) map.set(t.id, t);
+      });
+      const tasks = Array.from(map.values());
+      mergedWeeks[wid] = {
+        tasks,
+        notes: (lw.notes || '').length >= (rw.notes || '').length ? (lw.notes || '') : (rw.notes || ''),
+        archived: wid < currentISOWeek,
+        summary: { total: tasks.length, done: tasks.filter(t => t.status === 'done').length }
+      };
+    });
+    return { schemaVersion: 1, lastModified: new Date().toISOString(), categories: mergedCategories, weeks: mergedWeeks };
+  }
+
+  function downloadUpdatedHtml() {
+    const cleanState = JSON.stringify(state, null, 2).replace(/<\/script/gi, '<\\/script');
+    const clone = document.documentElement.cloneNode(true);
+    const dataNode = clone.querySelector('#app-data');
+    if (dataNode) dataNode.textContent = '\n' + cleanState + '\n';
+    const dynamicManifest = clone.querySelector('link[rel="manifest"]');
+    if (dynamicManifest) dynamicManifest.remove();
+    const blob = new Blob(['<!DOCTYPE html>\n' + clone.outerHTML], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `jee-weekly-planner-${activeWeekId}.html`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showToast('Saved offline HTML snapshot');
+  }
+
+  // Rendering: Filters & Stats
+  function renderFilters() {
+    const subSel = document.getElementById('filterSubject');
+    const matSel = document.getElementById('filterMaterial');
+    const subjects = Object.keys(state.categories);
+    subSel.innerHTML = `<option value="ALL">All Subjects</option>` +
+      subjects.map(s => `<option value="${escapeHtml(s)}"${filterSubject === s ? ' selected' : ''}>${escapeHtml(s)}</option>`).join('');
+    const materials = new Set();
+    (filterSubject !== 'ALL' && state.categories[filterSubject] ? [filterSubject] : subjects)
+      .forEach(s => Object.keys(state.categories[s].materials).forEach(m => materials.add(m)));
+    matSel.innerHTML = `<option value="ALL">All Materials</option>` +
+      Array.from(materials).map(m => `<option value="${escapeHtml(m)}"${filterMaterial === m ? ' selected' : ''}>${escapeHtml(m)}</option>`).join('');
+    document.getElementById('filterStatus').value = filterStatus;
+  }
+
+  function renderStats(week) {
+    const strip = document.getElementById('statsStrip');
+    const total = week.tasks.length;
+    const done = week.tasks.filter(t => t.status === 'done').length;
+    let html = `<div class="stat-total">${done} / ${total} DONE</div>`;
+    Object.keys(state.categories).forEach(subj => {
+      const color = state.categories[subj].color || '#8EB2EB';
+      const st = week.tasks.filter(t => t.subject === subj);
+      const sd = st.filter(t => t.status === 'done').length;
+      if (!st.length && filterSubject !== subj) return;
+      html += `<button type="button" class="stat-chip${filterSubject === subj ? ' active' : ''}" data-filter-subj="${escapeHtml(subj)}">
+        <span class="dot" style="background:${color}"></span>
+        <span>${escapeHtml(subj.replace(' Chemistry', ' Chem').replace('Physics Olympiad', 'Olympiad'))}: ${sd}/${st.length}</span>
+      </button>`;
+    });
+    strip.innerHTML = html;
+    strip.querySelectorAll('[data-filter-subj]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const s = btn.getAttribute('data-filter-subj');
+        filterSubject = filterSubject === s ? 'ALL' : s;
+        filterMaterial = 'ALL';
+        renderPlanner();
+      });
+    });
+  }
+
+  function matchesFilter(task) {
+    if (filterSubject !== 'ALL' && task.subject !== filterSubject) return false;
+    if (filterMaterial !== 'ALL' && task.material !== filterMaterial) return false;
+    if (filterStatus !== 'ALL' && task.status !== filterStatus) return false;
+    return true;
+  }
+
+  function renderTaskHtml(task, readOnly) {
+    const cat = state.categories[task.subject] || { color: '#8EB2EB' };
+    const tickClass = task.status === 'done' ? 'done' : task.status === 'in_progress' ? 'in-progress' : '';
+    const icon = task.status === 'done'
+      ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4"><polyline points="20 6 9 17 4 12"/></svg>`
+      : task.status === 'in_progress'
+        ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="8"/></svg>`
+        : '';
+    const primaryLabel = task.subtag ? `${task.material} · ${task.subtag}` : task.material;
+    return `<div class="task-item ${task.status === 'done' ? 'done' : ''}" data-id="${escapeHtml(task.id)}">
+      <button type="button" class="big-tick ${tickClass}" data-action="toggle" ${readOnly ? 'disabled' : ''} aria-label="Toggle status">${icon}</button>
+      <div class="task-content" data-action="edit">
+        <div class="task-title">${escapeHtml(primaryLabel)}</div>
+        <div class="task-tags">
+          <span class="tag tag-subject" style="background:${cat.color}">${escapeHtml(task.subject)}</span>
+        </div>
+        ${task.notes ? `<div class="task-notes-preview">${escapeHtml(task.notes)}</div>` : ''}
+      </div>
+    </div>`;
+  }
+
+  function renderPlanner() {
+    const week = ensureWeek(activeWeekId);
+    const { monthLong, range } = formatWeekHeader(activeWeekId);
+    document.getElementById('monthLabel').textContent = monthLong;
+    document.getElementById('weekOfLabel').textContent = `${activeWeekId} · ${range}`;
+    const readOnly = isWeekReadOnly(activeWeekId);
+    document.getElementById('readonlyBanner').classList.toggle('show', readOnly);
+    document.getElementById('readonlyWeekId').textContent = activeWeekId;
+
+    renderFilters();
+    renderStats(week);
+
+    const grid = document.getElementById('plannerGrid');
+    const todayKey = activeWeekId === currentISOWeek ? getTodayKey() : null;
+
+    let html = DAYS.map(d => {
+      const tasks = week.tasks.filter(t => t.day === d.key && matchesFilter(t));
+      return `<div class="day-card ${todayKey === d.key ? 'today' : ''}">
+        <div class="day-header">
+          <div><span class="day-accent" style="background:${d.color}"></span><span class="day-name">${d.label}</span><span class="day-date">${formatDayDate(activeWeekId, d.offset)}</span></div>
+          ${readOnly ? '' : `<button class="day-add-btn" type="button" data-add-day="${d.key}">+</button>`}
+        </div>
+        <div class="day-body">${tasks.length ? tasks.map(t => renderTaskHtml(t, readOnly)).join('') : `<div class="empty-day">No tasks</div>`}</div>
+      </div>`;
+    }).join('');
+
+    const backlog = week.tasks.filter(t => t.day === 'Backlog' && matchesFilter(t));
+    html += `<div class="day-card note-card">
+      <div class="note-pill-header">
+        <span class="note-pill">NOTE:</span>
+        ${readOnly ? '' : `<button class="btn" type="button" data-add-day="Backlog">+ Backlog</button>`}
+      </div>
+      <textarea id="weekNoteInput" class="note-textarea" ${readOnly ? 'readonly' : ''} placeholder="Weekly focus, mock test targets, weak topics to revise...">${escapeHtml(week.notes || '')}</textarea>
+      <div class="backlog-section">
+        <div class="backlog-title">UNSCHEDULED / BACKLOG (${backlog.length})</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">${backlog.map(t => renderTaskHtml(t, readOnly)).join('')}</div>
+      </div>
+    </div>`;
+
+    grid.innerHTML = html;
+
+    grid.querySelectorAll('[data-add-day]').forEach(btn => {
+      btn.addEventListener('click', () => openTaskModal(null, btn.getAttribute('data-add-day')));
+    });
+
+    grid.querySelectorAll('.task-item').forEach(row => {
+      const id = row.getAttribute('data-id');
+      const tick = row.querySelector('[data-action="toggle"]');
+      const content = row.querySelector('[data-action="edit"]');
+      if (tick && !readOnly) {
+        tick.addEventListener('click', (e) => {
+          e.stopPropagation();
+          cycleTaskStatus(id);
+        });
+      }
+      if (content) {
+        content.addEventListener('click', () => {
+          if (readOnly) {
+            showToast('Unlock editing to modify past weeks');
+            return;
+          }
+          openTaskModal(id);
+        });
+      }
+    });
+
+    const noteEl = document.getElementById('weekNoteInput');
+    if (noteEl && !readOnly) {
+      let noteTimer = null;
+      noteEl.addEventListener('input', () => {
+        week.notes = noteEl.value;
+        clearTimeout(noteTimer);
+        noteTimer = setTimeout(() => persistState(), 500);
+      });
+    }
+  }
+
+  function cycleTaskStatus(taskId) {
+    const wk = ensureWeek(activeWeekId);
+    const task = wk.tasks.find(t => t.id === taskId);
+    if (!task) return;
+    task.status = task.status === 'pending' ? 'in_progress' : task.status === 'in_progress' ? 'done' : 'pending';
+    task.updatedAt = new Date().toISOString();
+    persistState();
+    renderPlanner();
+  }
+
+  function rolloverUnfinished() {
+    if (isWeekReadOnly(activeWeekId)) {
+      showToast('Unlock past week first');
+      return;
+    }
+    const wk = ensureWeek(activeWeekId);
+    const unfinished = wk.tasks.filter(t => t.status !== 'done');
+    if (!unfinished.length) {
+      showToast('Nothing unfinished to roll over');
+      return;
+    }
+    const nextId = shiftISOWeek(activeWeekId, 1);
+    const nextWk = ensureWeek(nextId);
+    let added = 0;
+    unfinished.forEach(t => {
+      if (!nextWk.tasks.some(nt => nt.rolledFromId === t.id)) {
+        nextWk.tasks.push({
+          ...t,
+          id: uid(),
+          rolledFromId: t.id,
+          day: 'Backlog',
+          status: 'pending',
+          updatedAt: new Date().toISOString()
+        });
+        added++;
+      }
+    });
+    recomputeSummary(nextId);
+    persistState();
+    showToast(`Rolled over ${added} task${added === 1 ? '' : 's'} to ${nextId}`);
+  }
+
+  // History View
+  function renderHistory() {
+    const weekIds = Object.keys(state.weeks).sort().reverse();
+    const wrap = document.getElementById('historyList');
+    const spark = document.getElementById('sparklineWrap');
+    const meta = document.getElementById('historySummaryMeta');
+    if (!weekIds.length) {
+      wrap.innerHTML = `<div class="empty-day">No recorded weeks yet.</div>`;
+      spark.innerHTML = '';
+      meta.textContent = '';
+      return;
+    }
+    const totalAll = weekIds.reduce((a, id) => a + (state.weeks[id].tasks?.length || 0), 0);
+    const doneAll = weekIds.reduce((a, id) => a + (state.weeks[id].tasks?.filter(t => t.status === 'done').length || 0), 0);
+    meta.textContent = `${weekIds.length} weeks · ${doneAll}/${totalAll} done`;
+
+    const asc = [...weekIds].reverse().slice(-12);
+    const bw = 42, gap = 14, h = 96;
+    const svgW = Math.max(asc.length * (bw + gap) + 12, 260);
+    let bars = '';
+    asc.forEach((id, i) => {
+      const tasks = state.weeks[id].tasks || [];
+      const pct = tasks.length ? Math.round((tasks.filter(t => t.status === 'done').length / tasks.length) * 100) : 0;
+      const bh = Math.max(4, Math.round((pct / 100) * 58));
+      const x = 6 + i * (bw + gap);
+      bars += `<rect x="${x}" y="10" width="${bw}" height="58" rx="6" fill="#15171D"/>
+               <rect x="${x}" y="${68 - bh}" width="${bw}" height="${bh}" rx="6" fill="#66CCBE"/>
+               <text x="${x + bw / 2}" y="86" text-anchor="middle" fill="#9BA1B2" font-size="11" font-family="monospace">${id.split('-')[1]}</text>
+               <text x="${x + bw / 2}" y="${Math.max(65 - bh, 20)}" text-anchor="middle" fill="#F4F5F8" font-size="10" font-family="monospace">${pct}%</text>`;
+    });
+    spark.innerHTML = `<svg width="${svgW}" height="${h}" viewBox="0 0 ${svgW} ${h}">${bars}</svg>`;
+
+    wrap.innerHTML = weekIds.map(id => {
+      const tasks = state.weeks[id].tasks || [];
+      const done = tasks.filter(t => t.status === 'done').length;
+      const pct = tasks.length ? Math.round((done / tasks.length) * 100) : 0;
+      const { range } = formatWeekHeader(id);
+      return `<div class="history-card" data-open-week="${id}">
+        <div style="display:flex;justify-content:space-between;">
+          <strong style="font-family:var(--mono);">${id}</strong>
+          <span style="font-family:var(--mono);color:var(--text-muted);">${done}/${tasks.length} (${pct}%)</span>
+        </div>
+        <div style="font-size:12px;color:var(--text-dim);margin-top:2px;">${range}</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+      </div>`;
+    }).join('');
+    wrap.querySelectorAll('[data-open-week]').forEach(c => {
+      c.addEventListener('click', () => {
+        activeWeekId = c.getAttribute('data-open-week');
+        switchView('planner');
+      });
+    });
+  }
+
+  // Categories View
+  function renderCategories() {
+    const grid = document.getElementById('categoryGrid');
+    grid.innerHTML = Object.entries(state.categories).map(([subj, info]) => {
+      const mats = Object.entries(info.materials || {}).map(([mat, tags]) =>
+        `<div class="mat-row">
+          <div>
+            <strong>${escapeHtml(mat)}</strong>
+            ${tags.length ? `<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;">${tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}</div>` : ''}
+          </div>
+          <button type="button" class="btn btn-icon" data-del-mat="${escapeHtml(subj)}::${escapeHtml(mat)}">&times;</button>
+        </div>`
+      ).join('');
+      return `<div class="cat-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="dot" style="background:${info.color || '#8EB2EB'};width:10px;height:10px;"></span>
+            <strong>${escapeHtml(subj)}</strong>
+          </div>
+          <button type="button" class="btn btn-icon" data-del-subj="${escapeHtml(subj)}">&times;</button>
+        </div>
+        <div class="mat-list">${mats}</div>
+        <div style="margin-top:10px;display:flex;flex-direction:column;gap:6px;">
+          <input class="input" data-new-mat-name="${escapeHtml(subj)}" placeholder="New material type...">
+          <input class="input" data-new-mat-tags="${escapeHtml(subj)}" placeholder="Sub-tags comma-separated (optional)">
+          <button type="button" class="btn" data-add-mat="${escapeHtml(subj)}">Add Material</button>
+        </div>
+      </div>`;
+    }).join('');
+
+    grid.querySelectorAll('[data-add-mat]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const subj = btn.getAttribute('data-add-mat');
+        const mname = grid.querySelector(`[data-new-mat-name="${CSS.escape(subj)}"]`).value.trim();
+        const tags = grid.querySelector(`[data-new-mat-tags="${CSS.escape(subj)}"]`).value.split(',').map(s => s.trim()).filter(Boolean);
+        if (!mname) return;
+        state.categories[subj].materials[mname] = tags;
+        persistState();
+        renderAll();
+        showToast(`Added ${mname}`);
+      });
+    });
+
+    grid.querySelectorAll('[data-del-mat]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const [subj, mat] = btn.getAttribute('data-del-mat').split('::');
+        delete state.categories[subj].materials[mat];
+        persistState();
+        renderAll();
+      });
+    });
+
+    grid.querySelectorAll('[data-del-subj]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const subj = btn.getAttribute('data-del-subj');
+        if (Object.keys(state.categories).length <= 1) return;
+        delete state.categories[subj];
+        persistState();
+        renderAll();
+      });
+    });
+  }
+
+  // Fast Chip Modal Builders
+  function renderSubjectChips() {
+    const row = document.getElementById('subjectChips');
+    const subjects = Object.keys(state.categories);
+    if (!modalSubject || !state.categories[modalSubject]) modalSubject = subjects[0] || '';
+    row.innerHTML = subjects.map(s => {
+      const color = state.categories[s]?.color || '#8EB2EB';
+      const isSel = modalSubject === s;
+      const style = isSel ? `background:${color};border-color:${color};color:#05070B;` : '';
+      return `<button type="button" class="chip-btn${isSel ? ' selected-accent' : ''}" style="${style}" data-subj="${escapeHtml(s)}">
+        <span class="dot" style="background:${isSel ? '#05070B' : color}"></span>${escapeHtml(s)}
+      </button>`;
+    }).join('');
+    row.querySelectorAll('.chip-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        modalSubject = btn.getAttribute('data-subj');
+        const mats = Object.keys(state.categories[modalSubject]?.materials || {});
+        modalMaterial = mats[0] || '';
+        modalSubtag = '';
+        renderSubjectChips();
+        renderMaterialChips();
+        renderSubtagChips();
+      });
+    });
+  }
+
+  function renderMaterialChips() {
+    const row = document.getElementById('materialChips');
+    const mats = Object.keys(state.categories[modalSubject]?.materials || {});
+    if (!modalMaterial || !mats.includes(modalMaterial)) modalMaterial = mats[0] || '';
+    if (!mats.length) {
+      row.innerHTML = `<span style="font-size:12px;color:var(--text-dim);font-family:var(--mono);">No materials yet — add in Categories</span>`;
+      return;
+    }
+    row.innerHTML = mats.map(m =>
+      `<button type="button" class="chip-btn${modalMaterial === m ? ' selected' : ''}" data-mat="${escapeHtml(m)}">${escapeHtml(m)}</button>`
+    ).join('');
+    row.querySelectorAll('.chip-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        modalMaterial = btn.getAttribute('data-mat');
+        modalSubtag = '';
+        renderMaterialChips();
+        renderSubtagChips();
+      });
+    });
+  }
+
+  function renderSubtagChips() {
+    const field = document.getElementById('subtagField');
+    const row = document.getElementById('subtagChips');
+    const tags = state.categories[modalSubject]?.materials?.[modalMaterial] || [];
+    if (!tags.length) {
+      field.style.display = 'none';
+      row.innerHTML = '';
+      modalSubtag = '';
+      return;
+    }
+    field.style.display = 'block';
+    row.innerHTML = tags.map(t =>
+      `<button type="button" class="chip-btn${modalSubtag === t ? ' selected' : ''}" data-tag="${escapeHtml(t)}">${escapeHtml(t)}</button>`
+    ).join('');
+    row.querySelectorAll('.chip-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const t = btn.getAttribute('data-tag');
+        modalSubtag = modalSubtag === t ? '' : t;
+        renderSubtagChips();
+      });
+    });
+  }
+
+  function renderDayChips() {
+    const row = document.getElementById('dayChips');
+    const opts = [...DAYS.map(d => ({ key: d.key, label: d.key })), { key: 'Backlog', label: 'Backlog' }];
+    row.innerHTML = opts.map(o =>
+      `<button type="button" class="chip-btn${modalDay === o.key ? ' selected' : ''}" data-day="${o.key}">${o.label}</button>`
+    ).join('');
+    row.querySelectorAll('.chip-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        modalDay = btn.getAttribute('data-day');
+        renderDayChips();
+      });
+    });
+  }
+
+  function renderStatusChips() {
+    const row = document.getElementById('statusChips');
+    const opts = [
+      { key: 'pending', label: 'Pending' },
+      { key: 'in_progress', label: 'In Progress' },
+      { key: 'done', label: 'Done' }
+    ];
+    row.innerHTML = opts.map(o =>
+      `<button type="button" class="chip-btn${modalStatus === o.key ? ' selected' : ''}" data-status="${o.key}">${o.label}</button>`
+    ).join('');
+    row.querySelectorAll('.chip-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        modalStatus = btn.getAttribute('data-status');
+        renderStatusChips();
+      });
+    });
+  }
+
+  function openTaskModal(taskId = null, defaultDay = null) {
+    const modal = document.getElementById('taskModal');
+    const delBtn = document.getElementById('deleteTaskBtn');
+    const saveAddBtn = document.getElementById('saveAndAddBtn');
+    const wk = ensureWeek(activeWeekId);
+    const subjects = Object.keys(state.categories);
+
+    if (taskId) {
+      const task = wk.tasks.find(t => t.id === taskId);
+      if (!task) return;
+      document.getElementById('taskModalTitle').textContent = 'Edit Task';
+      document.getElementById('taskId').value = task.id;
+      modalSubject = state.categories[task.subject] ? task.subject : (subjects[0] || '');
+      modalMaterial = task.material || '';
+      modalSubtag = task.subtag || '';
+      modalDay = task.day || getTodayKey();
+      modalStatus = task.status || 'pending';
+      document.getElementById('taskNotes').value = task.notes || '';
+      delBtn.style.display = 'inline-flex';
+      saveAddBtn.style.display = 'none';
+    } else {
+      document.getElementById('taskModalTitle').textContent = 'Quick Add Task';
+      document.getElementById('taskId').value = '';
+      modalSubject = (lastUsedSubject && state.categories[lastUsedSubject]) ? lastUsedSubject : (subjects[0] || '');
+      const mats = Object.keys(state.categories[modalSubject]?.materials || {});
+      modalMaterial = mats[0] || '';
+      modalSubtag = '';
+      modalDay = defaultDay || lastUsedDay || getTodayKey();
+      modalStatus = 'pending';
+      document.getElementById('taskNotes').value = '';
+      delBtn.style.display = 'none';
+      saveAddBtn.style.display = 'inline-flex';
+    }
+
+    renderSubjectChips();
+    renderMaterialChips();
+    renderSubtagChips();
+    renderDayChips();
+    renderStatusChips();
+    modal.classList.add('open');
+  }
+
+  function saveCurrentTask(keepOpen = false) {
+    if (!modalSubject || !modalMaterial) {
+      showToast('Select a subject and material');
+      return;
+    }
+    const wk = ensureWeek(activeWeekId);
+    const id = document.getElementById('taskId').value;
+    const payload = {
+      subject: modalSubject,
+      material: modalMaterial,
+      subtag: modalSubtag,
+      day: modalDay || getTodayKey(),
+      status: modalStatus || 'pending',
+      notes: document.getElementById('taskNotes').value.trim(),
+      updatedAt: new Date().toISOString()
+    };
+
+    lastUsedSubject = modalSubject;
+    lastUsedDay = payload.day;
+
+    if (id) {
+      const idx = wk.tasks.findIndex(t => t.id === id);
+      if (idx !== -1) wk.tasks[idx] = { ...wk.tasks[idx], ...payload };
+    } else {
+      wk.tasks.push({ id: uid(), ...payload });
+    }
+
+    persistState();
+    renderPlanner();
+
+    if (keepOpen) {
+      document.getElementById('taskId').value = '';
+      modalSubtag = '';
+      modalStatus = 'pending';
+      document.getElementById('taskNotes').value = '';
+      renderSubtagChips();
+      renderStatusChips();
+      showToast(`Added ${payload.material}${payload.subtag ? ' · ' + payload.subtag : ''}`);
+    } else {
+      closeTaskModal();
+    }
+  }
+
+  function closeTaskModal() {
+    document.getElementById('taskModal').classList.remove('open');
+  }
+
+  function switchView(name) {
+    document.querySelectorAll('.tab-pill[data-tab]').forEach(b => {
+      const t = b.getAttribute('data-tab');
+      if (t === 'planner' || t === 'history' || t === 'categories') {
+        b.classList.toggle('active', t === name);
+      }
+    });
+    document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === `view-${name}`));
+    if (name === 'planner') renderPlanner();
+    if (name === 'history') renderHistory();
+    if (name === 'categories') renderCategories();
+  }
+
+  function renderAll() {
+    renderPlanner();
+    renderHistory();
+    renderCategories();
+  }
+
+  // Sync Modal
+  const syncModal = document.getElementById('syncModal');
+  function openSyncModal() {
+    const cfg = getGhConfig();
+    document.getElementById('ghToken').value = cfg.token || '';
+    document.getElementById('ghRepo').value = cfg.repo || '';
+    document.getElementById('ghBranch').value = cfg.branch || 'main';
+    document.getElementById('ghPath').value = cfg.path || 'data/jee-weekly-todo.json';
+    document.getElementById('ghAutoSync').checked = cfg.autoSync !== false;
+    syncModal.classList.add('open');
+  }
+
+  // Event Wiring
+  document.querySelectorAll('.tab-pill[data-tab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tab = btn.getAttribute('data-tab');
+      if (tab === 'add') return openTaskModal(null, getTodayKey());
+      if (tab === 'sync') return openSyncModal();
+      switchView(tab);
+    });
+  });
+
+  const goPrev = () => { activeWeekId = shiftISOWeek(activeWeekId, -1); renderPlanner(); };
+  const goNext = () => { activeWeekId = shiftISOWeek(activeWeekId, 1); renderPlanner(); };
+  document.getElementById('prevWeekBtn').addEventListener('click', goPrev);
+  document.getElementById('dockPrevWeek').addEventListener('click', goPrev);
+  document.getElementById('nextWeekBtn').addEventListener('click', goNext);
+  document.getElementById('dockNextWeek').addEventListener('click', goNext);
+  document.getElementById('todayWeekBtn').addEventListener('click', () => { activeWeekId = currentISOWeek; renderPlanner(); });
+  document.getElementById('unlockWeekBtn').addEventListener('click', () => { unlockedPastWeeks.add(activeWeekId); renderPlanner(); });
+
+  document.getElementById('filterSubject').addEventListener('change', (e) => { filterSubject = e.target.value; filterMaterial = 'ALL'; renderPlanner(); });
+  document.getElementById('filterMaterial').addEventListener('change', (e) => { filterMaterial = e.target.value; renderPlanner(); });
+  document.getElementById('filterStatus').addEventListener('change', (e) => { filterStatus = e.target.value; renderPlanner(); });
+  document.getElementById('rolloverBtn').addEventListener('click', rolloverUnfinished);
+  document.getElementById('downloadHtmlBtn').addEventListener('click', downloadUpdatedHtml);
+  document.getElementById('closeTaskModalBtn').addEventListener('click', closeTaskModal);
+  document.getElementById('cancelTaskBtn').addEventListener('click', closeTaskModal);
+  document.getElementById('saveAndAddBtn').addEventListener('click', () => saveCurrentTask(true));
+  document.getElementById('taskForm').addEventListener('submit', (e) => { e.preventDefault(); saveCurrentTask(false); });
+
+  document.getElementById('deleteTaskBtn').addEventListener('click', () => {
+    const id = document.getElementById('taskId').value;
+    const wk = ensureWeek(activeWeekId);
+    wk.tasks = wk.tasks.filter(t => t.id !== id);
+    persistState();
+    closeTaskModal();
+    renderPlanner();
+  });
+
+  document.getElementById('addSubjectBtn').addEventListener('click', () => {
+    const name = document.getElementById('newSubjectName').value.trim();
+    const color = document.getElementById('newSubjectColor').value;
+    if (!name || state.categories[name]) return;
+    state.categories[name] = { color, materials: {} };
+    document.getElementById('newSubjectName').value = '';
+    persistState();
+    renderAll();
+    showToast(`Added ${name}`);
+  });
+
+  document.getElementById('syncBadge').addEventListener('click', openSyncModal);
+  document.getElementById('closeSyncModalBtn').addEventListener('click', () => syncModal.classList.remove('open'));
+  document.getElementById('saveSyncConfigBtn').addEventListener('click', () => {
+    saveGhConfig({
+      token: document.getElementById('ghToken').value.trim(),
+      repo: document.getElementById('ghRepo').value.trim(),
+      branch: document.getElementById('ghBranch').value.trim() || 'main',
+      path: document.getElementById('ghPath').value.trim() || 'data/jee-weekly-todo.json',
+      autoSync: document.getElementById('ghAutoSync').checked
+    });
+    syncModal.classList.remove('open');
+    showToast('Sync settings saved');
+    pullFromGitHub(true);
+  });
+  document.getElementById('pullBtn').addEventListener('click', () => pullFromGitHub(false));
+  document.getElementById('pushBtn').addEventListener('click', () => pushToGitHub({ force: false }));
+
+  document.getElementById('resolveMergeBtn').addEventListener('click', () => {
+    if (!pendingRemoteData) return;
+    state = mergeStates(state, pendingRemoteData);
+    persistState({ schedulePush: false });
+    renderAll();
+    pushToGitHub({ force: true });
+  });
+  document.getElementById('resolveRemoteBtn').addEventListener('click', () => {
+    if (!pendingRemoteData) return;
+    state = pendingRemoteData;
+    localStorage.setItem(LS_DATA_KEY, JSON.stringify(state));
+    pendingRemoteData = null;
+    document.getElementById('conflictBanner').classList.remove('show');
+    setSyncBadge('ok', 'Using remote');
+    renderAll();
+  });
+  document.getElementById('resolveLocalBtn').addEventListener('click', () => pushToGitHub({ force: true }));
+
+  [document.getElementById('taskModal'), syncModal].forEach(m => {
+    m.addEventListener('click', (e) => {
+      if (e.target === m) m.classList.remove('open');
+    });
+  });
+
+  // Boot
+  ensureWeek(activeWeekId);
+  renderAll();
+  if (ghConfigured()) pullFromGitHub(true);
+})();
+</script>
+</body>
+</html>
