@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798225339531,
+  "updatedAt": 1798225353676,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -25,7 +25,18 @@
   },
   "weeks": {
     "2026-W52": {
-      "tasks": []
+      "tasks": [
+        {
+          "id": "t_1798225353676_qtueu",
+          "day": "Mon",
+          "subject": "Physics",
+          "taskType": "Test Analysis",
+          "chapter": "Ray Optics",
+          "title": "Ray Optics",
+          "done": false,
+          "updatedAt": 1798225353676
+        }
+      ]
     }
   }
 }
