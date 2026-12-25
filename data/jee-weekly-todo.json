@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastModified": "2026-12-25T17:35:19.969Z",
+  "lastModified": "2026-12-25T17:35:39.799Z",
   "categories": {
     "Maths": {
       "color": "#8EB2EB",
@@ -105,16 +105,16 @@
           "material": "Revision test",
           "subtag": "",
           "day": "Thu",
-          "status": "pending",
+          "status": "done",
           "notes": "",
-          "updatedAt": "2026-12-25T17:35:19.953Z"
+          "updatedAt": "2026-12-25T17:35:39.799Z"
         }
       ],
       "notes": "",
       "archived": false,
       "summary": {
         "total": 1,
-        "done": 0
+        "done": 1
       }
     }
   }
