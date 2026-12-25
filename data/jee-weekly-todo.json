@@ -1,9 +1,10 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798225262965,
+  "updatedAt": 1798225284333,
   "customTaskTypes": {
     "Maths": [
-      "Class work"
+      "Class work",
+      "Assignment"
     ],
     "Physics": [
       "SQB",
