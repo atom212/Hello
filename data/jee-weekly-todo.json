@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798225353676,
+  "updatedAt": 1798225439183,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -33,8 +33,8 @@
           "taskType": "Test Analysis",
           "chapter": "Ray Optics",
           "title": "Ray Optics",
-          "done": false,
-          "updatedAt": 1798225353676
+          "done": true,
+          "updatedAt": 1798225439183
         }
       ]
     }
