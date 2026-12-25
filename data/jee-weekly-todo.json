@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798225335074,
+  "updatedAt": 1798225339531,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -20,22 +20,12 @@
     ]
   },
   "deletedIds": {
-    "t_1798225331321_4vecv": 1798225335074
+    "t_1798225331321_4vecv": 1798225335074,
+    "t_1798225053332_oyey4": 1798225339531
   },
   "weeks": {
     "2026-W52": {
-      "tasks": [
-        {
-          "id": "t_1798225053332_oyey4",
-          "day": "Fri",
-          "subject": "Maths",
-          "taskType": "Class work",
-          "chapter": "Permutations & Combinations",
-          "title": "Permutations & Combinations",
-          "done": false,
-          "updatedAt": 1798225053332
-        }
-      ]
+      "tasks": []
     }
   }
 }
