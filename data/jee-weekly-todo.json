@@ -1,12 +1,13 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798225245409,
+  "updatedAt": 1798225262965,
   "customTaskTypes": {
     "Maths": [
       "Class work"
     ],
     "Physics": [
-      "SQB"
+      "SQB",
+      "Practice Assignment"
     ]
   },
   "deletedIds": {},
