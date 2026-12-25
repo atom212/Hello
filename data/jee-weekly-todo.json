@@ -1,6 +1,7 @@
 {
   "schemaVersion": 2,
-  "lastModified": "2026-12-25T18:13:34.948Z",
+  "updatedAt": 1798222842334,
+  "customTaskTypes": {},
   "weeks": {
     "2026-W52": {
       "tasks": [
@@ -33,11 +34,18 @@
           "status": "done",
           "notes": "",
           "updatedAt": "2026-12-25T17:52:38.079Z"
+        },
+        {
+          "id": "t_my3bg99a_9fsw4",
+          "status": "pending",
+          "subject": "Physics",
+          "material": "Quiz",
+          "chapter": "Laws of Motion & Friction",
+          "day": "Sat",
+          "note": "",
+          "updatedAt": 1798222842334
         }
-      ],
-      "notes": "",
-      "archived": false
+      ]
     }
-  },
-  "customTaskTypes": {}
+  }
 }
