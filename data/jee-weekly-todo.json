@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798225331321,
+  "updatedAt": 1798225335074,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -19,7 +19,9 @@
       "SHORT NOTES"
     ]
   },
-  "deletedIds": {},
+  "deletedIds": {
+    "t_1798225331321_4vecv": 1798225335074
+  },
   "weeks": {
     "2026-W52": {
       "tasks": [
@@ -32,16 +34,6 @@
           "title": "Permutations & Combinations",
           "done": false,
           "updatedAt": 1798225053332
-        },
-        {
-          "id": "t_1798225331321_4vecv",
-          "day": "Tue",
-          "subject": "Physics Olympiad",
-          "taskType": "I.E. Irodov",
-          "chapter": "",
-          "title": "I.E. Irodov",
-          "done": false,
-          "updatedAt": 1798225331321
         }
       ]
     }
