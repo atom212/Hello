@@ -1,0 +1,1671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="JEE Planner">
+<title>JEE &amp; Olympiad Weekly Planner</title>
+<style>
+  :root {
+    --bg: #000000;
+    --card: #0d0d12;
+    --card-2: #14141c;
+    --card-3: #1c1c27;
+    --border: #232331;
+    --border-strong: #35354a;
+    --text: #f5f7fa;
+    --muted: #9ca3b8;
+    --dim: #697086;
+
+    --physics: #66d9c9;
+    --maths: #8ab4f8;
+    --inorganic: #f6d365;
+    --physical: #f28b82;
+    --organic: #c59bf8;
+    --olympiad: #80e5d9;
+    --cbt: #a5c0f9;
+
+    --done: #57d6b5;
+    --skipped: #f28b82;
+    --radius: 20px;
+    --radius-sm: 14px;
+    --pill: 999px;
+    --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 15px;
+    line-height: 1.45;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+
+  .app {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 14px 16px calc(108px + env(safe-area-inset-bottom));
+  }
+
+  /* Header */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 0.01em;
+  }
+
+  .brand-bars { display: inline-flex; gap: 3px; align-items: center; }
+  .brand-bars span { width: 4px; height: 18px; border-radius: var(--pill); }
+
+  .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  .pill-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 8px 14px;
+    border-radius: var(--pill);
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    touch-action: manipulation;
+    white-space: nowrap;
+  }
+  .pill-btn:hover { background: var(--card-2); border-color: var(--border-strong); }
+  .pill-btn:active { transform: scale(0.97); }
+  .pill-btn.primary { background: var(--maths); color: #05080f; border-color: var(--maths); font-weight: 700; }
+  .pill-btn.success { background: rgba(87, 214, 181, 0.16); color: var(--done); border-color: rgba(87, 214, 181, 0.45); }
+  .pill-btn.danger { background: rgba(242, 139, 130, 0.14); color: var(--skipped); border-color: rgba(242, 139, 130, 0.45); }
+  .pill-btn.icon { width: 40px; padding: 0; font-size: 18px; }
+
+  .sync-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 8px 13px;
+    border-radius: var(--pill);
+    border: 1px solid var(--border);
+    background: var(--card);
+    font-family: var(--mono);
+    font-size: 11.5px;
+    cursor: pointer;
+    color: var(--muted);
+  }
+  .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dim); }
+  .sync-pill.synced { border-color: rgba(87, 214, 181, 0.45); color: var(--done); }
+  .sync-pill.synced .sync-dot { background: var(--done); }
+  .sync-pill.error { border-color: rgba(242, 139, 130, 0.45); color: var(--skipped); }
+  .sync-pill.error .sync-dot { background: var(--skipped); }
+
+  /* Views */
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* Hero */
+  .hero {
+    margin-top: 14px;
+    padding: 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .hero-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .week-title { margin: 0; font-size: clamp(22px, 3.6vw, 32px); font-weight: 800; letter-spacing: -0.02em; }
+  .week-sub { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .week-controls { display: inline-flex; align-items: center; gap: 6px; }
+
+  .summary-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+  .progress-track { flex: 1; min-width: 140px; height: 10px; background: var(--card-3); border-radius: var(--pill); overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--done); border-radius: var(--pill); transition: width 0.2s ease; }
+  .summary-text { font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
+
+  /* Day Filter Strip */
+  .day-strip {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .day-strip::-webkit-scrollbar { display: none; }
+
+  .day-chip {
+    min-height: 38px;
+    padding: 7px 14px;
+    border-radius: var(--pill);
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .day-chip.active { background: var(--text); color: #05070b; border-color: var(--text); }
+
+  /* Planner Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 12px;
+  }
+
+  .day-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    min-height: 190px;
+    overflow: hidden;
+  }
+  .day-card.today { border-color: var(--maths); }
+
+  .day-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 14px;
+    background: var(--card-2);
+    border-bottom: 1px solid var(--border);
+  }
+  .day-head-left { display: flex; align-items: center; gap: 8px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+  .day-name { font-weight: 800; font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; }
+  .day-date { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+
+  .day-add {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--pill);
+    border: 1px solid var(--border-strong);
+    background: var(--card);
+    color: var(--text);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .day-body { padding: 10px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .empty-state { font-family: var(--mono); font-size: 12px; color: var(--dim); text-align: center; padding: 24px 8px; }
+
+  /* Task Card */
+  .task {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 10px;
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+  .task.done { opacity: 0.62; }
+  .task.done .task-main { text-decoration: line-through; color: var(--muted); }
+  .task.skipped { opacity: 0.55; border-style: dashed; }
+
+  .tick {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border-radius: 13px;
+    border: 2px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+  }
+  .tick.done { background: var(--done); border-color: var(--done); color: #04100c; }
+  .tick.skipped { background: rgba(242, 139, 130, 0.16); border-color: var(--skipped); color: var(--skipped); }
+
+  .task-body { flex: 1; min-width: 0; cursor: pointer; }
+  .task-main { font-size: 14.5px; font-weight: 700; word-break: break-word; }
+  .task-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+  .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: var(--pill);
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+  }
+  .tag.subj { color: #06090e; font-weight: 700; border-color: transparent; }
+  .task-note { font-size: 12px; color: var(--dim); margin-top: 4px; word-break: break-word; }
+
+  /* Panels */
+  .panel {
+    margin-top: 14px;
+    padding: 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .panel-title {
+    margin: 0 0 12px;
+    font-size: 16px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .chip-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  .chip {
+    min-height: 36px;
+    padding: 6px 12px;
+    border-radius: var(--pill);
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .chip.active { background: var(--maths); color: #05080f; border-color: var(--maths); font-weight: 700; }
+  .chip.custom-add {
+    border-style: dashed;
+    border-color: var(--border-strong);
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.03);
+  }
+  .chip.custom-add:hover { border-color: var(--maths); color: var(--maths); }
+  .chip-del {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.25);
+    color: inherit;
+    font-size: 13px;
+    line-height: 1;
+    margin-left: 2px;
+    padding: 0;
+    border: none;
+    cursor: pointer;
+  }
+  .chip:not(.active) .chip-del { background: rgba(255, 255, 255, 0.08); }
+
+  .custom-input-row {
+    display: none;
+    gap: 8px;
+    margin-top: 8px;
+    align-items: center;
+  }
+  .custom-input-row.open { display: flex; }
+
+  .chapter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .chapter-card {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .chapter-name { font-size: 14px; font-weight: 700; }
+  .chapter-meta { display: flex; align-items: center; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+
+  .history-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 10px;
+  }
+  .history-card {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    cursor: pointer;
+  }
+
+  /* Forms */
+  .field { margin-bottom: 12px; }
+  .field label {
+    display: block;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+  }
+  .input, .textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+  }
+  .input:focus, .textarea:focus { border-color: var(--maths); }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .chip-scroll {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-height: 150px;
+    overflow-y: auto;
+    padding: 4px 2px;
+  }
+
+  /* Floating Multi-Color Bottom Dock */
+  .dock-wrap {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    display: flex;
+    justify-content: center;
+    padding: 0 12px;
+    z-index: 80;
+    pointer-events: none;
+  }
+
+  .dock {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px;
+    border-radius: var(--pill);
+    background: rgba(13, 13, 18, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border-strong);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.85);
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .dock::-webkit-scrollbar { display: none; }
+
+  .dock-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 42px;
+    padding: 8px 15px;
+    border-radius: var(--pill);
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .dock-btn[data-view="week"].active { background: rgba(138, 180, 248, 0.18); border-color: var(--maths); color: var(--maths); }
+  .dock-btn[data-view="chapters"].active { background: rgba(102, 217, 201, 0.18); border-color: var(--physics); color: var(--physics); }
+  .dock-btn[data-view="history"].active { background: rgba(197, 155, 248, 0.18); border-color: var(--organic); color: var(--organic); }
+  .dock-btn[data-view="sync"].active { background: rgba(246, 211, 101, 0.18); border-color: var(--inorganic); color: var(--inorganic); }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.84);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 120;
+  }
+  .modal-backdrop.open { display: flex; }
+
+  .modal {
+    width: 100%;
+    max-width: 620px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--card);
+    border: 1px solid var(--border-strong);
+    border-radius: 24px;
+    padding: 18px;
+  }
+  .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .modal-head h3 { margin: 0; font-size: 17px; font-weight: 800; }
+  .modal-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  .status-box {
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: calc(82px + env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 9px 16px;
+    border-radius: var(--pill);
+    background: var(--card-3);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 12px;
+    z-index: 200;
+    display: none;
+    max-width: calc(100vw - 24px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .toast.show { display: block; }
+
+  @media (max-width: 960px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .app { padding: 12px 12px calc(104px + env(safe-area-inset-bottom)); }
+    .grid { grid-template-columns: 1fr; gap: 10px; }
+    .day-card { min-height: auto; }
+    .row-2 { grid-template-columns: 1fr; }
+    .dock-btn { padding: 8px 12px; font-size: 12px; }
+    .modal-backdrop { align-items: flex-end; padding: 0; }
+    .modal { border-radius: 24px 24px 0 0; padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Header -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-bars">
+        <span style="background:var(--maths)"></span>
+        <span style="background:var(--physics)"></span>
+        <span style="background:var(--inorganic)"></span>
+        <span style="background:var(--organic)"></span>
+      </span>
+      <span>JEE &amp; Olympiad Planner</span>
+    </div>
+    <div class="top-actions">
+      <button id="headerSyncBtn" class="sync-pill" type="button">
+        <span class="sync-dot"></span>
+        <span id="headerSyncText">Offline</span>
+      </button>
+      <button id="openAddBtn" class="pill-btn primary" type="button">+ Add Task</button>
+    </div>
+  </header>
+
+  <!-- WEEK VIEW -->
+  <main id="view-week" class="view active">
+    <section class="hero">
+      <div class="hero-row">
+        <div>
+          <h1 id="weekTitle" class="week-title">2026-W52</h1>
+          <div id="weekRange" class="week-sub">Dec 21 – Dec 27, 2026</div>
+        </div>
+        <div class="week-controls">
+          <button id="prevWeekBtn" class="pill-btn icon" type="button" aria-label="Previous week">&larr;</button>
+          <button id="todayWeekBtn" class="pill-btn" type="button">This Week</button>
+          <button id="nextWeekBtn" class="pill-btn icon" type="button" aria-label="Next week">&rarr;</button>
+        </div>
+      </div>
+      <div class="summary-bar">
+        <div class="progress-track"><div id="weekProgressFill" class="progress-fill" style="width:0%"></div></div>
+        <span id="weekSummaryText" class="summary-text">0 / 0 done (0%)</span>
+      </div>
+    </section>
+
+    <div id="dayFilterStrip" class="day-strip"></div>
+    <section id="plannerGrid" class="grid"></section>
+  </main>
+
+  <!-- CHAPTERS VIEW -->
+  <section id="view-chapters" class="view">
+    <div class="panel">
+      <div class="panel-title">
+        <span>Class 11 &amp; 12 JEE Syllabus Chapters</span>
+        <span id="chapterCountLabel" class="week-sub"></span>
+      </div>
+      <div class="field">
+        <label>Subject</label>
+        <div id="chapterSubjectChips" class="chip-row"></div>
+      </div>
+      <div class="row-2">
+        <div class="field" style="margin-bottom:0;">
+          <label>Class Filter</label>
+          <div id="chapterClassChips" class="chip-row">
+            <button type="button" class="chip active" data-cls="ALL">All</button>
+            <button type="button" class="chip" data-cls="11th">Class 11</button>
+            <button type="button" class="chip" data-cls="12th">Class 12</button>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label for="chapterSearchInput">Search Chapter</label>
+          <input id="chapterSearchInput" class="input" placeholder="e.g., Rotational, Electrostatics...">
+        </div>
+      </div>
+      <div id="chapterGrid" class="chapter-grid"></div>
+    </div>
+  </section>
+
+  <!-- HISTORY VIEW -->
+  <section id="view-history" class="view">
+    <div class="panel">
+      <div class="panel-title">
+        <span>Weekly Completion Trend</span>
+        <span id="historyMeta" class="week-sub"></span>
+      </div>
+      <div id="trendChart" style="overflow-x:auto;"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-title"><span>Recorded ISO Weeks</span></div>
+      <div id="historyGrid" class="history-grid"></div>
+    </div>
+  </section>
+
+  <!-- SYNC & BACKUP VIEW -->
+  <section id="view-sync" class="view">
+    <div class="panel">
+      <div class="panel-title">
+        <span>GitHub REST API Sync</span>
+        <span id="syncStatusPill" class="sync-pill"><span class="sync-dot"></span><span id="syncStatusPillText">Offline</span></span>
+      </div>
+      <div id="syncStatusDetail" class="status-box">Enter your GitHub repository, branch, file path, and Personal Access Token (Contents: Read &amp; Write). All inputs are automatically trimmed to prevent HTTP 401 errors.</div>
+
+      <div class="field">
+        <label for="ghRepo">Repository (owner/repo)</label>
+        <input id="ghRepo" class="input" placeholder="username/jee-planner">
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label for="ghBranch">Branch</label>
+          <input id="ghBranch" class="input" value="main">
+        </div>
+        <div class="field">
+          <label for="ghPath">File Path</label>
+          <input id="ghPath" class="input" value="data/jee-weekly-todo.json">
+        </div>
+      </div>
+      <div class="field">
+        <label for="ghToken">GitHub Personal Access Token (PAT)</label>
+        <input id="ghToken" class="input" type="password" placeholder="github_pat_... or ghp_...">
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+        <button id="saveSyncBtn" class="pill-btn primary" type="button">Save Settings</button>
+        <button id="pullRemoteBtn" class="pill-btn" type="button">Pull Remote</button>
+        <button id="pushLocalBtn" class="pill-btn success" type="button">Push Local</button>
+        <button id="clearLocalBtn" class="pill-btn danger" type="button">Clear Local Data</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title"><span>Offline Snapshot &amp; JSON Backup</span></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button id="saveHtmlBtn" class="pill-btn success" type="button">Save HTML Snapshot</button>
+        <button id="exportJsonBtn" class="pill-btn" type="button">Export JSON</button>
+        <button id="importJsonBtn" class="pill-btn" type="button">Import JSON</button>
+        <input id="importJsonFile" type="file" accept="application/json" style="display:none;">
+      </div>
+    </div>
+
+    <div id="conflictPanel" class="panel" style="display:none;border-color:rgba(242,139,130,0.5);">
+      <div class="panel-title" style="color:var(--skipped);"><span>HTTP 409 Conflict Detected</span></div>
+      <p style="margin:0 0 12px;color:var(--muted);font-size:13.5px;">The remote file changed on another device. Choose how to resolve:</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button id="mergeConflictBtn" class="pill-btn primary" type="button">Merge Both</button>
+        <button id="useRemoteBtn" class="pill-btn" type="button">Use Remote</button>
+        <button id="forcePushBtn" class="pill-btn danger" type="button">Force Push Local</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Floating Multi-Color Bottom Dock -->
+<nav class="dock-wrap" aria-label="Navigation">
+  <div class="dock">
+    <button class="dock-btn active" data-view="week" type="button"><span class="dot" style="background:var(--maths)"></span>Week</button>
+    <button class="dock-btn" data-view="chapters" type="button"><span class="dot" style="background:var(--physics)"></span>Chapters</button>
+    <button class="dock-btn" data-view="history" type="button"><span class="dot" style="background:var(--organic)"></span>History</button>
+    <button class="dock-btn" data-view="sync" type="button"><span class="dot" style="background:var(--inorganic)"></span>Sync</button>
+  </div>
+</nav>
+
+<!-- Add / Edit Task Modal -->
+<div id="taskModal" class="modal-backdrop">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle">
+    <div class="modal-head">
+      <h3 id="taskModalTitle">Add Task</h3>
+      <button id="closeModalBtn" class="pill-btn icon" type="button">&times;</button>
+    </div>
+    <form id="taskForm">
+      <input type="hidden" id="editTaskId">
+
+      <div class="field">
+        <label>1. Subject</label>
+        <div id="modalSubjectChips" class="chip-row"></div>
+      </div>
+
+      <div class="field">
+        <label>2. Task Type / Material (Repeats Weekly)</label>
+        <div id="modalTypeChips" class="chip-row"></div>
+        <div id="customTypeRow" class="custom-input-row">
+          <input id="customTypeInput" class="input" placeholder="e.g., Module, PYQs, DPP, Sheet">
+          <button id="customTypeAddBtn" class="pill-btn primary" type="button">Add</button>
+        </div>
+      </div>
+
+      <div class="field" id="modalChapterSection">
+        <label>3. Chapter (Optional)</label>
+        <input id="modalChapterSearch" class="input" style="margin-bottom:8px;" placeholder="Search chapter...">
+        <div id="modalChapterChips" class="chip-scroll"></div>
+      </div>
+
+      <div class="field">
+        <label>4. Day</label>
+        <div id="modalDayChips" class="chip-row"></div>
+      </div>
+
+      <div class="field">
+        <label for="modalNoteInput">5. Optional Note</label>
+        <textarea id="modalNoteInput" class="textarea" rows="2" placeholder="e.g., Q1–Q30, revise formulas first"></textarea>
+      </div>
+
+      <div class="modal-foot">
+        <button id="deleteTaskBtn" class="pill-btn danger" type="button" style="display:none;">Delete</button>
+        <div style="display:flex;gap:8px;margin-left:auto;flex-wrap:wrap;">
+          <button id="cancelModalBtn" class="pill-btn" type="button">Cancel</button>
+          <button class="pill-btn primary" type="submit">Save Task</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Confirmation Message Modal (No alert/confirm) -->
+<div id="confirmModal" class="modal-backdrop">
+  <div class="modal" style="max-width:420px;">
+    <div class="modal-head">
+      <h3 id="confirmTitle">Confirm</h3>
+      <button id="confirmCloseBtn" class="pill-btn icon" type="button">&times;</button>
+    </div>
+    <p id="confirmMessage" style="color:var(--muted);margin:0 0 16px;font-size:14px;"></p>
+    <div style="display:flex;justify-content:flex-end;gap:8px;">
+      <button id="confirmCancelBtn" class="pill-btn" type="button">Cancel</button>
+      <button id="confirmOkBtn" class="pill-btn danger" type="button">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script id="embedded-data" type="application/json">{"schemaVersion":3,"lastModified":"2026-12-25T18:04:00.000Z","customTaskTypes":{},"weeks":{}}</script>
+
+<script>
+(() => {
+  'use strict';
+
+  const LS_STATE = 'jee_planner_v3_state';
+  const LS_SYNC = 'jee_planner_v3_sync';
+
+  const DAYS = [
+    { key: 'Mon', name: 'Monday', offset: 0, color: '#8ab4f8' },
+    { key: 'Tue', name: 'Tuesday', offset: 1, color: '#66d9c9' },
+    { key: 'Wed', name: 'Wednesday', offset: 2, color: '#f6d365' },
+    { key: 'Thu', name: 'Thursday', offset: 3, color: '#c59bf8' },
+    { key: 'Fri', name: 'Friday', offset: 4, color: '#f28b82' },
+    { key: 'Sat', name: 'Saturday', offset: 5, color: '#80e5d9' },
+    { key: 'Sun', name: 'Sunday', offset: 6, color: '#a5c0f9' }
+  ];
+
+  // Exact original built-in task types + separate Class 11 & 12 syllabus chapters
+  const SUBJECTS = {
+    'Physics': {
+      color: '#66d9c9',
+      builtInTypes: ['Quiz'],
+      chapters: [
+        ['Units & Dimensions', '11th'], ['Kinematics', '11th'], ['Laws of Motion & Friction', '11th'],
+        ['Work, Energy & Power', '11th'], ['Circular Motion', '11th'], ['Center of Mass & Collisions', '11th'],
+        ['Rotational Motion', '11th'], ['Gravitation', '11th'], ['Mechanical Properties of Solids', '11th'],
+        ['Fluid Mechanics', '11th'], ['Thermal Properties & Calorimetry', '11th'], ['KTG & Thermodynamics', '11th'],
+        ['Heat Transfer', '11th'], ['SHM', '11th'], ['Waves & Sound', '11th'],
+        ['Electrostatics', '12th'], ['Capacitance', '12th'], ['Current Electricity', '12th'],
+        ['Moving Charges & Magnetism', '12th'], ['Magnetism & Matter', '12th'], ['Electromagnetic Induction', '12th'],
+        ['Alternating Current', '12th'], ['Electromagnetic Waves', '12th'], ['Ray Optics', '12th'],
+        ['Wave Optics', '12th'], ['Dual Nature of Radiation', '12th'], ['Atoms & Nuclei', '12th'],
+        ['Semiconductors & Logic Gates', '12th'], ['Experimental Physics', '12th']
+      ]
+    },
+    'Maths': {
+      color: '#8ab4f8',
+      builtInTypes: ['Revision', 'Class Test'],
+      chapters: [
+        ['Basic Maths & Logarithms', '11th'], ['Quadratic Equations', '11th'], ['Sequence & Series', '11th'],
+        ['Trigonometry & Equations', '11th'], ['Solutions of Triangles', '11th'], ['Complex Numbers', '11th'],
+        ['Permutations & Combinations', '11th'], ['Binomial Theorem', '11th'], ['Straight Lines', '11th'],
+        ['Circles', '11th'], ['Parabola', '11th'], ['Ellipse', '11th'], ['Hyperbola', '11th'], ['Statistics', '11th'],
+        ['Functions, Relations & Sets', '12th'], ['Inverse Trigonometric Functions', '12th'],
+        ['Limits, Continuity & Differentiability', '12th'], ['Application of Derivatives', '12th'],
+        ['Indefinite Integration', '12th'], ['Definite Integration', '12th'], ['Area Under Curves', '12th'],
+        ['Differential Equations', '12th'], ['Matrices & Determinants', '12th'],
+        ['Vectors & 3D Geometry', '12th'], ['Probability', '12th']
+      ]
+    },
+    'Inorganic Chemistry': {
+      color: '#f6d365',
+      builtInTypes: ['Class Test'],
+      chapters: [
+        ['Periodic Table & Periodicity', '11th'], ['Chemical Bonding', '11th'], ['Hydrogen', '11th'],
+        ['s-Block Elements', '11th'], ['p-Block Elements (13–14)', '11th'], ['Environmental Chemistry', '11th'],
+        ['p-Block Elements (15–18)', '12th'], ['d & f-Block Elements', '12th'],
+        ['Coordination Compounds', '12th'], ['Metallurgy', '12th'], ['Salt Analysis', '12th']
+      ]
+    },
+    'Physical Chemistry': {
+      color: '#f28b82',
+      builtInTypes: ['Class Test'],
+      chapters: [
+        ['Mole Concept & Stoichiometry', '11th'], ['Atomic Structure', '11th'], ['States of Matter', '11th'],
+        ['Thermodynamics & Thermochemistry', '11th'], ['Chemical Equilibrium', '11th'],
+        ['Ionic Equilibrium', '11th'], ['Redox Reactions', '11th'],
+        ['Solutions & Colligative Properties', '12th'], ['Electrochemistry', '12th'],
+        ['Chemical Kinetics', '12th'], ['Surface Chemistry', '12th'], ['Solid State', '12th']
+      ]
+    },
+    'Organic Chemistry': {
+      color: '#c59bf8',
+      builtInTypes: ['Home Assignment'],
+      chapters: [
+        ['IUPAC Nomenclature', '11th'], ['Isomerism', '11th'], ['General Organic Chemistry (GOC)', '11th'],
+        ['Hydrocarbons', '11th'], ['Aromatic Compounds', '11th'],
+        ['Haloalkanes & Haloarenes', '12th'], ['Alcohols, Phenols & Ethers', '12th'],
+        ['Aldehydes & Ketones', '12th'], ['Carboxylic Acids & Derivatives', '12th'],
+        ['Amines & Diazonium Salts', '12th'], ['Biomolecules', '12th'], ['Polymers', '12th'],
+        ['Chemistry in Everyday Life', '12th'], ['Practical Organic Chemistry', '12th']
+      ]
+    },
+    'CBT': {
+      color: '#a5c0f9',
+      builtInTypes: ['JEE Mains', 'JEE Advanced'],
+      chapters: []
+    },
+    'Physics Olympiad': {
+      color: '#80e5d9',
+      builtInTypes: ['Irodov', 'Krotov', 'Pathfinder', 'David Morin', 'Kevin Zhou'],
+      chapters: []
+    }
+  };
+
+  const SUBJECT_LIST = Object.keys(SUBJECTS);
+  const CHAPTER_SUBJECTS = SUBJECT_LIST.filter(s => SUBJECTS[s].chapters.length > 0);
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const uid = () => 't_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+
+  function toast(msg) {
+    try {
+      const el = $('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.remove('show'), 2200);
+    } catch {}
+  }
+
+  let confirmCallback = null;
+  function showConfirm(title, message, onConfirm) {
+    $('confirmTitle').textContent = title;
+    $('confirmMessage').textContent = message;
+    confirmCallback = onConfirm;
+    $('confirmModal').classList.add('open');
+  }
+  function closeConfirm() {
+    $('confirmModal').classList.remove('open');
+    confirmCallback = null;
+  }
+
+  function getISOWeekId(date = new Date()) {
+    const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+    const dayNum = d.getUTCDay() || 7;
+    d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+    const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+    const weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+    return `${d.getUTCFullYear()}-W${String(weekNo).padStart(2, '0')}`;
+  }
+
+  function getMonday(weekId) {
+    const [y, w] = weekId.split('-W').map(Number);
+    const jan4 = new Date(Date.UTC(y, 0, 4));
+    const dayNum = jan4.getUTCDay() || 7;
+    const mon = new Date(jan4);
+    mon.setUTCDate(jan4.getUTCDate() - dayNum + 1 + (w - 1) * 7);
+    return mon;
+  }
+
+  function shiftWeek(weekId, delta) {
+    const mon = getMonday(weekId);
+    mon.setUTCDate(mon.getUTCDate() + delta * 7);
+    return getISOWeekId(new Date(mon.getUTCFullYear(), mon.getUTCMonth(), mon.getUTCDate()));
+  }
+
+  function formatRange(weekId) {
+    const mon = getMonday(weekId);
+    const sun = new Date(mon);
+    sun.setUTCDate(mon.getUTCDate() + 6);
+    const opts = { month: 'short', day: 'numeric', timeZone: 'UTC' };
+    return `${mon.toLocaleDateString('en-US', opts)} – ${sun.toLocaleDateString('en-US', opts)}, ${sun.getUTCFullYear()}`;
+  }
+
+  function formatDayShort(weekId, offset) {
+    const mon = getMonday(weekId);
+    const d = new Date(mon);
+    d.setUTCDate(mon.getUTCDate() + offset);
+    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+  }
+
+  function todayKey() {
+    return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date().getDay()];
+  }
+
+  // State Management
+  function loadEmbedded() {
+    try {
+      const parsed = JSON.parse($('embedded-data').textContent.trim());
+      return {
+        schemaVersion: 3,
+        lastModified: parsed.lastModified || new Date().toISOString(),
+        customTaskTypes: parsed.customTaskTypes || {},
+        weeks: parsed.weeks || {}
+      };
+    } catch {
+      return { schemaVersion: 3, lastModified: new Date().toISOString(), customTaskTypes: {}, weeks: {} };
+    }
+  }
+
+  function loadState() {
+    const fallback = loadEmbedded();
+    try {
+      const raw = localStorage.getItem(LS_STATE);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object' && parsed.weeks) {
+          parsed.customTaskTypes = parsed.customTaskTypes || {};
+          return parsed;
+        }
+      }
+    } catch {}
+    return fallback;
+  }
+
+  let state = loadState();
+  function saveState() {
+    state.lastModified = new Date().toISOString();
+    if (!state.customTaskTypes) state.customTaskTypes = {};
+    try { localStorage.setItem(LS_STATE, JSON.stringify(state)); } catch {}
+  }
+
+  function ensureWeek(weekId) {
+    if (!state.weeks[weekId]) state.weeks[weekId] = { tasks: [] };
+    if (!Array.isArray(state.weeks[weekId].tasks)) state.weeks[weekId].tasks = [];
+    return state.weeks[weekId];
+  }
+
+  // Built-in + Custom Recurring Task Types helper
+  function getTaskTypes(subject) {
+    const builtIn = SUBJECTS[subject]?.builtInTypes || [];
+    const custom = (state.customTaskTypes && state.customTaskTypes[subject]) || [];
+    return { builtIn, custom, all: [...new Set([...builtIn, ...custom])] };
+  }
+
+  function addCustomTaskType(subject, label) {
+    const clean = label.trim();
+    if (!clean) return;
+    state.customTaskTypes = state.customTaskTypes || {};
+    state.customTaskTypes[subject] = state.customTaskTypes[subject] || [];
+    const { all } = getTaskTypes(subject);
+    if (!all.includes(clean)) {
+      state.customTaskTypes[subject].push(clean);
+      saveState();
+      toast(`Added "${clean}" under ${subject}`);
+    }
+    mType = clean;
+    renderModalChips();
+  }
+
+  function removeCustomTaskType(subject, label) {
+    if (!state.customTaskTypes || !state.customTaskTypes[subject]) return;
+    state.customTaskTypes[subject] = state.customTaskTypes[subject].filter(x => x !== label);
+    saveState();
+    const { all } = getTaskTypes(subject);
+    if (mType === label) mType = all[0] || '';
+    renderModalChips();
+    toast(`Removed "${label}"`);
+  }
+
+  // UI Selection State
+  const currentISOWeek = getISOWeekId(new Date());
+  let activeWeek = currentISOWeek;
+  let dayFilter = 'ALL';
+  let chapSubject = 'Physics';
+  let chapClass = 'ALL';
+
+  let mSubject = 'Physics';
+  let mType = SUBJECTS.Physics.builtInTypes[0];
+  let mChapter = '';
+  let mDay = todayKey();
+
+  let remoteSha = null;
+  let pendingRemote = null;
+
+  // Navigation
+  function switchView(name) {
+    document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === `view-${name}`));
+    document.querySelectorAll('.dock-btn').forEach(b => b.classList.toggle('active', b.dataset.view === name));
+    if (name === 'week') renderWeek();
+    if (name === 'chapters') renderChapters();
+    if (name === 'history') renderHistory();
+    if (name === 'sync') renderSyncForm();
+  }
+
+  // Week View
+  function renderDayFilter() {
+    const strip = $('dayFilterStrip');
+    const opts = [{ key: 'ALL', label: 'All Days' }, ...DAYS.map(d => ({ key: d.key, label: d.key }))];
+    strip.innerHTML = opts.map(o =>
+      `<button type="button" class="day-chip${dayFilter === o.key ? ' active' : ''}" data-df="${o.key}">${o.label}</button>`
+    ).join('');
+    strip.querySelectorAll('[data-df]').forEach(btn => {
+      btn.addEventListener('click', () => { dayFilter = btn.dataset.df; renderWeek(); });
+    });
+  }
+
+  function renderWeek() {
+    const wk = ensureWeek(activeWeek);
+    $('weekTitle').textContent = activeWeek;
+    $('weekRange').textContent = formatRange(activeWeek);
+
+    const total = wk.tasks.length;
+    const done = wk.tasks.filter(t => t.status === 'done').length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    $('weekProgressFill').style.width = `${pct}%`;
+    $('weekSummaryText').textContent = `${done} / ${total} done (${pct}%)`;
+
+    renderDayFilter();
+
+    const grid = $('plannerGrid');
+    const tk = activeWeek === currentISOWeek ? todayKey() : null;
+    const visibleDays = dayFilter === 'ALL' ? DAYS : DAYS.filter(d => d.key === dayFilter);
+
+    grid.innerHTML = visibleDays.map(d => {
+      const tasks = wk.tasks.filter(t => t.day === d.key);
+      const listHtml = tasks.length
+        ? tasks.map(t => {
+            const color = SUBJECTS[t.subject]?.color || '#8ab4f8';
+            const tickSvg = t.status === 'done'
+              ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><polyline points="20 6 9 17 4 12"/></svg>`
+              : t.status === 'skipped'
+                ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>`
+                : '';
+            const primary = t.chapter ? t.chapter : t.material;
+            return `<div class="task ${esc(t.status)}" data-id="${esc(t.id)}">
+              <button type="button" class="tick ${esc(t.status)}" data-act="tick" aria-label="Toggle status">${tickSvg}</button>
+              <div class="task-body" data-act="edit">
+                <div class="task-main">${esc(primary)}</div>
+                <div class="task-tags">
+                  <span class="tag subj" style="background:${color}">${esc(t.subject)}</span>
+                  <span class="tag">${esc(t.material)}</span>
+                </div>
+                ${t.note ? `<div class="task-note">${esc(t.note)}</div>` : ''}
+              </div>
+            </div>`;
+          }).join('')
+        : `<div class="empty-state">No tasks yet</div>`;
+
+      return `<div class="day-card${tk === d.key ? ' today' : ''}">
+        <div class="day-head">
+          <div class="day-head-left">
+            <span class="dot" style="background:${d.color}"></span>
+            <span class="day-name">${d.name}</span>
+            <span class="day-date">${formatDayShort(activeWeek, d.offset)}</span>
+          </div>
+          <button type="button" class="day-add" data-add-day="${d.key}" aria-label="Add task to ${d.name}">+</button>
+        </div>
+        <div class="day-body">${listHtml}</div>
+      </div>`;
+    }).join('');
+
+    grid.querySelectorAll('[data-add-day]').forEach(btn => {
+      btn.addEventListener('click', () => openModal({ day: btn.dataset.addDay }));
+    });
+    grid.querySelectorAll('.task').forEach(row => {
+      const id = row.dataset.id;
+      row.querySelector('[data-act="tick"]').addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleTaskStatus(id);
+      });
+      row.querySelector('[data-act="edit"]').addEventListener('click', () => openModal({ id }));
+    });
+  }
+
+  function toggleTaskStatus(id) {
+    const wk = ensureWeek(activeWeek);
+    const t = wk.tasks.find(x => x.id === id);
+    if (!t) return;
+    t.status = t.status === 'pending' ? 'done' : t.status === 'done' ? 'skipped' : 'pending';
+    t.updatedAt = new Date().toISOString();
+    saveState();
+    renderWeek();
+  }
+
+  // Chapters View
+  function getChapterStats(subj, chapterName) {
+    let total = 0, done = 0;
+    Object.values(state.weeks).forEach(w => {
+      (w.tasks || []).forEach(t => {
+        if (t.subject === subj && t.chapter === chapterName) {
+          total++;
+          if (t.status === 'done') done++;
+        }
+      });
+    });
+    return { total, done, pct: total ? Math.round((done / total) * 100) : 0 };
+  }
+
+  function renderChapters() {
+    $('chapterSubjectChips').innerHTML = CHAPTER_SUBJECTS.map(s => {
+      const c = SUBJECTS[s].color;
+      const active = chapSubject === s;
+      return `<button type="button" class="chip" style="${active ? `background:${c};border-color:${c};color:#05080f;` : ''}" data-cs="${esc(s)}">
+        <span class="dot" style="background:${active ? '#05080f' : c}"></span>${esc(s)}
+      </button>`;
+    }).join('');
+    $('chapterSubjectChips').querySelectorAll('[data-cs]').forEach(b => {
+      b.addEventListener('click', () => { chapSubject = b.dataset.cs; renderChapters(); });
+    });
+
+    $('chapterClassChips').querySelectorAll('[data-cls]').forEach(b => {
+      b.classList.toggle('active', b.dataset.cls === chapClass);
+    });
+
+    const q = $('chapterSearchInput').value.trim().toLowerCase();
+    const list = (SUBJECTS[chapSubject]?.chapters || []).filter(([name, cls]) => {
+      if (chapClass !== 'ALL' && cls !== chapClass) return false;
+      if (q && !name.toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    $('chapterCountLabel').textContent = `${list.length} chapters`;
+    $('chapterGrid').innerHTML = list.map(([name, cls]) => {
+      const st = getChapterStats(chapSubject, name);
+      return `<div class="chapter-card">
+        <div class="chapter-name">${esc(name)}</div>
+        <div class="chapter-meta"><span>Class ${cls}</span><span>${st.done}/${st.total} done</span></div>
+        <div class="progress-track" style="height:6px;"><div class="progress-fill" style="width:${st.pct}%;background:${SUBJECTS[chapSubject].color}"></div></div>
+        <button type="button" class="pill-btn" data-quick-chap="${esc(name)}">+ Add to Week</button>
+      </div>`;
+    }).join('') || `<div class="empty-state">No chapters match your search.</div>`;
+
+    $('chapterGrid').querySelectorAll('[data-quick-chap]').forEach(b => {
+      b.addEventListener('click', () => openModal({ subject: chapSubject, chapter: b.dataset.quickChap }));
+    });
+  }
+
+  // History View
+  function renderHistory() {
+    const ids = Object.keys(state.weeks).sort().reverse();
+    const totalAll = ids.reduce((a, id) => a + (state.weeks[id].tasks?.length || 0), 0);
+    const doneAll = ids.reduce((a, id) => a + (state.weeks[id].tasks?.filter(t => t.status === 'done').length || 0), 0);
+    $('historyMeta').textContent = `${ids.length} weeks · ${doneAll}/${totalAll} done`;
+
+    const asc = [...ids].reverse().slice(-12);
+    const bw = 42, gap = 14, h = 104;
+    const svgW = Math.max(asc.length * (bw + gap) + 16, 260);
+    const bars = asc.map((id, i) => {
+      const ts = state.weeks[id].tasks || [];
+      const pct = ts.length ? Math.round((ts.filter(t => t.status === 'done').length / ts.length) * 100) : 0;
+      const bh = Math.max(4, Math.round((pct / 100) * 62));
+      const x = 8 + i * (bw + gap);
+      return `<rect x="${x}" y="14" width="${bw}" height="62" rx="8" fill="#1c1c27"/>
+        <rect x="${x}" y="${76 - bh}" width="${bw}" height="${bh}" rx="8" fill="#57d6b5"/>
+        <text x="${x + bw / 2}" y="94" text-anchor="middle" fill="#9ca3b8" font-size="11" font-family="monospace">${id.split('-')[1]}</text>
+        <text x="${x + bw / 2}" y="${Math.max(72 - bh, 26)}" text-anchor="middle" fill="#f5f7fa" font-size="10" font-family="monospace">${pct}%</text>`;
+    }).join('');
+    $('trendChart').innerHTML = asc.length
+      ? `<svg width="${svgW}" height="${h}" viewBox="0 0 ${svgW} ${h}">${bars}</svg>`
+      : `<div class="empty-state">Add tasks to see weekly trends.</div>`;
+
+    $('historyGrid').innerHTML = ids.map(id => {
+      const ts = state.weeks[id].tasks || [];
+      const done = ts.filter(t => t.status === 'done').length;
+      const pct = ts.length ? Math.round((done / ts.length) * 100) : 0;
+      return `<div class="history-card" data-open-wk="${id}">
+        <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:13px;">
+          <strong>${id}</strong><span>${done}/${ts.length} (${pct}%)</span>
+        </div>
+        <div class="week-sub" style="margin-bottom:8px;">${formatRange(id)}</div>
+        <div class="progress-track" style="height:7px;"><div class="progress-fill" style="width:${pct}%"></div></div>
+      </div>`;
+    }).join('') || `<div class="empty-state">No recorded weeks yet.</div>`;
+
+    $('historyGrid').querySelectorAll('[data-open-wk]').forEach(card => {
+      card.addEventListener('click', () => { activeWeek = card.dataset.openWk; switchView('week'); });
+    });
+  }
+
+  // Modal Chips (Built-in + Custom Recurring Task Types + Separate Chapter Selector)
+  function renderModalChips() {
+    $('modalSubjectChips').innerHTML = SUBJECT_LIST.map(s => {
+      const c = SUBJECTS[s].color;
+      const sel = mSubject === s;
+      return `<button type="button" class="chip" style="${sel ? `background:${c};border-color:${c};color:#05080f;` : ''}" data-ms="${esc(s)}">
+        <span class="dot" style="background:${sel ? '#05080f' : c}"></span>${esc(s)}
+      </button>`;
+    }).join('');
+    $('modalSubjectChips').querySelectorAll('[data-ms]').forEach(b => b.addEventListener('click', () => {
+      mSubject = b.dataset.ms;
+      const { all } = getTaskTypes(mSubject);
+      mType = all[0] || '';
+      mChapter = '';
+      $('modalChapterSearch').value = '';
+      $('customTypeRow').classList.remove('open');
+      renderModalChips();
+    }));
+
+    const { builtIn, custom, all } = getTaskTypes(mSubject);
+    if (!all.includes(mType)) mType = all[0] || '';
+
+    const builtInHtml = builtIn.map(t =>
+      `<button type="button" class="chip${mType === t ? ' active' : ''}" data-mt="${esc(t)}">${esc(t)}</button>`
+    ).join('');
+
+    const customHtml = custom.map(t =>
+      `<button type="button" class="chip${mType === t ? ' active' : ''}" data-mt="${esc(t)}">
+        <span>${esc(t)}</span>
+        <span class="chip-del" data-del-type="${esc(t)}" title="Remove custom type">&times;</span>
+      </button>`
+    ).join('');
+
+    const addCustomChip = `<button type="button" class="chip custom-add" id="showCustomTypeBtn">+ Custom</button>`;
+
+    $('modalTypeChips').innerHTML = builtInHtml + customHtml + addCustomChip;
+
+    $('modalTypeChips').querySelectorAll('[data-mt]').forEach(b => b.addEventListener('click', (e) => {
+      if (e.target.closest('[data-del-type]')) return;
+      mType = b.dataset.mt;
+      renderModalChips();
+    }));
+    $('modalTypeChips').querySelectorAll('[data-del-type]').forEach(btn => btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      removeCustomTaskType(mSubject, btn.dataset.delType);
+    }));
+    $('showCustomTypeBtn').addEventListener('click', () => {
+      const row = $('customTypeRow');
+      row.classList.toggle('open');
+      if (row.classList.contains('open')) $('customTypeInput').focus();
+    });
+
+    const chaps = SUBJECTS[mSubject]?.chapters || [];
+    $('modalChapterSection').style.display = chaps.length ? 'block' : 'none';
+    if (chaps.length) {
+      const q = $('modalChapterSearch').value.trim().toLowerCase();
+      const filtered = chaps.filter(([name]) => !q || name.toLowerCase().includes(q));
+      $('modalChapterChips').innerHTML = filtered.map(([name, cls]) =>
+        `<button type="button" class="chip${mChapter === name ? ' active' : ''}" data-mc="${esc(name)}">${esc(name)} <span style="opacity:.6;font-size:10px;">${cls}</span></button>`
+      ).join('') || `<span class="week-sub">No matching chapter</span>`;
+      $('modalChapterChips').querySelectorAll('[data-mc]').forEach(b => b.addEventListener('click', () => {
+        mChapter = mChapter === b.dataset.mc ? '' : b.dataset.mc;
+        renderModalChips();
+      }));
+    }
+
+    $('modalDayChips').innerHTML = DAYS.map(d =>
+      `<button type="button" class="chip${mDay === d.key ? ' active' : ''}" data-md="${d.key}">${d.key}</button>`
+    ).join('');
+    $('modalDayChips').querySelectorAll('[data-md]').forEach(b => b.addEventListener('click', () => {
+      mDay = b.dataset.md;
+      renderModalChips();
+    }));
+  }
+
+  function openModal(opts = {}) {
+    const wk = ensureWeek(activeWeek);
+    $('customTypeRow').classList.remove('open');
+    $('customTypeInput').value = '';
+    if (opts.id) {
+      const t = wk.tasks.find(x => x.id === opts.id);
+      if (!t) return;
+      $('taskModalTitle').textContent = 'Edit Task';
+      $('editTaskId').value = t.id;
+      mSubject = SUBJECTS[t.subject] ? t.subject : 'Physics';
+      mType = t.material || getTaskTypes(mSubject).all[0] || '';
+      mChapter = t.chapter || '';
+      mDay = t.day || todayKey();
+      $('modalNoteInput').value = t.note || '';
+      $('deleteTaskBtn').style.display = 'inline-flex';
+    } else {
+      $('taskModalTitle').textContent = 'Add Task';
+      $('editTaskId').value = '';
+      mSubject = opts.subject && SUBJECTS[opts.subject] ? opts.subject : mSubject;
+      mType = getTaskTypes(mSubject).all[0] || '';
+      mChapter = opts.chapter || '';
+      mDay = opts.day || todayKey();
+      $('modalNoteInput').value = '';
+      $('deleteTaskBtn').style.display = 'none';
+    }
+    $('modalChapterSearch').value = '';
+    renderModalChips();
+    $('taskModal').classList.add('open');
+  }
+
+  function closeModal() { $('taskModal').classList.remove('open'); }
+
+  // Backups
+  function exportJson() {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `jee-weekly-backup-${activeWeek}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+    toast('JSON backup exported');
+  }
+
+  function saveHtmlSnapshot() {
+    const clean = JSON.stringify(state).replace(/<\/script/gi, '<\\/script');
+    const clone = document.documentElement.cloneNode(true);
+    const node = clone.querySelector('#embedded-data');
+    if (node) node.textContent = clean;
+    const blob = new Blob(['<!DOCTYPE html>\n' + clone.outerHTML], { type: 'text/html;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `jee-planner-snapshot-${activeWeek}.html`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+    toast('HTML Snapshot saved');
+  }
+
+  // GitHub REST API Sync (auto-trimmed inputs)
+  function getSyncCfg() {
+    try {
+      const c = JSON.parse(localStorage.getItem(LS_SYNC) || '{}');
+      return {
+        repo: String(c.repo || '').trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\/+$/, ''),
+        branch: String(c.branch || 'main').trim() || 'main',
+        path: String(c.path || 'data/jee-weekly-todo.json').trim().replace(/^\/+/, '') || 'data/jee-weekly-todo.json',
+        token: String(c.token || '').trim()
+      };
+    } catch {
+      return { repo: '', branch: 'main', path: 'data/jee-weekly-todo.json', token: '' };
+    }
+  }
+
+  function setSyncUI(kind, label, detail) {
+    const cls = kind === 'synced' ? 'sync-pill synced' : kind === 'error' ? 'sync-pill error' : 'sync-pill';
+    $('headerSyncBtn').className = cls;
+    $('syncStatusPill').className = cls;
+    $('headerSyncText').textContent = label;
+    $('syncStatusPillText').textContent = label;
+    if (detail) $('syncStatusDetail').textContent = detail;
+  }
+
+  function renderSyncForm() {
+    const c = getSyncCfg();
+    $('ghRepo').value = c.repo;
+    $('ghBranch').value = c.branch;
+    $('ghPath').value = c.path;
+    $('ghToken').value = c.token;
+    if (!c.token || !c.repo) setSyncUI('local', 'Offline', 'Enter repository, path, and PAT to enable cross-device sync.');
+  }
+
+  function utf8ToB64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    bytes.forEach(b => { bin += String.fromCharCode(b); });
+    return btoa(bin);
+  }
+  function b64ToUtf8(b64) {
+    const bin = atob(b64.replace(/\s+/g, ''));
+    return new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0)));
+  }
+  function ghUrl(c) { return `https://api.github.com/repos/${c.repo}/contents/${c.path}`; }
+
+  async function pullRemote(silent = false) {
+    const c = getSyncCfg();
+    if (!c.repo || !c.token) { if (!silent) toast('Save repo & token first'); return; }
+    setSyncUI('local', 'Syncing...', 'Pulling remote JSON from GitHub...');
+    try {
+      const res = await fetch(`${ghUrl(c)}?ref=${encodeURIComponent(c.branch)}&_=${Date.now()}`, {
+        headers: { Authorization: `token ${c.token}`, Accept: 'application/vnd.github.v3+json' }
+      });
+      if (res.status === 404) {
+        remoteSha = null;
+        setSyncUI('local', 'HTTP 404', 'Remote file not found yet. Tap Push Local to create it.');
+        return;
+      }
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const meta = await res.json();
+      remoteSha = meta.sha;
+      const remote = JSON.parse(b64ToUtf8(meta.content));
+      if (remote && remote.weeks) {
+        remote.customTaskTypes = remote.customTaskTypes || {};
+        state = remote;
+        saveState();
+        renderWeek();
+      }
+      setSyncUI('synced', 'Synced', `Pulled cleanly from ${c.repo}/${c.path}`);
+      if (!silent) toast('Pulled from GitHub');
+    } catch (err) {
+      const hint = err.message === 'HTTP 401' ? ' Check your PAT for typos, expiration, or hidden whitespace.' : '';
+      setSyncUI('error', err.message, `Pull failed (${err.message}).${hint}`);
+      if (!silent) toast(`Pull failed: ${err.message}`);
+    }
+  }
+
+  async function pushLocal(force = false) {
+    const c = getSyncCfg();
+    if (!c.repo || !c.token) { toast('Save repo & token first'); return; }
+    setSyncUI('local', 'Pushing...', 'Pushing local planner state to GitHub...');
+    try {
+      const body = {
+        message: `JEE Planner sync (${activeWeek})`,
+        content: utf8ToB64(JSON.stringify(state, null, 2)),
+        branch: c.branch
+      };
+      if (remoteSha) body.sha = remoteSha;
+      const res = await fetch(ghUrl(c), {
+        method: 'PUT',
+        headers: { Authorization: `token ${c.token}`, Accept: 'application/vnd.github.v3+json', 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      if ((res.status === 409 || res.status === 422) && !force) {
+        const chk = await fetch(`${ghUrl(c)}?ref=${encodeURIComponent(c.branch)}&_=${Date.now()}`, {
+          headers: { Authorization: `token ${c.token}`, Accept: 'application/vnd.github.v3+json' }
+        });
+        if (chk.ok) {
+          const meta = await chk.json();
+          remoteSha = meta.sha;
+          pendingRemote = JSON.parse(b64ToUtf8(meta.content));
+          $('conflictPanel').style.display = 'block';
+          setSyncUI('error', 'HTTP 409', 'Conflict detected. Choose Merge Both, Use Remote, or Force Push below.');
+          return;
+        }
+      }
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      remoteSha = data.content?.sha || remoteSha;
+      $('conflictPanel').style.display = 'none';
+      pendingRemote = null;
+      setSyncUI('synced', 'Synced', `Pushed cleanly to ${c.repo}/${c.path}`);
+      toast('Pushed to GitHub');
+    } catch (err) {
+      setSyncUI('error', err.message, `Push failed (${err.message}).`);
+      toast(`Push failed: ${err.message}`);
+    }
+  }
+
+  function mergeStates(local, remote) {
+    const customTaskTypes = {};
+    const allSubjs = new Set([...Object.keys(local.customTaskTypes || {}), ...Object.keys(remote.customTaskTypes || {})]);
+    allSubjs.forEach(s => {
+      customTaskTypes[s] = [...new Set([...(local.customTaskTypes?.[s] || []), ...(remote.customTaskTypes?.[s] || [])])];
+    });
+    const out = { schemaVersion: 3, lastModified: new Date().toISOString(), customTaskTypes, weeks: {} };
+    const keys = new Set([...Object.keys(local.weeks || {}), ...Object.keys(remote.weeks || {})]);
+    keys.forEach(k => {
+      const map = new Map();
+      (remote.weeks?.[k]?.tasks || []).forEach(t => map.set(t.id, t));
+      (local.weeks?.[k]?.tasks || []).forEach(t => {
+        const ex = map.get(t.id);
+        if (!ex || new Date(t.updatedAt || 0) >= new Date(ex.updatedAt || 0)) map.set(t.id, t);
+      });
+      out.weeks[k] = { tasks: Array.from(map.values()) };
+    });
+    return out;
+  }
+
+  // Event Wiring
+  try {
+    document.querySelectorAll('.dock-btn').forEach(b => b.addEventListener('click', () => switchView(b.dataset.view)));
+    $('headerSyncBtn').addEventListener('click', () => switchView('sync'));
+    $('openAddBtn').addEventListener('click', () => openModal());
+    $('prevWeekBtn').addEventListener('click', () => { activeWeek = shiftWeek(activeWeek, -1); renderWeek(); });
+    $('nextWeekBtn').addEventListener('click', () => { activeWeek = shiftWeek(activeWeek, 1); renderWeek(); });
+    $('todayWeekBtn').addEventListener('click', () => { activeWeek = currentISOWeek; renderWeek(); });
+
+    $('chapterClassChips').querySelectorAll('[data-cls]').forEach(b => {
+      b.addEventListener('click', () => { chapClass = b.dataset.cls; renderChapters(); });
+    });
+    $('chapterSearchInput').addEventListener('input', renderChapters);
+
+    $('closeModalBtn').addEventListener('click', closeModal);
+    $('cancelModalBtn').addEventListener('click', closeModal);
+    $('taskModal').addEventListener('click', (e) => { if (e.target === $('taskModal')) closeModal(); });
+    $('modalChapterSearch').addEventListener('input', renderModalChips);
+
+    $('customTypeAddBtn').addEventListener('click', () => {
+      const val = $('customTypeInput').value;
+      if (val.trim()) {
+        addCustomTaskType(mSubject, val);
+        $('customTypeInput').value = '';
+        $('customTypeRow').classList.remove('open');
+      }
+    });
+    $('customTypeInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        $('customTypeAddBtn').click();
+      }
+    });
+
+    $('taskForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const wk = ensureWeek(activeWeek);
+      const id = $('editTaskId').value;
+      const payload = {
+        subject: mSubject,
+        material: mType,
+        chapter: mChapter,
+        day: mDay,
+        note: $('modalNoteInput').value.trim(),
+        updatedAt: new Date().toISOString()
+      };
+      if (id) {
+        const idx = wk.tasks.findIndex(x => x.id === id);
+        if (idx !== -1) wk.tasks[idx] = { ...wk.tasks[idx], ...payload };
+      } else {
+        wk.tasks.push({ id: uid(), status: 'pending', ...payload });
+      }
+      saveState();
+      closeModal();
+      renderWeek();
+      toast(id ? 'Task updated' : 'Task added');
+    });
+
+    $('deleteTaskBtn').addEventListener('click', () => {
+      const id = $('editTaskId').value;
+      const wk = ensureWeek(activeWeek);
+      wk.tasks = wk.tasks.filter(x => x.id !== id);
+      saveState();
+      closeModal();
+      renderWeek();
+      toast('Task deleted');
+    });
+
+    $('confirmCloseBtn').addEventListener('click', closeConfirm);
+    $('confirmCancelBtn').addEventListener('click', closeConfirm);
+    $('confirmOkBtn').addEventListener('click', () => {
+      if (typeof confirmCallback === 'function') confirmCallback();
+      closeConfirm();
+    });
+
+    $('saveHtmlBtn').addEventListener('click', saveHtmlSnapshot);
+    $('exportJsonBtn').addEventListener('click', exportJson);
+    $('importJsonBtn').addEventListener('click', () => $('importJsonFile').click());
+    $('importJsonFile').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const data = JSON.parse(String(r.result));
+          if (data && data.weeks) {
+            data.customTaskTypes = data.customTaskTypes || {};
+            state = data;
+            saveState();
+            renderWeek();
+            renderHistory();
+            toast('Backup imported');
+          }
+        } catch { toast('Invalid JSON file'); }
+      };
+      r.readAsText(file);
+    });
+
+    $('saveSyncBtn').addEventListener('click', () => {
+      const cfg = {
+        repo: $('ghRepo').value.trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\/+$/, ''),
+        branch: $('ghBranch').value.trim() || 'main',
+        path: $('ghPath').value.trim().replace(/^\/+/, '') || 'data/jee-weekly-todo.json',
+        token: $('ghToken').value.trim()
+      };
+      try { localStorage.setItem(LS_SYNC, JSON.stringify(cfg)); } catch {}
+      renderSyncForm();
+      toast('Sync settings saved');
+      if (cfg.repo && cfg.token) pullRemote(false);
+    });
+
+    $('pullRemoteBtn').addEventListener('click', () => pullRemote(false));
+    $('pushLocalBtn').addEventListener('click', () => pushLocal(false));
+    $('clearLocalBtn').addEventListener('click', () => {
+      showConfirm(
+        'Clear Local Data',
+        'This will wipe all locally cached tasks, custom task types, and GitHub sync settings on this device. Your remote GitHub file is untouched.',
+        () => {
+          try { localStorage.removeItem(LS_STATE); localStorage.removeItem(LS_SYNC); } catch {}
+          state = { schemaVersion: 3, lastModified: new Date().toISOString(), customTaskTypes: {}, weeks: {} };
+          remoteSha = null;
+          pendingRemote = null;
+          $('conflictPanel').style.display = 'none';
+          renderSyncForm();
+          renderWeek();
+          setSyncUI('local', 'Offline', 'Local data cleared.');
+          toast('Local data cleared');
+        }
+      );
+    });
+
+    $('mergeConflictBtn').addEventListener('click', () => {
+      if (!pendingRemote) return;
+      state = mergeStates(state, pendingRemote);
+      saveState();
+      renderWeek();
+      pushLocal(true);
+    });
+    $('useRemoteBtn').addEventListener('click', () => {
+      if (!pendingRemote) return;
+      remote = pendingRemote;
+      state = remote;
+      state.customTaskTypes = state.customTaskTypes || {};
+      saveState();
+      $('conflictPanel').style.display = 'none';
+      pendingRemote = null;
+      renderWeek();
+      setSyncUI('synced', 'Synced', 'Replaced local state with remote.');
+    });
+    $('forcePushBtn').addEventListener('click', () => pushLocal(true));
+
+    // Boot
+    renderWeek();
+    const initCfg = getSyncCfg();
+    if (initCfg.repo && initCfg.token) pullRemote(true);
+  } catch (err) {
+    console.error(err);
+    toast('Initialized with safe fallback');
+  }
+})();
+</script>
+</body>
+</html>
