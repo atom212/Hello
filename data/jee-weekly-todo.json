@@ -1,121 +1,42 @@
 {
-  "schemaVersion": 1,
-  "lastModified": "2026-12-25T17:35:39.799Z",
-  "categories": {
-    "Maths": {
-      "color": "#8EB2EB",
-      "materials": {
-        "Module": [
-          "Ex-1",
-          "Ex-2",
-          "Ex-3",
-          "Ex-4 JM",
-          "Ex-4 JA"
-        ],
-        "Class work": [],
-        "Revision test": [],
-        "Class test": [],
-        "Assignment": [
-          "A",
-          "B",
-          "C"
-        ]
-      }
-    },
-    "Physics": {
-      "color": "#66CCBE",
-      "materials": {
-        "Module": [
-          "Ex-1",
-          "Ex-2",
-          "Ex-3",
-          "Ex-4 JM",
-          "Ex-4 JA"
-        ],
-        "SQB": [],
-        "Quiz": [],
-        "Practice assignment": []
-      }
-    },
-    "Inorganic Chemistry": {
-      "color": "#EED263",
-      "materials": {
-        "CRPT": [],
-        "Class test": [],
-        "Races": [],
-        "NCERT reading": [],
-        "Module": [
-          "Ex-1",
-          "Ex-2",
-          "Ex-3",
-          "Ex-4 JM",
-          "Ex-4 JA"
-        ]
-      }
-    },
-    "Organic Chemistry": {
-      "color": "#CC9DF1",
-      "materials": {
-        "Module": [
-          "Ex-1",
-          "Ex-2",
-          "Ex-3",
-          "Ex-4 JM",
-          "Ex-4 JA"
-        ],
-        "Home assignment": []
-      }
-    },
-    "Physical Chemistry": {
-      "color": "#E58787",
-      "materials": {
-        "Module": [
-          "Ex-1",
-          "Ex-2",
-          "Ex-3",
-          "Ex-4 JM",
-          "Ex-4 JA"
-        ],
-        "Home test": [],
-        "QB": [],
-        "Class test": []
-      }
-    },
-    "Physics Olympiad": {
-      "color": "#98E1D7",
-      "materials": {
-        "Paper analysis": [],
-        "Practice problem": [],
-        "Material reading": []
-      }
-    },
-    "CBT": {
-      "color": "#78A1E2",
-      "materials": {
-        "Analysis": []
-      }
-    }
-  },
+  "schemaVersion": 2,
+  "lastModified": "2026-12-25T17:50:48.382Z",
   "weeks": {
     "2026-W52": {
       "tasks": [
         {
-          "id": "t_my39twnz_7fyhc",
-          "subject": "Maths",
-          "material": "Revision test",
-          "subtag": "",
-          "day": "Thu",
-          "status": "done",
+          "id": "t_my3adsrg_6ldk",
+          "subject": "Physics",
+          "chapter": "Rotational Motion",
+          "module": "Ex-1",
+          "day": "Fri",
+          "status": "pending",
           "notes": "",
-          "updatedAt": "2026-12-25T17:35:39.799Z"
+          "updatedAt": "2026-12-25T17:50:48.024Z"
+        },
+        {
+          "id": "t_my3adswb_y3zz",
+          "subject": "Physics",
+          "chapter": "Rotational Motion",
+          "module": "Ex-1",
+          "day": "Fri",
+          "status": "pending",
+          "notes": "",
+          "updatedAt": "2026-12-25T17:50:48.203Z"
+        },
+        {
+          "id": "t_my3adt1a_9sv1",
+          "subject": "Physics",
+          "chapter": "Rotational Motion",
+          "module": "Ex-1",
+          "day": "Fri",
+          "status": "pending",
+          "notes": "",
+          "updatedAt": "2026-12-25T17:50:48.382Z"
         }
       ],
       "notes": "",
-      "archived": false,
-      "summary": {
-        "total": 1,
-        "done": 1
-      }
+      "archived": false
     }
   }
 }
