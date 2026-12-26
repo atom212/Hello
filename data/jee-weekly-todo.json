@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798263943892,
+  "updatedAt": 1798263956991,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -48,8 +48,8 @@
           "taskType": "Class work",
           "chapter": "Sets, Relations & Functions",
           "title": "CW writing",
-          "done": false,
-          "updatedAt": 1798248981377
+          "done": true,
+          "updatedAt": 1798263956991
         },
         {
           "id": "t_1798249009472_ke2m9",
