@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798263977994,
+  "updatedAt": 1798293765365,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -80,6 +80,16 @@
           "title": "Gravitation",
           "done": false,
           "updatedAt": 1798263977994
+        },
+        {
+          "id": "t_1798293765364_nwhuy",
+          "day": "Sat",
+          "subject": "Maths",
+          "taskType": "Module / Black Book",
+          "chapter": "Sets, Relations & Functions",
+          "title": "Function GY complete",
+          "done": false,
+          "updatedAt": 1798293765364
         }
       ]
     }
