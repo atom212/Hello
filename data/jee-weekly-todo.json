@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798246267737,
+  "updatedAt": 1798246284078,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -27,7 +27,18 @@
   },
   "weeks": {
     "2026-W52": {
-      "tasks": []
+      "tasks": [
+        {
+          "id": "t_1798246284078_ji36j",
+          "day": "Sat",
+          "subject": "Organic Chemistry",
+          "taskType": "Home assignment",
+          "chapter": "Practical Organic Chemistry",
+          "title": "Practical Organic Chemistry",
+          "done": false,
+          "updatedAt": 1798246284078
+        }
+      ]
     }
   }
 }
