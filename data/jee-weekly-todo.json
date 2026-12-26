@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798248981377,
+  "updatedAt": 1798248997011,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -18,6 +18,9 @@
     "Organic Chemistry": [
       "SHORT NOTES",
       "Home assignment"
+    ],
+    "Physics Olympiad": [
+      "PAPER ANALYSIS"
     ]
   },
   "deletedIds": {
