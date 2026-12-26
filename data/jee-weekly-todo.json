@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798246284078,
+  "updatedAt": 1798246289548,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -35,8 +35,8 @@
           "taskType": "Home assignment",
           "chapter": "Practical Organic Chemistry",
           "title": "Practical Organic Chemistry",
-          "done": false,
-          "updatedAt": 1798246284078
+          "done": true,
+          "updatedAt": 1798246289548
         }
       ]
     }
