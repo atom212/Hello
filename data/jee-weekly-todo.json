@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798310004879,
+  "updatedAt": 1798310028145,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -26,7 +26,7 @@
   },
   "deletedIds": {
     "t_1798225331321_4vecv": 1798225335074,
-    "t_1798225053332_oyey4": 1798225339531,
+    "t_1798225053332_oyey4": 1798310028145,
     "t_1798225353676_qtueu": 1798225441867
   },
   "weeks": {
@@ -61,16 +61,6 @@
           "title": "WEDNESDAY AND SATURDAY PAPER",
           "done": false,
           "updatedAt": 1798249009472
-        },
-        {
-          "id": "t_1798225053332_oyey4",
-          "day": "Fri",
-          "subject": "Maths",
-          "taskType": "Class work",
-          "chapter": "Permutations & Combinations",
-          "title": "Permutations & Combinations",
-          "done": true,
-          "updatedAt": 1798263943892
         },
         {
           "id": "t_1798263977994_qdam8",
