@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798253970592,
+  "updatedAt": 1798263943892,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -60,6 +60,16 @@
           "title": "WEDNESDAY AND SATURDAY PAPER",
           "done": false,
           "updatedAt": 1798249009472
+        },
+        {
+          "id": "t_1798225053332_oyey4",
+          "day": "Fri",
+          "subject": "Maths",
+          "taskType": "Class work",
+          "chapter": "Permutations & Combinations",
+          "title": "Permutations & Combinations",
+          "done": true,
+          "updatedAt": 1798263943892
         }
       ]
     }
