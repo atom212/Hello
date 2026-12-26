@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798310028145,
+  "updatedAt": 1798311226764,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -79,8 +79,8 @@
           "taskType": "Module / Black Book",
           "chapter": "Sets, Relations & Functions",
           "title": "Function GY complete",
-          "done": false,
-          "updatedAt": 1798293765364
+          "done": true,
+          "updatedAt": 1798311226764
         },
         {
           "id": "t_1798309970893_qrn5b",
