@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798263956991,
+  "updatedAt": 1798263977994,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -70,6 +70,16 @@
           "title": "Permutations & Combinations",
           "done": true,
           "updatedAt": 1798263943892
+        },
+        {
+          "id": "t_1798263977994_qdam8",
+          "day": "Sat",
+          "subject": "Physics",
+          "taskType": "HCV / Module",
+          "chapter": "Gravitation",
+          "title": "Gravitation",
+          "done": false,
+          "updatedAt": 1798263977994
         }
       ]
     }
