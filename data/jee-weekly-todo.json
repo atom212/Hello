@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798248997011,
+  "updatedAt": 1798249009472,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -50,6 +50,16 @@
           "title": "CW writing",
           "done": false,
           "updatedAt": 1798248981377
+        },
+        {
+          "id": "t_1798249009472_ke2m9",
+          "day": "Sun",
+          "subject": "Physics Olympiad",
+          "taskType": "PAPER ANALYSIS",
+          "chapter": "",
+          "title": "WEDNESDAY AND SATURDAY PAPER",
+          "done": false,
+          "updatedAt": 1798249009472
         }
       ]
     }
