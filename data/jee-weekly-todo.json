@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798309987238,
+  "updatedAt": 1798310004879,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -101,6 +101,16 @@
           "title": "Ray Optics",
           "done": false,
           "updatedAt": 1798309970893
+        },
+        {
+          "id": "t_1798310004879_s0pbp",
+          "day": "Sun",
+          "subject": "Maths",
+          "taskType": "RT analysis",
+          "chapter": "Permutations & Combinations",
+          "title": "Permutations & Combinations",
+          "done": false,
+          "updatedAt": 1798310004879
         }
       ]
     },
