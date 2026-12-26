@@ -26,7 +26,7 @@
   },
   "deletedIds": {
     "t_1798225331321_4vecv": 1798225335074,
-    "t_1798225053332_oyey4": 1798310028145,
+    "t_1798225053332_oyey4": 1798225339531,
     "t_1798225353676_qtueu": 1798225441867
   },
   "weeks": {
@@ -101,6 +101,16 @@
           "title": "Permutations & Combinations",
           "done": false,
           "updatedAt": 1798310004879
+        },
+        {
+          "id": "t_1798225053332_oyey4",
+          "day": "Fri",
+          "subject": "Maths",
+          "taskType": "Class work",
+          "chapter": "Permutations & Combinations",
+          "title": "Permutations & Combinations",
+          "done": true,
+          "updatedAt": 1798263943892
         }
       ]
     },
