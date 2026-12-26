@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798246344691,
+  "updatedAt": 1798248981377,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -37,6 +37,16 @@
           "title": "Practical Organic Chemistry",
           "done": false,
           "updatedAt": 1798246344691
+        },
+        {
+          "id": "t_1798248981377_qhcwf",
+          "day": "Sat",
+          "subject": "Maths",
+          "taskType": "Class work",
+          "chapter": "Sets, Relations & Functions",
+          "title": "CW writing",
+          "done": false,
+          "updatedAt": 1798248981377
         }
       ]
     }
