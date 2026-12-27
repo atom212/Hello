@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798357046218,
+  "updatedAt": 1798372135343,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -69,8 +69,8 @@
           "taskType": "HCV / Module",
           "chapter": "Gravitation",
           "title": "Gravitation",
-          "done": false,
-          "updatedAt": 1798263977994
+          "done": true,
+          "updatedAt": 1798372135343
         },
         {
           "id": "t_1798293765364_nwhuy",
