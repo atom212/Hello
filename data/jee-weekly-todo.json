@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798435894073,
+  "updatedAt": 1798438195518,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -345,6 +345,16 @@
           "title": "REVIEW",
           "done": false,
           "updatedAt": 1798435894073
+        },
+        {
+          "id": "t_1798438195518_c7viv",
+          "day": "Mon",
+          "subject": "Physics",
+          "taskType": "HCV / Module",
+          "chapter": "Gravitation",
+          "title": "ex complete",
+          "done": false,
+          "updatedAt": 1798438195518
         }
       ]
     }
