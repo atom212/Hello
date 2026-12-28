@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798435830828,
+  "updatedAt": 1798435855095,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -315,6 +315,16 @@
           "title": "Inverse trignometirc function CW 1",
           "done": false,
           "updatedAt": 1798435830828
+        },
+        {
+          "id": "t_1798435855095_0d271",
+          "day": "Sat",
+          "subject": "Inorganic Chemistry",
+          "taskType": "Revision",
+          "chapter": "",
+          "title": "Complete",
+          "done": false,
+          "updatedAt": 1798435855095
         }
       ]
     }
