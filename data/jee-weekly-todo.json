@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798435484104,
+  "updatedAt": 1798435495459,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -295,6 +295,16 @@
           "title": "PNC CW4,5 and ex JM/JA and assignment",
           "done": false,
           "updatedAt": 1798435484104
+        },
+        {
+          "id": "t_1798435495459_z5xba",
+          "day": "Sun",
+          "subject": "Physics Olympiad",
+          "taskType": "PAPER ANALYSIS",
+          "chapter": "",
+          "title": "PAPER ANALYSIS",
+          "done": false,
+          "updatedAt": 1798435495459
         }
       ]
     }
