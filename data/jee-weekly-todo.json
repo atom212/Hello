@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798435495459,
+  "updatedAt": 1798435830828,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -305,6 +305,16 @@
           "title": "PAPER ANALYSIS",
           "done": false,
           "updatedAt": 1798435495459
+        },
+        {
+          "id": "t_1798435830828_od3qg",
+          "day": "Sun",
+          "subject": "Maths",
+          "taskType": "Class work",
+          "chapter": "",
+          "title": "Inverse trignometirc function CW 1",
+          "done": false,
+          "updatedAt": 1798435830828
         }
       ]
     }
