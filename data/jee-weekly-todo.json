@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798433933469,
+  "updatedAt": 1798433939190,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -211,10 +211,10 @@
           "day": "Thu",
           "subject": "Maths",
           "taskType": "Revision",
-          "chapter": "",
+          "chapter": "Conic Sections",
           "title": "Hyperbola and ellipse",
           "done": false,
-          "updatedAt": 1798433933465
+          "updatedAt": 1798433939190
         }
       ]
     }
