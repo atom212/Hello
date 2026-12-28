@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798434917331,
+  "updatedAt": 1798434944813,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -59,8 +59,8 @@
           "taskType": "PAPER ANALYSIS",
           "chapter": "",
           "title": "WEDNESDAY AND SATURDAY PAPER",
-          "done": false,
-          "updatedAt": 1798249009472
+          "done": true,
+          "updatedAt": 1798434943828
         },
         {
           "id": "t_1798263977994_qdam8",
@@ -89,8 +89,8 @@
           "taskType": "Test Analysis",
           "chapter": "Ray Optics",
           "title": "Ray Optics",
-          "done": false,
-          "updatedAt": 1798309970893
+          "done": true,
+          "updatedAt": 1798434944813
         },
         {
           "id": "t_1798310004879_s0pbp",
