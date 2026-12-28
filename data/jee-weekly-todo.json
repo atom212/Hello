@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798434944813,
+  "updatedAt": 1798435384831,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -275,6 +275,16 @@
           "title": "Practical Organic Chemistry",
           "done": false,
           "updatedAt": 1798434917331
+        },
+        {
+          "id": "t_1798435384831_36830",
+          "day": "Sat",
+          "subject": "Maths",
+          "taskType": "SHORT NOTES",
+          "chapter": "Permutations & Combinations",
+          "title": "CW 1,2,3",
+          "done": false,
+          "updatedAt": 1798435384831
         }
       ]
     }
