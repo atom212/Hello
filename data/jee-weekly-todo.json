@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798434651718,
+  "updatedAt": 1798434868669,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -255,6 +255,16 @@
           "title": "Assignment 2(45-85)",
           "done": false,
           "updatedAt": 1798434651718
+        },
+        {
+          "id": "t_1798434868669_j5it2",
+          "day": "Fri",
+          "subject": "Maths",
+          "taskType": "Assignment",
+          "chapter": "Permutations & Combinations",
+          "title": "Assignment B",
+          "done": false,
+          "updatedAt": 1798434868669
         }
       ]
     }
