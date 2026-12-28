@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798434241557,
+  "updatedAt": 1798434651718,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -245,6 +245,16 @@
           "title": "Permutations & Combinations",
           "done": false,
           "updatedAt": 1798434110021
+        },
+        {
+          "id": "t_1798434651718_xxhji",
+          "day": "Fri",
+          "subject": "Physics",
+          "taskType": "Practice Assignment",
+          "chapter": "Electrostatics",
+          "title": "Assignment 2(45-85)",
+          "done": false,
+          "updatedAt": 1798434651718
         }
       ]
     }
