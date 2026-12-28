@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798435384831,
+  "updatedAt": 1798435484104,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -285,6 +285,16 @@
           "title": "CW 1,2,3",
           "done": false,
           "updatedAt": 1798435384831
+        },
+        {
+          "id": "t_1798435484104_vho50",
+          "day": "Sun",
+          "subject": "Maths",
+          "taskType": "SHORT NOTES",
+          "chapter": "Permutations & Combinations",
+          "title": "PNC CW4,5 and ex JM/JA and assignment",
+          "done": false,
+          "updatedAt": 1798435484104
         }
       ]
     }
