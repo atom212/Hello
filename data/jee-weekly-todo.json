@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798434069581,
+  "updatedAt": 1798434110021,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -235,6 +235,16 @@
           "title": "IUPAC Nomenclature & Isomerism",
           "done": false,
           "updatedAt": 1798434069581
+        },
+        {
+          "id": "t_1798434110021_0p9cu",
+          "day": "Wed",
+          "subject": "Maths",
+          "taskType": "RT analysis",
+          "chapter": "Permutations & Combinations",
+          "title": "Permutations & Combinations",
+          "done": false,
+          "updatedAt": 1798434110021
         }
       ]
     }
