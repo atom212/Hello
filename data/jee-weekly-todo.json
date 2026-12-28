@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798433292788,
+  "updatedAt": 1798433318416,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -125,6 +125,16 @@
           "title": "50 question",
           "done": false,
           "updatedAt": 1798433292788
+        },
+        {
+          "id": "t_1798433318416_1e9zq",
+          "day": "Mon",
+          "subject": "Inorganic Chemistry",
+          "taskType": "NCERT Reading",
+          "chapter": "Chemical Bonding",
+          "title": "Revison",
+          "done": false,
+          "updatedAt": 1798433318416
         }
       ]
     }
