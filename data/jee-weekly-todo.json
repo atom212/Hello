@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798434901171,
+  "updatedAt": 1798434904563,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -231,10 +231,10 @@
           "day": "Fri",
           "subject": "Organic Chemistry",
           "taskType": "Revision",
-          "chapter": "Practical Organic Chemistry",
+          "chapter": "IUPAC Nomenclature & Isomerism",
           "title": "IUPAC Nomenclature & Isomerism",
           "done": false,
-          "updatedAt": 1798434901171
+          "updatedAt": 1798434904563
         },
         {
           "id": "t_1798434110021_0p9cu",
