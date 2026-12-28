@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798433676580,
+  "updatedAt": 1798433736172,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -185,6 +185,16 @@
           "title": "PAPER ANALYSIS",
           "done": false,
           "updatedAt": 1798433676580
+        },
+        {
+          "id": "t_1798433736172_sm1ab",
+          "day": "Tue",
+          "subject": "Physical Chemistry",
+          "taskType": "N. Awasthi / Module",
+          "chapter": "Chemical Equilibrium",
+          "title": "Ex1,2,3,4",
+          "done": false,
+          "updatedAt": 1798433736172
         }
       ]
     }
