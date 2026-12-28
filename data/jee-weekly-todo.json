@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798434110021,
+  "updatedAt": 1798434153627,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -178,13 +178,13 @@
         },
         {
           "id": "t_1798433676580_sr6lr",
-          "day": "Wed",
+          "day": "Thu",
           "subject": "Physics Olympiad",
           "taskType": "PAPER ANALYSIS",
           "chapter": "",
           "title": "PAPER ANALYSIS",
           "done": false,
-          "updatedAt": 1798433676580
+          "updatedAt": 1798434153627
         },
         {
           "id": "t_1798433736172_sm1ab",
