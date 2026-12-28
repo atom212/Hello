@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798433767452,
+  "updatedAt": 1798433933469,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -205,6 +205,16 @@
           "title": "Assigment A",
           "done": false,
           "updatedAt": 1798433767452
+        },
+        {
+          "id": "t_1798433933465_snrj2",
+          "day": "Thu",
+          "subject": "Maths",
+          "taskType": "Revision",
+          "chapter": "",
+          "title": "Hyperbola and ellipse",
+          "done": false,
+          "updatedAt": 1798433933465
         }
       ]
     }
