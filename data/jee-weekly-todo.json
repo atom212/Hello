@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798433458531,
+  "updatedAt": 1798433621697,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -162,9 +162,9 @@
           "subject": "Physics",
           "taskType": "Practice Assignment",
           "chapter": "Electrostatics",
-          "title": "65 question",
+          "title": "REVIEW",
           "done": false,
-          "updatedAt": 1798433458531
+          "updatedAt": 1798433621697
         }
       ]
     }
