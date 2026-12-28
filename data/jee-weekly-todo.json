@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798438195518,
+  "updatedAt": 1798463936130,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -26,7 +26,7 @@
   },
   "deletedIds": {
     "t_1798225331321_4vecv": 1798225335074,
-    "t_1798225053332_oyey4": 1798225339531,
+    "t_1798225053332_oyey4": 1798310028145,
     "t_1798225353676_qtueu": 1798225441867
   },
   "weeks": {
@@ -101,16 +101,6 @@
           "title": "Permutations & Combinations",
           "done": true,
           "updatedAt": 1798357046218
-        },
-        {
-          "id": "t_1798225053332_oyey4",
-          "day": "Fri",
-          "subject": "Maths",
-          "taskType": "Class work",
-          "chapter": "Permutations & Combinations",
-          "title": "Permutations & Combinations",
-          "done": true,
-          "updatedAt": 1798263943892
         }
       ]
     },
@@ -123,8 +113,8 @@
           "taskType": "Module / Black Book",
           "chapter": "Sets, Relations & Functions",
           "title": "E-1,2,3,4",
-          "done": false,
-          "updatedAt": 1798433268985
+          "done": true,
+          "updatedAt": 1798463936130
         },
         {
           "id": "t_1798433292788_gxuqv",
