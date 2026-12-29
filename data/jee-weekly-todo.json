@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798560456270,
+  "updatedAt": 1798560473543,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -168,13 +168,13 @@
         },
         {
           "id": "t_1798433645707_8p3el",
-          "day": "Wed",
+          "day": "Tue",
           "subject": "Maths",
           "taskType": "Class work",
           "chapter": "Sets, Relations & Functions",
           "title": "CW4{1/3}",
           "done": false,
-          "updatedAt": 1798433653841
+          "updatedAt": 1798560473543
         },
         {
           "id": "t_1798433676580_sr6lr",
