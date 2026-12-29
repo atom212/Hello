@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798560438242,
+  "updatedAt": 1798560454424,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -345,6 +345,16 @@
           "title": "ex complete",
           "done": true,
           "updatedAt": 1798466429506
+        },
+        {
+          "id": "t_1798560454424_3inas",
+          "day": "Mon",
+          "subject": "Physics Olympiad",
+          "taskType": "I.E. Irodov",
+          "chapter": "",
+          "title": "TEN PIN BOWLING",
+          "done": false,
+          "updatedAt": 1798560454424
         }
       ]
     }
