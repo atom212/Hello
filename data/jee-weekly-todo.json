@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798560454424,
+  "updatedAt": 1798560456270,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -353,8 +353,8 @@
           "taskType": "I.E. Irodov",
           "chapter": "",
           "title": "TEN PIN BOWLING",
-          "done": false,
-          "updatedAt": 1798560454424
+          "done": true,
+          "updatedAt": 1798560456270
         }
       ]
     }
