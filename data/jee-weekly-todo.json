@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798560473543,
+  "updatedAt": 1798560477160,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -143,8 +143,8 @@
           "taskType": "Class work",
           "chapter": "",
           "title": "CW4{2/3}",
-          "done": false,
-          "updatedAt": 1798433357352
+          "done": true,
+          "updatedAt": 1798560477160
         },
         {
           "id": "t_1798433448686_s2qze",
@@ -168,13 +168,13 @@
         },
         {
           "id": "t_1798433645707_8p3el",
-          "day": "Tue",
+          "day": "Wed",
           "subject": "Maths",
           "taskType": "Class work",
           "chapter": "Sets, Relations & Functions",
           "title": "CW4{1/3}",
           "done": false,
-          "updatedAt": 1798560473543
+          "updatedAt": 1798560476351
         },
         {
           "id": "t_1798433676580_sr6lr",
