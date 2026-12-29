@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798560477160,
+  "updatedAt": 1798560481811,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -138,13 +138,13 @@
         },
         {
           "id": "t_1798433357352_n78uj",
-          "day": "Tue",
+          "day": "Wed",
           "subject": "Maths",
           "taskType": "Class work",
           "chapter": "",
           "title": "CW4{2/3}",
-          "done": true,
-          "updatedAt": 1798560477160
+          "done": false,
+          "updatedAt": 1798560481811
         },
         {
           "id": "t_1798433448686_s2qze",
