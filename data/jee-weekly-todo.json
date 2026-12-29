@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798560534472,
+  "updatedAt": 1798560540729,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -356,6 +356,16 @@
           "title": "TEN PIN BOWLING",
           "done": true,
           "updatedAt": 1798560456270
+        },
+        {
+          "id": "t_1798560540729_lrevv",
+          "day": "Tue",
+          "subject": "Physics Olympiad",
+          "taskType": "Russian TST",
+          "chapter": "",
+          "title": "Transformer",
+          "done": false,
+          "updatedAt": 1798560540729
         }
       ]
     }
