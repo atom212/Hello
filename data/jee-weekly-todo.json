@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798560540729,
+  "updatedAt": 1798594184474,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -27,7 +27,7 @@
   },
   "deletedIds": {
     "t_1798225331321_4vecv": 1798225335074,
-    "t_1798225053332_oyey4": 1798225339531,
+    "t_1798225053332_oyey4": 1798310028145,
     "t_1798225353676_qtueu": 1798225441867
   },
   "weeks": {
@@ -102,16 +102,6 @@
           "title": "Permutations & Combinations",
           "done": true,
           "updatedAt": 1798357046218
-        },
-        {
-          "id": "t_1798225053332_oyey4",
-          "day": "Fri",
-          "subject": "Maths",
-          "taskType": "Class work",
-          "chapter": "Permutations & Combinations",
-          "title": "Permutations & Combinations",
-          "done": true,
-          "updatedAt": 1798263943892
         }
       ]
     },
@@ -254,8 +244,8 @@
           "taskType": "RT analysis",
           "chapter": "Permutations & Combinations",
           "title": "Permutations & Combinations",
-          "done": false,
-          "updatedAt": 1798434110021
+          "done": true,
+          "updatedAt": 1798594184474
         },
         {
           "id": "t_1798434651718_xxhji",
@@ -374,8 +364,8 @@
           "taskType": "Russian TST",
           "chapter": "",
           "title": "Transformer",
-          "done": false,
-          "updatedAt": 1798560540729
+          "done": true,
+          "updatedAt": 1798594174082
         }
       ]
     }
