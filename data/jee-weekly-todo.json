@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798742099382,
+  "updatedAt": 1798742103860,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -403,8 +403,8 @@
           "taskType": "SQB",
           "chapter": "Gravitation",
           "title": "Gravitation",
-          "done": false,
-          "updatedAt": 1798737298793
+          "done": true,
+          "updatedAt": 1798742103860
         },
         {
           "id": "t_1798737612143_4l8a9",
