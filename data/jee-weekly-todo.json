@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798721701562,
+  "updatedAt": 1798736943427,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -385,6 +385,16 @@
           "title": "Atomic Structure",
           "done": true,
           "updatedAt": 1798721583260
+        },
+        {
+          "id": "t_1798736943427_oa4e5",
+          "day": "Thu",
+          "subject": "Maths",
+          "taskType": "DPP / Sheet",
+          "chapter": "Sets, Relations & Functions",
+          "title": "Ex-JM/JA",
+          "done": false,
+          "updatedAt": 1798736943427
         }
       ]
     }
