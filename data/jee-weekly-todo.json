@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798713641141,
+  "updatedAt": 1798721701562,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -24,11 +24,14 @@
       "PAPER ANALYSIS",
       "Russian TST",
       "SPHO TST"
+    ],
+    "Physical Chemistry": [
+      "QB"
     ]
   },
   "deletedIds": {
     "t_1798225331321_4vecv": 1798225335074,
-    "t_1798225053332_oyey4": 1798225339531,
+    "t_1798225053332_oyey4": 1798310028145,
     "t_1798225353676_qtueu": 1798225441867,
     "t_1798433292788_gxuqv": 1798704622093,
     "t_1798433448686_s2qze": 1798704623840,
@@ -108,16 +111,6 @@
           "title": "Permutations & Combinations",
           "done": true,
           "updatedAt": 1798357046218
-        },
-        {
-          "id": "t_1798225053332_oyey4",
-          "day": "Fri",
-          "subject": "Maths",
-          "taskType": "Class work",
-          "chapter": "Permutations & Combinations",
-          "title": "Permutations & Combinations",
-          "done": true,
-          "updatedAt": 1798263943892
         }
       ]
     },
@@ -311,17 +304,17 @@
           "chapter": "Gravitation",
           "title": "ex complete",
           "done": true,
-          "updatedAt": 1798466429506
+          "updatedAt": 1798721701562
         },
         {
           "id": "t_1798560454424_3inas",
           "day": "Mon",
           "subject": "Physics Olympiad",
-          "taskType": "I.E. Irodov",
+          "taskType": "Russian TST",
           "chapter": "",
           "title": "TEN PIN BOWLING",
           "done": true,
-          "updatedAt": 1798560456270
+          "updatedAt": 1798721669048
         },
         {
           "id": "t_1798560540729_lrevv",
@@ -350,8 +343,8 @@
           "taskType": "Practice Assignment",
           "chapter": "Electrostatics",
           "title": "Electrostatics",
-          "done": false,
-          "updatedAt": 1798713608272
+          "done": true,
+          "updatedAt": 1798721588823
         },
         {
           "id": "t_1798713613645_tx74w",
@@ -382,6 +375,16 @@
           "title": "25",
           "done": false,
           "updatedAt": 1798713641141
+        },
+        {
+          "id": "t_1798718383349_8r2ot",
+          "day": "Thu",
+          "subject": "Physical Chemistry",
+          "taskType": "QB",
+          "chapter": "Atomic Structure",
+          "title": "Atomic Structure",
+          "done": true,
+          "updatedAt": 1798721583260
         }
       ]
     }
