@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798736992043,
+  "updatedAt": 1798737283560,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -9,8 +9,8 @@
       "RT analysis"
     ],
     "Physics": [
-      "SQB",
-      "Practice Assignment"
+      "Practice Assignment",
+      "SQB"
     ],
     "Inorganic Chemistry": [
       "CRPT",
