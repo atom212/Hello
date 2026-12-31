@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798704630745,
+  "updatedAt": 1798704632196,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -32,7 +32,8 @@
     "t_1798433292788_gxuqv": 1798704622093,
     "t_1798433448686_s2qze": 1798704623840,
     "t_1798433458531_cz3sl": 1798704628595,
-    "t_1798434015238_crk97": 1798704630745
+    "t_1798434015238_crk97": 1798704630745,
+    "t_1798434651718_xxhji": 1798704632196
   },
   "weeks": {
     "2026-W52": {
@@ -220,16 +221,6 @@
           "title": "Permutations & Combinations",
           "done": true,
           "updatedAt": 1798594184474
-        },
-        {
-          "id": "t_1798434651718_xxhji",
-          "day": "Fri",
-          "subject": "Physics",
-          "taskType": "Practice Assignment",
-          "chapter": "Electrostatics",
-          "title": "Assignment 2(45-85)",
-          "done": false,
-          "updatedAt": 1798434651718
         },
         {
           "id": "t_1798434868669_j5it2",
