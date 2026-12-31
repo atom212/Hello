@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798704674157,
+  "updatedAt": 1798713608272,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -342,6 +342,16 @@
           "title": "SPHO TST",
           "done": false,
           "updatedAt": 1798704674157
+        },
+        {
+          "id": "t_1798713608272_5kw78",
+          "day": "Thu",
+          "subject": "Physics",
+          "taskType": "Practice Assignment",
+          "chapter": "Electrostatics",
+          "title": "Electrostatics",
+          "done": false,
+          "updatedAt": 1798713608272
         }
       ]
     }
