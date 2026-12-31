@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798704671931,
+  "updatedAt": 1798704674157,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -332,6 +332,16 @@
           "title": "Transformer",
           "done": true,
           "updatedAt": 1798594174082
+        },
+        {
+          "id": "t_1798704674157_hdz7n",
+          "day": "Fri",
+          "subject": "Physics Olympiad",
+          "taskType": "SPHO TST",
+          "chapter": "",
+          "title": "SPHO TST",
+          "done": false,
+          "updatedAt": 1798704674157
         }
       ]
     }
