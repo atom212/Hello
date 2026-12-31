@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798737283560,
+  "updatedAt": 1798737298793,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -395,6 +395,16 @@
           "title": "Ex-JM/JA",
           "done": true,
           "updatedAt": 1798736951968
+        },
+        {
+          "id": "t_1798737298793_qgsq0",
+          "day": "Thu",
+          "subject": "Physics",
+          "taskType": "SQB",
+          "chapter": "Gravitation",
+          "title": "Gravitation",
+          "done": false,
+          "updatedAt": 1798737298793
         }
       ]
     }
