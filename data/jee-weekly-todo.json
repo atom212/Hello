@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798737298793,
+  "updatedAt": 1798737612143,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -405,6 +405,16 @@
           "title": "Gravitation",
           "done": false,
           "updatedAt": 1798737298793
+        },
+        {
+          "id": "t_1798737612143_4l8a9",
+          "day": "Thu",
+          "subject": "Maths",
+          "taskType": "RT analysis",
+          "chapter": "",
+          "title": "46",
+          "done": false,
+          "updatedAt": 1798737612143
         }
       ]
     }
