@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798736951968,
+  "updatedAt": 1798736992043,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -163,8 +163,8 @@
           "taskType": "PAPER ANALYSIS",
           "chapter": "",
           "title": "PAPER ANALYSIS",
-          "done": false,
-          "updatedAt": 1798434153627
+          "done": true,
+          "updatedAt": 1798736992043
         },
         {
           "id": "t_1798433736172_sm1ab",
