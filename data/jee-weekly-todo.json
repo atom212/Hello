@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798704623840,
+  "updatedAt": 1798704630745,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -30,7 +30,9 @@
     "t_1798225053332_oyey4": 1798225339531,
     "t_1798225353676_qtueu": 1798225441867,
     "t_1798433292788_gxuqv": 1798704622093,
-    "t_1798433448686_s2qze": 1798704623840
+    "t_1798433448686_s2qze": 1798704623840,
+    "t_1798433458531_cz3sl": 1798704628595,
+    "t_1798434015238_crk97": 1798704630745
   },
   "weeks": {
     "2026-W52": {
@@ -150,16 +152,6 @@
           "updatedAt": 1798606433676
         },
         {
-          "id": "t_1798433458531_cz3sl",
-          "day": "Wed",
-          "subject": "Physics",
-          "taskType": "Practice Assignment",
-          "chapter": "Electrostatics",
-          "title": "REVIEW",
-          "done": false,
-          "updatedAt": 1798433621697
-        },
-        {
           "id": "t_1798433645707_8p3el",
           "day": "Tue",
           "subject": "Maths",
@@ -208,16 +200,6 @@
           "title": "Hyperbola and ellipse",
           "done": false,
           "updatedAt": 1798433939190
-        },
-        {
-          "id": "t_1798434015238_crk97",
-          "day": "Thu",
-          "subject": "Physics",
-          "taskType": "Practice Assignment",
-          "chapter": "Electrostatics",
-          "title": "Assignment 2(1-45)",
-          "done": false,
-          "updatedAt": 1798434015238
         },
         {
           "id": "t_1798434069581_498ls",
