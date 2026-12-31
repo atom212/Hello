@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798737619938,
+  "updatedAt": 1798742099382,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -413,10 +413,13 @@
           "taskType": "RT analysis",
           "chapter": "Permutations & Combinations",
           "title": "46",
-          "done": false,
-          "updatedAt": 1798737619938
+          "done": true,
+          "updatedAt": 1798742099378
         }
       ]
+    },
+    "2027-W01": {
+      "tasks": []
     }
   }
 }
