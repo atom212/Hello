@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798606433676,
+  "updatedAt": 1798704622093,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -28,7 +28,8 @@
   "deletedIds": {
     "t_1798225331321_4vecv": 1798225335074,
     "t_1798225053332_oyey4": 1798225339531,
-    "t_1798225353676_qtueu": 1798225441867
+    "t_1798225353676_qtueu": 1798225441867,
+    "t_1798433292788_gxuqv": 1798704622093
   },
   "weeks": {
     "2026-W52": {
@@ -126,16 +127,6 @@
           "title": "E-1,2,3,4",
           "done": true,
           "updatedAt": 1798463936130
-        },
-        {
-          "id": "t_1798433292788_gxuqv",
-          "day": "Mon",
-          "subject": "Physics",
-          "taskType": "Practice Assignment",
-          "chapter": "Electrostatics",
-          "title": "50 question",
-          "done": false,
-          "updatedAt": 1798433380342
         },
         {
           "id": "t_1798433318416_1e9zq",
