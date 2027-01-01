@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798824095612,
+  "updatedAt": 1798824099525,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -196,8 +196,8 @@
           "taskType": "Assignment",
           "chapter": "Permutations & Combinations",
           "title": "Assigment A",
-          "done": false,
-          "updatedAt": 1798433767452
+          "done": true,
+          "updatedAt": 1798824099525
         },
         {
           "id": "t_1798433933465_snrj2",
