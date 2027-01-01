@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798793550173,
+  "updatedAt": 1798801034132,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -336,8 +336,8 @@
           "taskType": "SPHO TST",
           "chapter": "",
           "title": "SPHO TST",
-          "done": false,
-          "updatedAt": 1798704674157
+          "done": true,
+          "updatedAt": 1798801034132
         },
         {
           "id": "t_1798713608272_5kw78",
