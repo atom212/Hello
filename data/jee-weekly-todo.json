@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798793513584,
+  "updatedAt": 1798793517252,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -37,7 +37,9 @@
     "t_1798433448686_s2qze": 1798704623840,
     "t_1798433458531_cz3sl": 1798704628595,
     "t_1798434015238_crk97": 1798704630745,
-    "t_1798434651718_xxhji": 1798704632196
+    "t_1798434651718_xxhji": 1798704632196,
+    "t_1798713625211_c38y3": 1798793515803,
+    "t_1798435894073_i7te2": 1798793517252
   },
   "weeks": {
     "2026-W52": {
@@ -287,16 +289,6 @@
           "updatedAt": 1798435855095
         },
         {
-          "id": "t_1798435894073_i7te2",
-          "day": "Sat",
-          "subject": "Physics",
-          "taskType": "Practice Assignment",
-          "chapter": "Electrostatics",
-          "title": "REVIEW",
-          "done": true,
-          "updatedAt": 1798793513584
-        },
-        {
           "id": "t_1798438195518_c7viv",
           "day": "Mon",
           "subject": "Physics",
@@ -355,16 +347,6 @@
           "title": "Electrostatics",
           "done": true,
           "updatedAt": 1798793509557
-        },
-        {
-          "id": "t_1798713625211_c38y3",
-          "day": "Sat",
-          "subject": "Physics",
-          "taskType": "Practice Assignment",
-          "chapter": "Electrostatics",
-          "title": "Electrostatics",
-          "done": true,
-          "updatedAt": 1798793508625
         },
         {
           "id": "t_1798713641141_wi4fp",
