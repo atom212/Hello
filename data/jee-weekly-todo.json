@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798778536784,
+  "updatedAt": 1798779654482,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -415,6 +415,16 @@
           "title": "46",
           "done": true,
           "updatedAt": 1798742099378
+        },
+        {
+          "id": "t_1798779654482_ckzff",
+          "day": "Fri",
+          "subject": "Inorganic Chemistry",
+          "taskType": "RACE",
+          "chapter": "Chemical Bonding",
+          "title": "Chemical Bonding",
+          "done": false,
+          "updatedAt": 1798779654482
         }
       ]
     },
