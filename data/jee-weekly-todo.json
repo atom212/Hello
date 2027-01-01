@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798824099525,
+  "updatedAt": 1798826086813,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -243,11 +243,11 @@
           "id": "t_1798434917331_gyl81",
           "day": "Fri",
           "subject": "Organic Chemistry",
-          "taskType": "Lecture / Notes",
+          "taskType": "Revision",
           "chapter": "Practical Organic Chemistry",
           "title": "Practical Organic Chemistry",
           "done": false,
-          "updatedAt": 1798434917331
+          "updatedAt": 1798826086812
         },
         {
           "id": "t_1798435384831_36830",
