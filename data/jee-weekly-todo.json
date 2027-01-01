@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798779654482,
+  "updatedAt": 1798782972161,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -433,8 +433,8 @@
           "taskType": "RACE",
           "chapter": "Chemical Bonding",
           "title": "Chemical Bonding",
-          "done": false,
-          "updatedAt": 1798779654482
+          "done": true,
+          "updatedAt": 1798782972161
         }
       ]
     },
