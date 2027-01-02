@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798857228664,
+  "updatedAt": 1798857234924,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -23,7 +23,8 @@
     "Physics Olympiad": [
       "PAPER ANALYSIS",
       "Russian TST",
-      "SPHO TST"
+      "SPHO TST",
+      "PanPho"
     ],
     "Physical Chemistry": [
       "QB"
