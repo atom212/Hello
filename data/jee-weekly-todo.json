@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798854865029,
+  "updatedAt": 1798854878971,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -413,11 +413,11 @@
           "id": "t_1798854865029_oqs16",
           "day": "Sat",
           "subject": "Maths",
-          "taskType": "Test Analysis",
+          "taskType": "RT analysis",
           "chapter": "Permutations & Combinations",
           "title": "48",
           "done": false,
-          "updatedAt": 1798854865029
+          "updatedAt": 1798854878971
         }
       ]
     },
