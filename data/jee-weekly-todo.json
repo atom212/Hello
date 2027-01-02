@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": 1798857234924,
+  "updatedAt": 1798857239288,
   "customTaskTypes": {
     "Maths": [
       "Class work",
@@ -419,6 +419,16 @@
           "title": "48",
           "done": false,
           "updatedAt": 1798854878971
+        },
+        {
+          "id": "t_1798857239288_7y74a",
+          "day": "Sun",
+          "subject": "Physics Olympiad",
+          "taskType": "PanPho",
+          "chapter": "",
+          "title": "PanPho",
+          "done": false,
+          "updatedAt": 1798857239288
         }
       ]
     },
